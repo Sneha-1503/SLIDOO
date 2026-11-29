@@ -45,7 +45,9 @@ public static class CollectionSceneSetup
             panel.gameObject.AddComponent<Image>().color = new Color(.19f,.075f,.025f);
             Text("Title", panel, 0, 675, 740, 70, "Image Collection", 44);
             var close = Button("Close", panel, 410, 675, 75, 65, "X");
-            var summary = Text("Progress", panel, 0, 600, 850, 55, "Unlocked 0/30     Full color 0/30", 30);
+            var summary = Text("Progress", panel, 0, 600, 850, 55, "", 30);
+            var colored = Text("ColoredProgress", panel, -210, 600, 260, 55, "0/30", 30);
+            var lockedProgress = Text("LockedProgress", panel, 210, 600, 260, 55, "0/30", 30);
             Text("Legend", panel, 0, 520, 850, 90, "Top: Easy | Medium     Bottom: Hard | Master\nSolve each image in all four modes to restore its color.", 25);
             var viewport = Rect("Scroll", panel, 0, -120, 900, 1150);
             viewport.gameObject.AddComponent<Image>().color = new Color(.28f,.13f,.04f);
@@ -75,6 +77,7 @@ public static class CollectionSceneSetup
             }
             var popup = root.gameObject.AddComponent<CollectionPopupUI>();
             Set(popup,"panel",panel); Set(popup,"closeButton",close); Set(popup,"summary",summary);
+            Set(popup,"coloredProgress",colored); Set(popup,"lockedProgress",lockedProgress);
             var popupData = new SerializedObject(popup); var array = popupData.FindProperty("cards"); array.arraySize = cards.Length;
             for (int i = 0; i < cards.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
             popupData.ApplyModifiedPropertiesWithoutUndo(); Set(manager,"collectionPopup",popup);

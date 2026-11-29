@@ -37,7 +37,7 @@ namespace Slidoo
         private void Refresh()
         {
             var save=SaveManager.Instance;var c=save.Data.challenges;var config=save.ChallengeConfig;
-            wallet.text=$"Coins {HudNumber.Format(save.Data.coins)}     Gems {save.Data.gems}";
+            wallet.text=$"Coins {HudNumber.Format(save.Data.coins)}";
             for(int i=0;i<4;i++)difficultyButtons[i].interactable=i!=difficulty;
             string[] names={"Time Rush","Move Master","Memory Master"};
             for(int i=0;i<3;i++)
@@ -51,10 +51,10 @@ namespace Slidoo
             Rows(dailyRows,ChallengeRules.Daily,c.dailyIds,c.daily,c.dailyPaid);
             Rows(weeklyRows,ChallengeRules.Weekly,c.weeklyIds,c.weekly,c.weeklyPaid);
             dailyChest.text="Daily Treasure: 20 coins + 1 power-up\n"+(c.dailyChest?"Awarded!":"Complete all 3 missions. Rewards are automatic.")+"\nResets at midnight (device date).";
-            weeklyChest.text="Weekly Mega Chest: 80 coins + 2 gems + 2 power-ups\n"+(c.weeklyChest?"Awarded!":"Complete all 5 missions. Rewards are automatic.")+"\nResets every Monday.";
+            weeklyChest.text="Weekly Mega Chest: 80 coins + 2 power-ups\n"+(c.weeklyChest?"Awarded!":"Complete all 5 missions. Rewards are automatic.")+"\nResets every Monday.";
             var text=new StringBuilder("7-day play streak: ");
             text.Append(c.streakDay==SaveManager.Today?$"Day {c.streakLength} rewarded":"Make a move today to earn your streak reward");
-            text.Append("\n10 / 10 / 15 / 15 / 20 / 25 / 40 coins\nDay 7: +1 gem. Missing a day resets the streak.");streak.text=text.ToString();
+            text.Append("\n10 / 10 / 15 / 15 / 20 / 25 / 40 coins\nMissing a day resets the streak.");streak.text=text.ToString();
         }
         private static void Rows(TMP_Text[] rows,MissionDefinition[] definitions,int[] ids,MissionStats stats,bool[] paid)
         {

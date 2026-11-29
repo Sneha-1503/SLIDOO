@@ -58,7 +58,7 @@ namespace Slidoo
             if(string.CompareOrdinal(today,c.streakDay)<=0) return false;
             bool consecutive=c.streakDay.Length>0 && DateTime.ParseExact(c.streakDay,"yyyy-MM-dd",CultureInfo.InvariantCulture).AddDays(1).ToString("yyyy-MM-dd")==today;
             c.streakLength=consecutive ? c.streakLength%7+1 : 1;c.streakDay=today;
-            save.coins+=config.streakCoins[c.streakLength-1];if(c.streakLength==7) save.gems++;
+            save.coins+=config.streakCoins[c.streakLength-1];
             return true;
         }
         public static void RecordPuzzle(GameSaveData save,ChallengeConfig config,int difficulty,int image,int stars,bool usedPowerup,int special=-1,bool marathonRound=false,bool marathonWin=false)
@@ -102,7 +102,7 @@ namespace Slidoo
             }
             if(!c.weeklyChest && c.weeklyPaid.All(x=>x))
             {
-                c.weeklyChest=true;save.coins+=80;save.gems+=2;
+                c.weeklyChest=true;save.coins+=80;
                 GrantPowerup(save,Seed(c.week)%5);GrantPowerup(save,(Seed(c.week)+1)%5);
             }
         }

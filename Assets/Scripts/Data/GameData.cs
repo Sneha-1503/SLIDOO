@@ -100,7 +100,6 @@ namespace Slidoo
         public bool soundEnabled  = true;
         public bool musicEnabled  = true;
         public int coins = 0;
-        public int gems;
         public ChallengeSave challenges = new ChallengeSave();
         public EconomyState economy = new EconomyState();
         public bool vibrationEnabled = true;

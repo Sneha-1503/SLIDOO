@@ -27,8 +27,8 @@ namespace Slidoo
         public int[] masterRewards = { 50, 70, 100 };
         // Clockwise: 100 coins, 2 Undo, 3 Preview, 1 Hint, one of each.
         public int[] wheelWeights = { 1, 1, 1, 1, 1 };
-        public int[] framePrices = { 500, 1000, 1500 };
-        public int[] backgroundPrices = { 750, 1500 };
+        public int[] framePrices = { 5000, 10000, 15000 };
+        public int[] backgroundPrices = { 7500, 15000 };
 
         public int Price(Powerup type)
         {

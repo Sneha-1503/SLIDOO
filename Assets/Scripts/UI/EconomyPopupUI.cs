@@ -35,6 +35,7 @@ namespace Slidoo
 
         private void Start()
         {
+            ConfigureMessageText();
             closeButton.onClick.AddListener(() => UIManager.Instance.HideEconomy());
             if (spinOnly)
             {
@@ -58,6 +59,15 @@ namespace Slidoo
                 int index = i - 1;
                 backgroundButtons[i].onClick.AddListener(() => Equip(false, index));
             }
+        }
+
+        private void ConfigureMessageText()
+        {
+            if (messageText == null) return;
+            messageText.textWrappingMode = TextWrappingModes.Normal;
+            messageText.overflowMode = TextOverflowModes.Overflow;
+            var rect = messageText.rectTransform;
+            if (rect != null && rect.rect.width > 700f) rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 700f);
         }
 
         private void OnEnable()

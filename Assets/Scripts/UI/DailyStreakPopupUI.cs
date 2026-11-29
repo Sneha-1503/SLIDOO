@@ -13,9 +13,9 @@ namespace Slidoo
         [SerializeField] private TMP_Text status;
         [SerializeField] private TMP_Text[] dayLabels;
         [SerializeField] private Image[] dayCards;
-        [SerializeField] private Color earnedColor=new Color(.2f,.45f,.12f);
-        [SerializeField] private Color todayColor=new Color(.85f,.5f,.08f);
-        [SerializeField] private Color upcomingColor=new Color(.3f,.14f,.05f);
+        [SerializeField] private Color earnedColor=new Color(0.5216f,0.7882f,0.1569f);
+        [SerializeField] private Color todayColor=new Color(1f,0.7451f,0.0941f);
+        [SerializeField] private Color upcomingColor=new Color(1f,0.8863f,0.7098f);
         [SerializeField] private bool fitToScreen=true;
         private void Start()
         {
@@ -43,7 +43,7 @@ namespace Slidoo
             int next=earned?-1:completed;
             for(int i=0;i<7;i++)
             {
-                dayLabels[i].text=$"Day {i+1}   {save.ChallengeConfig.streakCoins[i]} coins"+(i==6?" + 1 gem":"")
+                dayLabels[i].text=$"Day {i+1}   {save.ChallengeConfig.streakCoins[i]} coins"
                     +(i<completed?"   Earned":i==next?"   Today":"");
                 dayCards[i].color=i<completed?earnedColor:i==next?todayColor:upcomingColor;
             }
