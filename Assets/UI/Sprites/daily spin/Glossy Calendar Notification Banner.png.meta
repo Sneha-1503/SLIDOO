@@ -1,0 +1,2015 @@
+fileFormatVersion: 2
+guid: c21bff819af74c64fac45f3c61bcb92b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2807183389161174973
+    second: Glossy Calendar Notification Banner_0
+  - first:
+      213: 5147745547343561957
+    second: Glossy Calendar Notification Banner_1
+  - first:
+      213: -623218725692920984
+    second: Glossy Calendar Notification Banner_2
+  - first:
+      213: -213848025379647710
+    second: Glossy Calendar Notification Banner_3
+  - first:
+      213: -4553810327578256244
+    second: Glossy Calendar Notification Banner_4
+  - first:
+      213: 6030652288331548961
+    second: Glossy Calendar Notification Banner_5
+  - first:
+      213: -5839222483613888649
+    second: Glossy Calendar Notification Banner_6
+  - first:
+      213: 7177766447550176973
+    second: Glossy Calendar Notification Banner_7
+  - first:
+      213: -6233947842179256878
+    second: Glossy Calendar Notification Banner_8
+  - first:
+      213: -2486964817761096422
+    second: Glossy Calendar Notification Banner_9
+  - first:
+      213: -9147866191967784657
+    second: Glossy Calendar Notification Banner_10
+  - first:
+      213: -1797119367170449068
+    second: Glossy Calendar Notification Banner_11
+  - first:
+      213: 6450372195417363315
+    second: Glossy Calendar Notification Banner_12
+  - first:
+      213: -6131337692865540435
+    second: Glossy Calendar Notification Banner_13
+  - first:
+      213: -3341861653349257743
+    second: Glossy Calendar Notification Banner_14
+  - first:
+      213: 7224720582091767873
+    second: Glossy Calendar Notification Banner_15
+  - first:
+      213: -164595211764051749
+    second: Glossy Calendar Notification Banner_16
+  - first:
+      213: -2694603611473890062
+    second: Glossy Calendar Notification Banner_17
+  - first:
+      213: -1716863215425407677
+    second: Glossy Calendar Notification Banner_18
+  - first:
+      213: -6995285965041711556
+    second: Glossy Calendar Notification Banner_19
+  - first:
+      213: 8920725506433591734
+    second: Glossy Calendar Notification Banner_20
+  - first:
+      213: 1978797892730273374
+    second: Glossy Calendar Notification Banner_21
+  - first:
+      213: 9095741783140027577
+    second: Glossy Calendar Notification Banner_22
+  - first:
+      213: 4307403248017926978
+    second: Glossy Calendar Notification Banner_23
+  - first:
+      213: 7235905329676548163
+    second: Glossy Calendar Notification Banner_24
+  - first:
+      213: 8395953766707507715
+    second: Glossy Calendar Notification Banner_25
+  - first:
+      213: -3044222517307839170
+    second: Glossy Calendar Notification Banner_26
+  - first:
+      213: 5511004340751230731
+    second: Glossy Calendar Notification Banner_27
+  - first:
+      213: -5086332576107631977
+    second: Glossy Calendar Notification Banner_28
+  - first:
+      213: -8467318266431642473
+    second: Glossy Calendar Notification Banner_29
+  - first:
+      213: -5912654607896971967
+    second: Glossy Calendar Notification Banner_30
+  - first:
+      213: -4756170147143194032
+    second: Glossy Calendar Notification Banner_31
+  - first:
+      213: -5283379284840136144
+    second: Glossy Calendar Notification Banner_32
+  - first:
+      213: -2329616332824659360
+    second: Glossy Calendar Notification Banner_33
+  - first:
+      213: -6283437556435246718
+    second: Glossy Calendar Notification Banner_34
+  - first:
+      213: 2765084018045100107
+    second: Glossy Calendar Notification Banner_35
+  - first:
+      213: -7281070673892070543
+    second: Glossy Calendar Notification Banner_36
+  - first:
+      213: -8820995158481127916
+    second: Glossy Calendar Notification Banner_37
+  - first:
+      213: 1219837021495717337
+    second: Glossy Calendar Notification Banner_38
+  - first:
+      213: -4165632486181501239
+    second: Glossy Calendar Notification Banner_39
+  - first:
+      213: 8933406422009912165
+    second: Glossy Calendar Notification Banner_40
+  - first:
+      213: -7532505462400055599
+    second: Glossy Calendar Notification Banner_41
+  - first:
+      213: 1023984060775569042
+    second: Glossy Calendar Notification Banner_42
+  - first:
+      213: 338690141455406275
+    second: Glossy Calendar Notification Banner_43
+  - first:
+      213: -356667668251273017
+    second: Glossy Calendar Notification Banner_44
+  - first:
+      213: -4081474613166836345
+    second: Glossy Calendar Notification Banner_45
+  - first:
+      213: -1562061300189482989
+    second: Glossy Calendar Notification Banner_46
+  - first:
+      213: 2565470843573482120
+    second: Glossy Calendar Notification Banner_47
+  - first:
+      213: -1867664372973288967
+    second: Glossy Calendar Notification Banner_48
+  - first:
+      213: 4809196120915353812
+    second: Glossy Calendar Notification Banner_49
+  - first:
+      213: 7657365510002224608
+    second: Glossy Calendar Notification Banner_50
+  - first:
+      213: 8821661932828828486
+    second: Glossy Calendar Notification Banner_51
+  - first:
+      213: 3120344784588134899
+    second: Glossy Calendar Notification Banner_52
+  - first:
+      213: -2050829108058626459
+    second: Glossy Calendar Notification Banner_53
+  - first:
+      213: -8810111484609035402
+    second: Glossy Calendar Notification Banner_54
+  - first:
+      213: -607023308062318796
+    second: Glossy Calendar Notification Banner_55
+  - first:
+      213: 495127021546149811
+    second: Glossy Calendar Notification Banner_56
+  - first:
+      213: 1190350452073188265
+    second: Glossy Calendar Notification Banner_57
+  - first:
+      213: -4620198545744844088
+    second: Glossy Calendar Notification Banner_58
+  - first:
+      213: 7631330079869456898
+    second: Glossy Calendar Notification Banner_59
+  - first:
+      213: 1579122730407803547
+    second: Glossy Calendar Notification Banner_60
+  - first:
+      213: 3810840852119570104
+    second: Glossy Calendar Notification Banner_61
+  - first:
+      213: 2296387063744492576
+    second: Glossy Calendar Notification Banner_62
+  - first:
+      213: -9123703398092035241
+    second: Glossy Calendar Notification Banner_63
+  - first:
+      213: 1429867606061918512
+    second: Glossy Calendar Notification Banner_64
+  - first:
+      213: 1602392203477087479
+    second: Glossy Calendar Notification Banner_65
+  - first:
+      213: 4846720845576153692
+    second: Glossy Calendar Notification Banner_66
+  - first:
+      213: 4392902398276737809
+    second: Glossy Calendar Notification Banner_67
+  - first:
+      213: -7792311474466579154
+    second: Glossy Calendar Notification Banner_68
+  - first:
+      213: -2883608868551734418
+    second: Glossy Calendar Notification Banner_69
+  - first:
+      213: 1550106903667733940
+    second: Glossy Calendar Notification Banner_70
+  - first:
+      213: 5723386362581278535
+    second: Glossy Calendar Notification Banner_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2167
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7345a5b6e15f620800000000000000
+      internalID: 2807183389161174973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_1
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 715
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e403872d47707740800000000000000
+      internalID: 5147745547343561957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_2
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 677
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ba3b5fed1e957f0800000000000000
+      internalID: -623218725692920984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_3
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 674
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fc35b9a52480df0800000000000000
+      internalID: -213848025379647710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 632
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c513a52ad9dc0c0800000000000000
+      internalID: -4553810327578256244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_5
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 640
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12906e1fd4e21b350800000000000000
+      internalID: 6030652288331548961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_6
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 651
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f48b3b61ae6fea0800000000000000
+      internalID: -5839222483613888649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_7
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 659
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce12fafd8c8c9360800000000000000
+      internalID: 7177766447550176973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_8
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 638
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dda79667719c79a0800000000000000
+      internalID: -6233947842179256878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_9
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 632
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1da47cbca68c7dd0800000000000000
+      internalID: -2486964817761096422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_10
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 635
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2174f67a204c0180800000000000000
+      internalID: -9147866191967784657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_11
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 635
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451a4d405795f07e0800000000000000
+      internalID: -1797119367170449068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_12
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 644
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37398e01653548950800000000000000
+      internalID: 6450372195417363315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_13
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 632
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae49c28adc19eaa0800000000000000
+      internalID: -6131337692865540435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_14
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 638
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd2e9f38825f91d0800000000000000
+      internalID: -3341861653349257743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_15
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 636
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1408809571d534460800000000000000
+      internalID: 7224720582091767873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_16
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 644
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0d217e68d37bdf0800000000000000
+      internalID: -164595211764051749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_17
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 635
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f43d9fba48da9ad0800000000000000
+      internalID: -2694603611473890062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_18
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 632
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34532ac700a7c28e0800000000000000
+      internalID: -1716863215425407677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_19
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 634
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36c9673a70cbee90800000000000000
+      internalID: -6995285965041711556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_20
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 626
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9adb58598cccb70800000000000000
+      internalID: 8920725506433591734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_21
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 644
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5eba76033a167b10800000000000000
+      internalID: 1978797892730273374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_22
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 642
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc4db0e5f09a3e70800000000000000
+      internalID: 9095741783140027577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_23
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 624
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24be876be68f6cb30800000000000000
+      internalID: 4307403248017926978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_24
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 622
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348f9b35f891b6460800000000000000
+      internalID: 7235905329676548163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_25
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 624
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3023437977b648470800000000000000
+      internalID: 8395953766707507715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_26
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 628
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3dee9edfbfb0c5d0800000000000000
+      internalID: -3044222517307839170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_27
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 618
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07ec16df350b7c40800000000000000
+      internalID: 5511004340751230731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_28
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 610
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a6b977877b969b0800000000000000
+      internalID: -5086332576107631977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_29
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 626
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7946a2106ea0e7a80800000000000000
+      internalID: -8467318266431642473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_30
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 612
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14579b0f5f702fda0800000000000000
+      internalID: -5912654607896971967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_31
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 617
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a66305370befdb0800000000000000
+      internalID: -4756170147143194032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_32
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 610
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0324271788aada6b0800000000000000
+      internalID: -5283379284840136144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_33
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 612
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ab903c94a8bafd0800000000000000
+      internalID: -2329616332824659360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_34
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 613
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281245065debcc8a0800000000000000
+      internalID: -6283437556435246718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_35
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 612
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4020bda34d8f5620800000000000000
+      internalID: 2765084018045100107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_36
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b26228cc074fa90800000000000000
+      internalID: -7281070673892070543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_37
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 618
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416ba4593a7859580800000000000000
+      internalID: -8820995158481127916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_38
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 612
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd6f1ede4bbde010800000000000000
+      internalID: 1219837021495717337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_39
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 548
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c603540353b036c0800000000000000
+      internalID: -4165632486181501239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 383
+        width: 5
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b18124fc5d9fb70800000000000000
+      internalID: 8933406422009912165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_41
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 152
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d684fcd03a277790800000000000000
+      internalID: -7532505462400055599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_42
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 140
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2969036f31ce53e00800000000000000
+      internalID: 1023984060775569042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_43
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 130
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c45062a3e443b400800000000000000
+      internalID: 338690141455406275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_44
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 132
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8140b35acdc0bf0800000000000000
+      internalID: -356667668251273017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_45
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 129
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7857a62c670bb57c0800000000000000
+      internalID: -4081474613166836345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_46
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 120
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31032dc0681725ae0800000000000000
+      internalID: -1562061300189482989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_47
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 120
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882b1d8c3226a9320800000000000000
+      internalID: 2565470843573482120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_48
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 118
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f14649e529b416e0800000000000000
+      internalID: -1867664372973288967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_49
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 110
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0a85a4462bdb240800000000000000
+      internalID: 4809196120915353812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_50
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 112
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eda2036c5d644a60800000000000000
+      internalID: 7657365510002224608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_51
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 87
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64329dae9c6dc6a70800000000000000
+      internalID: 8821661932828828486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_52
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 108
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f95e1e9c01bd4b20800000000000000
+      internalID: 3120344784588134899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_53
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 112
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566622fbacdf983e0800000000000000
+      internalID: -2050829108058626459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_54
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 110
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6730a4068423cb580800000000000000
+      internalID: -8810111484609035402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_55
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 112
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f1098748b6397f0800000000000000
+      internalID: -607023308062318796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_56
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 112
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b794fd176b0fd600800000000000000
+      internalID: 495127021546149811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_57
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 118
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab4c0eed69f48010800000000000000
+      internalID: 1190350452073188265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_58
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 95
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca2a19c6e1c1efb0800000000000000
+      internalID: -4620198545744844088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_59
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 112
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2025f5e664ee7e960800000000000000
+      internalID: 7631330079869456898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_60
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 95
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ab3bab1cb2ae510800000000000000
+      internalID: 1579122730407803547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_61
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 97
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b642267093d2e430800000000000000
+      internalID: 3810840852119570104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_62
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024fa412ed76edf10800000000000000
+      internalID: 2296387063744492576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_63
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 98
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b23b05918126180800000000000000
+      internalID: -9123703398092035241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_64
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 99
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039a82f0309e7d310800000000000000
+      internalID: 1429867606061918512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_65
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 101
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f47b1f1837dc3610800000000000000
+      internalID: 1602392203477087479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_66
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 89
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2c061ee2034340800000000000000
+      internalID: 4846720845576153692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_67
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 91
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b1f36e479b6fc30800000000000000
+      internalID: 4392902398276737809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_68
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 95
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d1839dff52cd390800000000000000
+      internalID: -7792311474466579154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_69
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 77
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6bcec6130d5bf7d0800000000000000
+      internalID: -2883608868551734418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_70
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 81
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5fefc1406138510800000000000000
+      internalID: 1550106903667733940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Calendar Notification Banner_71
+      rect:
+        serializedVersion: 2
+        x: 1981
+        y: 17
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fd8fda29d8d6f40800000000000000
+      internalID: 5723386362581278535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Calendar Notification Banner_0: 2807183389161174973
+      Glossy Calendar Notification Banner_1: 5147745547343561957
+      Glossy Calendar Notification Banner_10: -9147866191967784657
+      Glossy Calendar Notification Banner_11: -1797119367170449068
+      Glossy Calendar Notification Banner_12: 6450372195417363315
+      Glossy Calendar Notification Banner_13: -6131337692865540435
+      Glossy Calendar Notification Banner_14: -3341861653349257743
+      Glossy Calendar Notification Banner_15: 7224720582091767873
+      Glossy Calendar Notification Banner_16: -164595211764051749
+      Glossy Calendar Notification Banner_17: -2694603611473890062
+      Glossy Calendar Notification Banner_18: -1716863215425407677
+      Glossy Calendar Notification Banner_19: -6995285965041711556
+      Glossy Calendar Notification Banner_2: -623218725692920984
+      Glossy Calendar Notification Banner_20: 8920725506433591734
+      Glossy Calendar Notification Banner_21: 1978797892730273374
+      Glossy Calendar Notification Banner_22: 9095741783140027577
+      Glossy Calendar Notification Banner_23: 4307403248017926978
+      Glossy Calendar Notification Banner_24: 7235905329676548163
+      Glossy Calendar Notification Banner_25: 8395953766707507715
+      Glossy Calendar Notification Banner_26: -3044222517307839170
+      Glossy Calendar Notification Banner_27: 5511004340751230731
+      Glossy Calendar Notification Banner_28: -5086332576107631977
+      Glossy Calendar Notification Banner_29: -8467318266431642473
+      Glossy Calendar Notification Banner_3: -213848025379647710
+      Glossy Calendar Notification Banner_30: -5912654607896971967
+      Glossy Calendar Notification Banner_31: -4756170147143194032
+      Glossy Calendar Notification Banner_32: -5283379284840136144
+      Glossy Calendar Notification Banner_33: -2329616332824659360
+      Glossy Calendar Notification Banner_34: -6283437556435246718
+      Glossy Calendar Notification Banner_35: 2765084018045100107
+      Glossy Calendar Notification Banner_36: -7281070673892070543
+      Glossy Calendar Notification Banner_37: -8820995158481127916
+      Glossy Calendar Notification Banner_38: 1219837021495717337
+      Glossy Calendar Notification Banner_39: -4165632486181501239
+      Glossy Calendar Notification Banner_4: -4553810327578256244
+      Glossy Calendar Notification Banner_40: 8933406422009912165
+      Glossy Calendar Notification Banner_41: -7532505462400055599
+      Glossy Calendar Notification Banner_42: 1023984060775569042
+      Glossy Calendar Notification Banner_43: 338690141455406275
+      Glossy Calendar Notification Banner_44: -356667668251273017
+      Glossy Calendar Notification Banner_45: -4081474613166836345
+      Glossy Calendar Notification Banner_46: -1562061300189482989
+      Glossy Calendar Notification Banner_47: 2565470843573482120
+      Glossy Calendar Notification Banner_48: -1867664372973288967
+      Glossy Calendar Notification Banner_49: 4809196120915353812
+      Glossy Calendar Notification Banner_5: 6030652288331548961
+      Glossy Calendar Notification Banner_50: 7657365510002224608
+      Glossy Calendar Notification Banner_51: 8821661932828828486
+      Glossy Calendar Notification Banner_52: 3120344784588134899
+      Glossy Calendar Notification Banner_53: -2050829108058626459
+      Glossy Calendar Notification Banner_54: -8810111484609035402
+      Glossy Calendar Notification Banner_55: -607023308062318796
+      Glossy Calendar Notification Banner_56: 495127021546149811
+      Glossy Calendar Notification Banner_57: 1190350452073188265
+      Glossy Calendar Notification Banner_58: -4620198545744844088
+      Glossy Calendar Notification Banner_59: 7631330079869456898
+      Glossy Calendar Notification Banner_6: -5839222483613888649
+      Glossy Calendar Notification Banner_60: 1579122730407803547
+      Glossy Calendar Notification Banner_61: 3810840852119570104
+      Glossy Calendar Notification Banner_62: 2296387063744492576
+      Glossy Calendar Notification Banner_63: -9123703398092035241
+      Glossy Calendar Notification Banner_64: 1429867606061918512
+      Glossy Calendar Notification Banner_65: 1602392203477087479
+      Glossy Calendar Notification Banner_66: 4846720845576153692
+      Glossy Calendar Notification Banner_67: 4392902398276737809
+      Glossy Calendar Notification Banner_68: -7792311474466579154
+      Glossy Calendar Notification Banner_69: -2883608868551734418
+      Glossy Calendar Notification Banner_7: 7177766447550176973
+      Glossy Calendar Notification Banner_70: 1550106903667733940
+      Glossy Calendar Notification Banner_71: 5723386362581278535
+      Glossy Calendar Notification Banner_8: -6233947842179256878
+      Glossy Calendar Notification Banner_9: -2486964817761096422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -24,6 +24,16 @@ namespace Slidoo
         [SerializeField] private GameObject winPopup;
         [SerializeField] private GameObject pausePopup;
         [SerializeField] private GameObject settingsPopup;
+        [SerializeField] private GameObject gameplaySettingsPopup;
+        [SerializeField] private EconomyPopupUI economyPopup;
+        [SerializeField] private EconomyPopupUI spinPopup;
+        [SerializeField] private CollectionPopupUI collectionPopup;
+        [SerializeField] private ChallengeHubUI challengeHub;
+        [SerializeField] private DailyStreakPopupUI dailyStreakPopup;
+        private bool resumeAfterCollection;
+        private bool resumeAfterEconomy;
+        private bool returnToGameplaySettings;
+        private bool resumeAfterGameplaySettings;
         [SerializeField] private GameObject controlSettingsPopup;
         [SerializeField] private GameObject quitPopup;
 
@@ -79,6 +89,7 @@ namespace Slidoo
 
         public void ShowScreen(UIScreen screen)
         {
+            if (screen != UIScreen.Gameplay && ChallengeRuntime.Instance != null) ChallengeRuntime.Instance.Exit();
             SetActive(splashScreen,       screen == UIScreen.Splash);
             SetActive(mainMenuScreen,     screen == UIScreen.MainMenu);
             SetActive(modeSelectScreen,   screen == UIScreen.ModeSelect);
@@ -96,6 +107,118 @@ namespace Slidoo
             if (winPopup != null)
                 winPopup.GetComponent<WinPopupUI>().Populate(stars, moves, time, newModeUnlocked);
         }
+        public void ShowGameplaySettings()
+        {
+            if (gameplaySettingsPopup == null) return;
+            resumeAfterGameplaySettings = GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused;
+            GameManager.Instance.PauseGame();
+            SetActive(gameplaySettingsPopup, true);
+        }
+
+        public void HideGameplaySettings()
+        {
+            SetActive(gameplaySettingsPopup, false);
+            if (resumeAfterGameplaySettings) GameManager.Instance.ResumeGame();
+            resumeAfterGameplaySettings = false;
+        }
+
+        public void ShowGameplayControls()
+        {
+            returnToGameplaySettings = true;
+            SetActive(gameplaySettingsPopup, false);
+            ShowControlSettings();
+        }
+
+        public bool CloseGameplaySettingsOnBack()
+        {
+            if (returnToGameplaySettings) { HideControlSettings(); return true; }
+            if (gameplaySettingsPopup != null && gameplaySettingsPopup.activeSelf)
+            { HideGameplaySettings(); return true; }
+            return false;
+        }
+
+        public void ShowDailyStreak()
+        {
+            if(dailyStreakPopup==null)return;
+            HideAllPopups();dailyStreakPopup.gameObject.SetActive(true);dailyStreakPopup.transform.SetAsLastSibling();
+        }
+        public void HideDailyStreak(){if(dailyStreakPopup!=null)dailyStreakPopup.gameObject.SetActive(false);}
+        public bool CloseDailyStreakOnBack()
+        {
+            if(dailyStreakPopup==null || !dailyStreakPopup.gameObject.activeSelf)return false;
+            HideDailyStreak();return true;
+        }
+        public void ShowChallenges()
+        {
+            if (challengeHub == null) { Debug.LogError("Run Slidoo > Setup Challenges."); return; }
+            HideAllPopups();challengeHub.gameObject.SetActive(true);challengeHub.transform.SetAsLastSibling();
+        }
+        public void HideChallenges() { if (challengeHub != null) challengeHub.gameObject.SetActive(false); }
+        public bool CloseChallengesOnBack()
+        {
+            if (challengeHub == null || !challengeHub.gameObject.activeSelf) return false;
+            HideChallenges();return true;
+        }
+        public void ShowCollection()
+        {
+            if (collectionPopup == null || collectionPopup.gameObject.activeSelf) return;
+            HideEconomy();
+            resumeAfterCollection = CurrentScreen == UIScreen.Gameplay && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused;
+            if (resumeAfterCollection) GameManager.Instance.PauseGame();
+            collectionPopup.gameObject.SetActive(true);
+            collectionPopup.transform.SetAsLastSibling();
+        }
+        public void HideCollection()
+        {
+            if (collectionPopup != null) collectionPopup.gameObject.SetActive(false);
+            if (resumeAfterCollection) GameManager.Instance.ResumeGame();
+            resumeAfterCollection = false;
+        }
+        public bool CloseCollectionOnBack()
+        {
+            if (collectionPopup == null || !collectionPopup.gameObject.activeSelf) return false;
+            HideCollection();
+            return true;
+        }
+
+        public void ShowEconomy(string message = "") => OpenEconomyPopup(economyPopup, message);
+
+        public void ShowDailySpin() => OpenEconomyPopup(spinPopup, "");
+
+        private void OpenEconomyPopup(EconomyPopupUI popup, string message)
+        {
+            if (popup == null)
+            {
+                Debug.LogError("Economy UI is missing. Run Slidoo > Setup Currency and Powerups.");
+                return;
+            }
+            if (popup.gameObject.activeSelf) { popup.SetMessage(message); return; }
+            HideEconomy();
+            resumeAfterEconomy = CurrentScreen == UIScreen.Gameplay &&
+                GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused;
+            if (resumeAfterEconomy) GameManager.Instance.PauseGame();
+            popup.gameObject.SetActive(true);
+            popup.transform.SetAsLastSibling();
+            popup.SetMessage(message);
+        }
+
+        public void HideEconomy()
+        {
+            if (economyPopup != null) economyPopup.gameObject.SetActive(false);
+            if (spinPopup != null) spinPopup.gameObject.SetActive(false);
+            if (resumeAfterEconomy) GameManager.Instance.ResumeGame();
+            resumeAfterEconomy = false;
+        }
+
+        public bool CloseEconomyOnBack()
+        {
+            bool shopOpen = economyPopup != null && economyPopup.gameObject.activeSelf;
+            bool spinOpen = spinPopup != null && spinPopup.gameObject.activeSelf;
+            if (!shopOpen && !spinOpen) return false;
+            HideEconomy();
+            return true;
+        }
+
         public void ShowPausePopup()      => SetActive(pausePopup,          true);
         public void ShowSettingsPopup()   => SetActive(settingsPopup,       true);
         public void ShowControlSettings() => SetActive(controlSettingsPopup,true);
@@ -104,11 +227,25 @@ namespace Slidoo
         public void HideWinPopup()        => SetActive(winPopup,            false);
         public void HidePausePopup()      => SetActive(pausePopup,          false);
         public void HideSettingsPopup()   => SetActive(settingsPopup,       false);
-        public void HideControlSettings() => SetActive(controlSettingsPopup,false);
+        public void HideControlSettings()
+        {
+            SetActive(controlSettingsPopup, false);
+            if (returnToGameplaySettings)
+            {
+                returnToGameplaySettings = false;
+                SetActive(gameplaySettingsPopup, true);
+            }
+        }
         public void HideQuitPopup()       => SetActive(quitPopup,           false);
 
         public void HideAllPopups()
         {
+            HideDailyStreak();
+            HideChallenges();
+            HideCollection();
+            HideEconomy();
+            returnToGameplaySettings = false;
+            HideGameplaySettings();
             SetActive(winPopup,            false);
             SetActive(pausePopup,          false);
             SetActive(settingsPopup,       false);

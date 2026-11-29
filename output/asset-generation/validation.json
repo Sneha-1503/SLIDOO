@@ -1,0 +1,1753 @@
+[
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Coins\\coin_single.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4608,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Coins\\coin_stack.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5218,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Coins\\coin_pile.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4332,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Gameplay\\hint_bulb.png",
+    "exists": true,
+    "size": [
+      1275,
+      1234
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.616,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Gameplay\\undo_arrow.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6063,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Gameplay\\classic_slide.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7149,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Gameplay\\free_swap.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4944,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Gameplay\\relax_leaf.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5449,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\shop.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4307,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\album.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2619,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\daily_calendar.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4268,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\trophy.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5341,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\missions.png",
+    "exists": true,
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3842,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\achievements.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5455,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Navigation\\profile.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3236,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Progression\\xp_symbol.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5302,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Progression\\player_level_badge.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4203,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Progression\\rank_bronze.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4503,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Progression\\rank_silver.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4829,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Progression\\rank_gold.png",
+    "exists": true,
+    "size": [
+      1222,
+      1287
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3847,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Rewards\\gift_closed.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4398,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Rewards\\gift_open.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4831,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Rewards\\chest_closed.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.366,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Rewards\\chest_open.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4289,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Account\\guest_avatar.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5357,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Account\\cloud_saved.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4911,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Account\\sync.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.617,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Account\\sync_error.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5971,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Photo\\gallery.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4624,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Photo\\crop.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6015,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Monetization\\rewarded_video.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.412,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Monetization\\remove_ads.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4552,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Monetization\\premium_pack.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4729,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\item_card.png",
+    "exists": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.166,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\selected_border.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6655,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\coin_price_badge.png",
+    "exists": true,
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2122,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\hint_bundle.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4734,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\starter_bundle.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3636,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Shop\\preview_decoration.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6994,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Frames\\bamboo.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6122,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Frames\\flowers.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6422,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Frames\\candy.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6588,
+    "corner_alpha": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Backgrounds\\beach.png",
+    "exists": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Backgrounds\\snow.png",
+    "exists": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\reward_card.png",
+    "exists": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2143,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\day_seven_card.png",
+    "exists": true,
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3497,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\current_day_border.png",
+    "exists": true,
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6898,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\mission_card.png",
+    "exists": true,
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2901,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\daily_challenge.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4081,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Daily\\weekly_challenge.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3387,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\disc.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3262,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\rim.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7256,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\pointer.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6068,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\spin_button.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4097,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\stand.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7345,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Wheel\\prize_burst.png",
+    "exists": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5595,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\panda.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4023,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\fox.png",
+    "exists": true,
+    "size": [
+      1278,
+      1230
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3632,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\rabbit.png",
+    "exists": true,
+    "size": [
+      1261,
+      1247
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4793,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\cat.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.617,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\monkey.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3748,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\koala.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3315,
+    "corner_alpha": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 2,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\border_standard.png",
+    "exists": true,
+    "size": [
+      1263,
+      1246
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6533,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Avatars\\border_premium.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7025,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Leaderboard\\row.png",
+    "exists": true,
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2982,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Leaderboard\\current_player_border.png",
+    "exists": true,
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6408,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 4,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_gold.png",
+    "exists": true,
+    "size": [
+      1278,
+      1230
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5606,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_silver.png",
+    "exists": true,
+    "size": [
+      1261,
+      1247
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5469,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_bronze.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.1801,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 5,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\first_puzzle.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4979,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\first_perfect.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3911,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_10.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4119,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_50.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4055,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_100.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.3441,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\hard_completion.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4084,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\master_completion.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4274,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Achievements\\collection_complete.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.344,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Album\\thumbnail_frame.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7117,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Album\\page_decoration.png",
+    "exists": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7101,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Album\\collection_badge.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.4421,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Tutorial\\hand_pointer.png",
+    "exists": true,
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.6176,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Tutorial\\direction_arrow.png",
+    "exists": true,
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.5939,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Tutorial\\hint_tile_outline.png",
+    "exists": true,
+    "size": [
+      1265,
+      1243
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7166,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 0,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Tutorial\\correct_tile_overlay.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2621,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "center_alpha": 124,
+    "edge_alpha_max": 2,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Effects\\sparkle.png",
+    "exists": true,
+    "size": [
+      1261,
+      1247
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.7377,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Effects\\soft_glow.png",
+    "exists": true,
+    "size": [
+      1263,
+      1246
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.1621,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 2,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Effects\\confetti.png",
+    "exists": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.8396,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 254,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Packs\\animals.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Packs\\ocean.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Packs\\space.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Packs\\dinosaurs.png",
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Events\\blank_banner.png",
+    "exists": true,
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.2757,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Effects\\confetti_green.png",
+    "exists": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.9034,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Effects\\confetti_pink.png",
+    "exists": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.8434,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 252,
+    "edge_alpha_max": 0,
+    "review_background": false
+  },
+  {
+    "asset": "Assets\\UI\\Sprites\\Generated\\Journey\\chapter_milestone.png",
+    "exists": true,
+    "size": [
+      1312,
+      1199
+    ],
+    "mode": "RGBA",
+    "transparent_fraction": 0.532,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_alpha": 253,
+    "edge_alpha_max": 1,
+    "review_background": false
+  }
+]

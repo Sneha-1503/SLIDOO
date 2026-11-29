@@ -1,0 +1,23 @@
+[
+  {
+    "category": "Effects",
+    "name": "confetti_green",
+    "subject": "ONE small curved bright green ribbon confetti strip, simple rounded silhouette, no leaves or wood decoration",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: ONE small curved bright green ribbon confetti strip, simple rounded silhouette, no leaves or wood decoration. Isolated single sprite, fully visible, clear margin, genuine transparent background, no backdrop or shadows."
+  },
+  {
+    "category": "Effects",
+    "name": "confetti_pink",
+    "subject": "ONE small pink diamond shaped confetti piece, rounded corners, simple silhouette, no leaves or wood decoration",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: ONE small pink diamond shaped confetti piece, rounded corners, simple silhouette, no leaves or wood decoration. Isolated single sprite, fully visible, clear margin, genuine transparent background, no backdrop or shadows."
+  },
+  {
+    "category": "Journey",
+    "name": "chapter_milestone",
+    "subject": "Generic chapter milestone decoration: small rounded golden wooden pedestal topped by a golden star with green leaf wreath; blank small plaque on pedestal, no number, no text, isolated front view",
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Generic chapter milestone decoration: small rounded golden wooden pedestal topped by a golden star with green leaf wreath; blank small plaque on pedestal, no number, no text, isolated front view. Isolated single sprite, fully visible, clear margin, genuine transparent background, no backdrop or shadows."
+  }
+]

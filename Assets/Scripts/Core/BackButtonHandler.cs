@@ -30,6 +30,13 @@ namespace Slidoo
         {
             var ui = UIManager.Instance;
             if (ui == null) return;
+            if (ui.CloseDailyStreakOnBack()) return;
+            if (ui.CloseChallengesOnBack()) return;
+            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active && !GameManager.Instance.IsPlaying)
+            { ChallengeRuntime.Instance.ReturnToHub(); return; }
+            if (ui.CloseCollectionOnBack()) return;
+            if (ui.CloseEconomyOnBack()) return;
+            if (ui.CloseGameplaySettingsOnBack()) return;
 
             switch (ui.CurrentScreen)
             {

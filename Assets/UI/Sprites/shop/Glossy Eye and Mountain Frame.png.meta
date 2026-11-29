@@ -1,0 +1,1573 @@
+fileFormatVersion: 2
+guid: 529d6d473988d6540a78a0b466571632
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8345620692171602818
+    second: Glossy Eye and Mountain Frame_0
+  - first:
+      213: 1151169559676465156
+    second: Glossy Eye and Mountain Frame_1
+  - first:
+      213: -921146136619963106
+    second: Glossy Eye and Mountain Frame_2
+  - first:
+      213: -3675403695047326765
+    second: Glossy Eye and Mountain Frame_3
+  - first:
+      213: -5248649149448335464
+    second: Glossy Eye and Mountain Frame_4
+  - first:
+      213: 7118506379932597134
+    second: Glossy Eye and Mountain Frame_5
+  - first:
+      213: 9164979121293313793
+    second: Glossy Eye and Mountain Frame_6
+  - first:
+      213: -2943592046173607986
+    second: Glossy Eye and Mountain Frame_7
+  - first:
+      213: 8772913497912147410
+    second: Glossy Eye and Mountain Frame_8
+  - first:
+      213: 6869439941750001561
+    second: Glossy Eye and Mountain Frame_9
+  - first:
+      213: -3396732760259515708
+    second: Glossy Eye and Mountain Frame_10
+  - first:
+      213: 5475486521064139937
+    second: Glossy Eye and Mountain Frame_11
+  - first:
+      213: -296184948348837130
+    second: Glossy Eye and Mountain Frame_12
+  - first:
+      213: -1068085971820217881
+    second: Glossy Eye and Mountain Frame_13
+  - first:
+      213: -8208507610419087492
+    second: Glossy Eye and Mountain Frame_14
+  - first:
+      213: -3772784369913600347
+    second: Glossy Eye and Mountain Frame_15
+  - first:
+      213: -2577753928884501357
+    second: Glossy Eye and Mountain Frame_16
+  - first:
+      213: -2025624760036863090
+    second: Glossy Eye and Mountain Frame_17
+  - first:
+      213: 4618533417664346887
+    second: Glossy Eye and Mountain Frame_18
+  - first:
+      213: -5685429127044374954
+    second: Glossy Eye and Mountain Frame_19
+  - first:
+      213: -8701110233437424941
+    second: Glossy Eye and Mountain Frame_20
+  - first:
+      213: 1104952987312139417
+    second: Glossy Eye and Mountain Frame_21
+  - first:
+      213: 4777981489372696036
+    second: Glossy Eye and Mountain Frame_22
+  - first:
+      213: 7065735196369244081
+    second: Glossy Eye and Mountain Frame_23
+  - first:
+      213: -4912261738269557262
+    second: Glossy Eye and Mountain Frame_24
+  - first:
+      213: -6805985215720791035
+    second: Glossy Eye and Mountain Frame_25
+  - first:
+      213: -737415696762909852
+    second: Glossy Eye and Mountain Frame_26
+  - first:
+      213: 3648002465944728257
+    second: Glossy Eye and Mountain Frame_27
+  - first:
+      213: 7980511020169829715
+    second: Glossy Eye and Mountain Frame_28
+  - first:
+      213: -3162225728335164902
+    second: Glossy Eye and Mountain Frame_29
+  - first:
+      213: -197936026934959357
+    second: Glossy Eye and Mountain Frame_30
+  - first:
+      213: 6016673172010907624
+    second: Glossy Eye and Mountain Frame_31
+  - first:
+      213: 3275790555343726312
+    second: Glossy Eye and Mountain Frame_32
+  - first:
+      213: -2784929074659875173
+    second: Glossy Eye and Mountain Frame_33
+  - first:
+      213: -4143022069548909157
+    second: Glossy Eye and Mountain Frame_34
+  - first:
+      213: 4507826538316631247
+    second: Glossy Eye and Mountain Frame_35
+  - first:
+      213: 7838250718458708341
+    second: Glossy Eye and Mountain Frame_36
+  - first:
+      213: 3475867424482907659
+    second: Glossy Eye and Mountain Frame_37
+  - first:
+      213: -2575471477239064077
+    second: Glossy Eye and Mountain Frame_38
+  - first:
+      213: -2651505133712194112
+    second: Glossy Eye and Mountain Frame_39
+  - first:
+      213: -7234060656471041799
+    second: Glossy Eye and Mountain Frame_40
+  - first:
+      213: 6751135069709907524
+    second: Glossy Eye and Mountain Frame_41
+  - first:
+      213: 1790947162496879340
+    second: Glossy Eye and Mountain Frame_42
+  - first:
+      213: 5460280828628458893
+    second: Glossy Eye and Mountain Frame_43
+  - first:
+      213: 5363264835508310817
+    second: Glossy Eye and Mountain Frame_44
+  - first:
+      213: 3090654667253588412
+    second: Glossy Eye and Mountain Frame_45
+  - first:
+      213: 5988118693396977230
+    second: Glossy Eye and Mountain Frame_46
+  - first:
+      213: 1763735491050583360
+    second: Glossy Eye and Mountain Frame_47
+  - first:
+      213: -384671887824075982
+    second: Glossy Eye and Mountain Frame_48
+  - first:
+      213: -3835467248440843693
+    second: Glossy Eye and Mountain Frame_49
+  - first:
+      213: -2210731771562425819
+    second: Glossy Eye and Mountain Frame_50
+  - first:
+      213: 114870457369775539
+    second: Glossy Eye and Mountain Frame_51
+  - first:
+      213: 7464559558625690123
+    second: Glossy Eye and Mountain Frame_52
+  - first:
+      213: 76107325032218344
+    second: Glossy Eye and Mountain Frame_53
+  - first:
+      213: -7663691711260047812
+    second: Glossy Eye and Mountain Frame_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_0
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1052
+        width: 304
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28bb9037dc991d370800000000000000
+      internalID: 8345620692171602818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_1
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1130
+        width: 50
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40032c88d96c9ff00800000000000000
+      internalID: 1151169559676465156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_2
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1064
+        width: 100
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d2b8c187e6733f0800000000000000
+      internalID: -921146136619963106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_3
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 1146
+        width: 203
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3cb8effc75efcc0800000000000000
+      internalID: -3675403695047326765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_4
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 1144
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89fc978386d0927b0800000000000000
+      internalID: -5248649149448335464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_5
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1138
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8bfb3b46d30ac260800000000000000
+      internalID: 7118506379932597134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_6
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1040
+        width: 89
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1074f82e3fb803f70800000000000000
+      internalID: 9164979121293313793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_7
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 1130
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7282c31a24627d0800000000000000
+      internalID: -2943592046173607986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_8
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1114
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd78407856afb970800000000000000
+      internalID: 8772913497912147410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_9
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 1088
+        width: 60
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f83ed2b37255f50800000000000000
+      internalID: 6869439941750001561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1082
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4caaccb1d816cd0d0800000000000000
+      internalID: -3396732760259515708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_11
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1018
+        width: 68
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aca7740bf5dcfb40800000000000000
+      internalID: 5475486521064139937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_12
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1058
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2a9d5db5db3ebf0800000000000000
+      internalID: -296184948348837130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_13
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 1049
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9f314b7756d21f0800000000000000
+      internalID: -1068085971820217881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_14
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1019
+        width: 78
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7731e0a1d5851e80800000000000000
+      internalID: -8208507610419087492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1054
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a66729ca9064abc0800000000000000
+      internalID: -3772784369913600347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_16
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 1036
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394c87e857af93cd0800000000000000
+      internalID: -2577753928884501357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_17
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1028
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8354c1530983e3e0800000000000000
+      internalID: -2025624760036863090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_18
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 738
+        width: 198
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b772f5ca3581040800000000000000
+      internalID: 4618533417664346887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_19
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 622
+        width: 187
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e5cd6e45c4911b0800000000000000
+      internalID: -5685429127044374954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_20
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 232
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d23278d7527f3780800000000000000
+      internalID: -8701110233437424941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_21
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 224
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c2f3e33e4955f00800000000000000
+      internalID: 1104952987312139417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_22
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 194
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed837989dcce4240800000000000000
+      internalID: 4777981489372696036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_23
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 176
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf4098a9b88e0260800000000000000
+      internalID: 7065735196369244081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_24
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 188
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd33bea9f324dbb0800000000000000
+      internalID: -4912261738269557262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_25
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 183
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504e66681884c81a0800000000000000
+      internalID: -6805985215720791035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_26
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 136
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b46aea45c24c5f0800000000000000
+      internalID: -737415696762909852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_27
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 144
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c272623aee40a230800000000000000
+      internalID: 3648002465944728257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_28
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 144
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35d10538d7870ce60800000000000000
+      internalID: 7980511020169829715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_29
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 142
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a4bfa44748d14d0800000000000000
+      internalID: -3162225728335164902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_30
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 149
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3032a427b3ac04df0800000000000000
+      internalID: -197936026934959357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_31
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 119
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7355b4f548f7350800000000000000
+      internalID: 6016673172010907624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_32
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 130
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6a7d97722f57d20800000000000000
+      internalID: 3275790555343726312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_33
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 119
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96ad3403c1f959d0800000000000000
+      internalID: -2784929074659875173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_34
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 138
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9dfeefd0670186c0800000000000000
+      internalID: -4143022069548909157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_35
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 117
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc01756a540f8e30800000000000000
+      internalID: 4507826538316631247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_36
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 103
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5718e26ef7f07cc60800000000000000
+      internalID: 7838250718458708341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_37
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 117
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06d7a2b103cc3030800000000000000
+      internalID: 3475867424482907659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_38
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 99
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9d30e3656124cd0800000000000000
+      internalID: -2575471477239064077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_39
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 81
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5c5f01126f33bd0800000000000000
+      internalID: -2651505133712194112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_40
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 66
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f81a6f19247b9b90800000000000000
+      internalID: -7234060656471041799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_41
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 81
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446bdbca399d0bd50800000000000000
+      internalID: 6751135069709907524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_42
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 78
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceace1894f8bad810800000000000000
+      internalID: 1790947162496879340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_43
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 81
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d564cdb70d6cb40800000000000000
+      internalID: 5460280828628458893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_44
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 79
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12311dcb3f42e6a40800000000000000
+      internalID: 5363264835508310817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_45
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 78
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1ad0d7b0634ea20800000000000000
+      internalID: 3090654667253588412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_46
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 63
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e469dc8a9321a1350800000000000000
+      internalID: 5988118693396977230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_47
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 57
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045b1dd951c0a7810800000000000000
+      internalID: 1763735491050583360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_48
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 68
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233ca23c4fe59aaf0800000000000000
+      internalID: -384671887824075982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_49
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 49
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352e905dbdea5cac0800000000000000
+      internalID: -3835467248440843693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_50
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 41
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5220a5eaa27e151e0800000000000000
+      internalID: -2210731771562425819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_51
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 31
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd46b6821a189100800000000000000
+      internalID: 114870457369775539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_52
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 49
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0281a0ae51779760800000000000000
+      internalID: 7464559558625690123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_53
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 23
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eeb95975336e0100800000000000000
+      internalID: 76107325032218344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Eye and Mountain Frame_54
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c364d3a1ef815a590800000000000000
+      internalID: -7663691711260047812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Eye and Mountain Frame_0: 8345620692171602818
+      Glossy Eye and Mountain Frame_1: 1151169559676465156
+      Glossy Eye and Mountain Frame_10: -3396732760259515708
+      Glossy Eye and Mountain Frame_11: 5475486521064139937
+      Glossy Eye and Mountain Frame_12: -296184948348837130
+      Glossy Eye and Mountain Frame_13: -1068085971820217881
+      Glossy Eye and Mountain Frame_14: -8208507610419087492
+      Glossy Eye and Mountain Frame_15: -3772784369913600347
+      Glossy Eye and Mountain Frame_16: -2577753928884501357
+      Glossy Eye and Mountain Frame_17: -2025624760036863090
+      Glossy Eye and Mountain Frame_18: 4618533417664346887
+      Glossy Eye and Mountain Frame_19: -5685429127044374954
+      Glossy Eye and Mountain Frame_2: -921146136619963106
+      Glossy Eye and Mountain Frame_20: -8701110233437424941
+      Glossy Eye and Mountain Frame_21: 1104952987312139417
+      Glossy Eye and Mountain Frame_22: 4777981489372696036
+      Glossy Eye and Mountain Frame_23: 7065735196369244081
+      Glossy Eye and Mountain Frame_24: -4912261738269557262
+      Glossy Eye and Mountain Frame_25: -6805985215720791035
+      Glossy Eye and Mountain Frame_26: -737415696762909852
+      Glossy Eye and Mountain Frame_27: 3648002465944728257
+      Glossy Eye and Mountain Frame_28: 7980511020169829715
+      Glossy Eye and Mountain Frame_29: -3162225728335164902
+      Glossy Eye and Mountain Frame_3: -3675403695047326765
+      Glossy Eye and Mountain Frame_30: -197936026934959357
+      Glossy Eye and Mountain Frame_31: 6016673172010907624
+      Glossy Eye and Mountain Frame_32: 3275790555343726312
+      Glossy Eye and Mountain Frame_33: -2784929074659875173
+      Glossy Eye and Mountain Frame_34: -4143022069548909157
+      Glossy Eye and Mountain Frame_35: 4507826538316631247
+      Glossy Eye and Mountain Frame_36: 7838250718458708341
+      Glossy Eye and Mountain Frame_37: 3475867424482907659
+      Glossy Eye and Mountain Frame_38: -2575471477239064077
+      Glossy Eye and Mountain Frame_39: -2651505133712194112
+      Glossy Eye and Mountain Frame_4: -5248649149448335464
+      Glossy Eye and Mountain Frame_40: -7234060656471041799
+      Glossy Eye and Mountain Frame_41: 6751135069709907524
+      Glossy Eye and Mountain Frame_42: 1790947162496879340
+      Glossy Eye and Mountain Frame_43: 5460280828628458893
+      Glossy Eye and Mountain Frame_44: 5363264835508310817
+      Glossy Eye and Mountain Frame_45: 3090654667253588412
+      Glossy Eye and Mountain Frame_46: 5988118693396977230
+      Glossy Eye and Mountain Frame_47: 1763735491050583360
+      Glossy Eye and Mountain Frame_48: -384671887824075982
+      Glossy Eye and Mountain Frame_49: -3835467248440843693
+      Glossy Eye and Mountain Frame_5: 7118506379932597134
+      Glossy Eye and Mountain Frame_50: -2210731771562425819
+      Glossy Eye and Mountain Frame_51: 114870457369775539
+      Glossy Eye and Mountain Frame_52: 7464559558625690123
+      Glossy Eye and Mountain Frame_53: 76107325032218344
+      Glossy Eye and Mountain Frame_54: -7663691711260047812
+      Glossy Eye and Mountain Frame_6: 9164979121293313793
+      Glossy Eye and Mountain Frame_7: -2943592046173607986
+      Glossy Eye and Mountain Frame_8: 8772913497912147410
+      Glossy Eye and Mountain Frame_9: 6869439941750001561
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -16,6 +16,10 @@ namespace Slidoo
         public int      CurrentShuffleDepth{ get; private set; }
 
         // ── Runtime state ────────────────────────────────────────────────────────
+        public bool UsedPowerup { get; private set; }
+        public void MarkPowerupUsed() => UsedPowerup = true;
+        public void EndSession() { IsPlaying = false; IsPaused = true; }
+        public int LastCoinReward { get; private set; }
         public int   MoveCount   { get; private set; }
         public float ElapsedTime { get; private set; }
         public bool  IsPlaying   { get; private set; }
@@ -49,6 +53,7 @@ namespace Slidoo
             CurrentMode         = mode;
             CurrentLevelIndex   = levelIndex;
             CurrentShuffleDepth = ModeConfig.GetShuffleDepth(mode, levelIndex);
+            UsedPowerup = false;
             MoveCount           = 0;
             ElapsedTime         = 0f;
             IsPlaying           = true;
@@ -58,6 +63,11 @@ namespace Slidoo
         public void RegisterMove()
         {
             if (!IsPlaying || IsPaused) return;
+            if (MoveCount == 0)
+            {
+                var save = SaveManager.Instance;
+                save.Transact(data => ChallengeRules.RecordPlay(data, save.ChallengeConfig, SaveManager.Today));
+            }
             MoveCount++;
             OnMoveCountChanged?.Invoke(MoveCount);
         }
@@ -75,6 +85,7 @@ namespace Slidoo
 
         public void RestartLevel()
         {
+            UsedPowerup = false;
             MoveCount   = 0;
             ElapsedTime = 0f;
             IsPlaying   = true;
@@ -84,7 +95,11 @@ namespace Slidoo
         /// <summary>Called by BoardManager when win condition is detected.</summary>
         public void OnPuzzleSolved()
         {
+            if (!IsPlaying) return;
+            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active)
+            { ChallengeRuntime.Instance.Complete(); return; }
             IsPlaying = false;
+            SaveManager.Instance.RefreshDaily();
             int stars = ModeConfig.GetStars(MoveCount, CurrentShuffleDepth);
 
             var save      = SaveManager.Instance.Data;
@@ -116,6 +131,10 @@ namespace Slidoo
                 }
             }
 
+            LastCoinReward = EconomyRules.AwardLevel(save, SaveManager.Instance.EconomyConfig,
+                (int)CurrentMode, CurrentLevelIndex, stars);
+            ChallengeRules.RecordPuzzle(save, SaveManager.Instance.ChallengeConfig,
+                (int)CurrentMode, CurrentLevelIndex, stars, UsedPowerup);
             SaveManager.Instance.SaveData();
             OnLevelWon?.Invoke(stars, MoveCount, ElapsedTime, newModeUnlocked);
         }

@@ -13,6 +13,10 @@ namespace Slidoo
         [SerializeField] private Toggle soundToggle;
         [SerializeField] private Toggle musicToggle;
         [SerializeField] private Button closeButton;
+        [Header("Gameplay settings")]
+        [SerializeField] private bool gameplaySettings;
+        [SerializeField] private Toggle vibrationToggle;
+        [SerializeField] private Button controlButton;
 
         [Header("ON / OFF button appearance")]
         [SerializeField] private Sprite onSprite;
@@ -39,6 +43,7 @@ namespace Slidoo
 #endif
             ConfigureToggle(soundToggle);
             ConfigureToggle(musicToggle);
+            ConfigureToggle(vibrationToggle);
         }
 
         private void ConfigureToggle(Toggle toggle)
@@ -95,6 +100,11 @@ namespace Slidoo
             musicToggle.SetIsOnWithoutNotify(data.musicEnabled);
             SetStateImage(soundToggle);
             SetStateImage(musicToggle);
+            if (vibrationToggle != null)
+            {
+                vibrationToggle.SetIsOnWithoutNotify(data.vibrationEnabled);
+                SetStateImage(vibrationToggle);
+            }
         }
 
         private void Start()
@@ -102,6 +112,14 @@ namespace Slidoo
             soundToggle.onValueChanged.AddListener(OnSoundToggle);
             musicToggle.onValueChanged.AddListener(OnMusicToggle);
             closeButton.onClick.AddListener(OnClose);
+            if (vibrationToggle != null) vibrationToggle.onValueChanged.AddListener(on =>
+            {
+                SaveManager.Instance.Data.vibrationEnabled = on;
+                SaveManager.Instance.SaveData();
+                SetStateImage(vibrationToggle);
+            });
+            if (controlButton != null) controlButton.onClick.AddListener(() =>
+                UIManager.Instance.ShowGameplayControls());
         }
 
         private void OnSoundToggle(bool on)
@@ -120,7 +138,8 @@ namespace Slidoo
         private void OnClose()
         {
             AudioManager.Instance.PlayButtonClick();
-            UIManager.Instance.HideSettingsPopup();
+            if (gameplaySettings) UIManager.Instance.HideGameplaySettings();
+            else UIManager.Instance.HideSettingsPopup();
         }
     }
 }

@@ -17,13 +17,46 @@ namespace Slidoo
         [SerializeField] private TMP_Text loadingPercent;
         [SerializeField, Min(0)] private float completedHoldDuration = 1f;
         [SerializeField, HideInInspector] private bool timingUpdated;
+        [Header("Responsive loading layout")]
+        [SerializeField, Range(.1f, .95f)] private float loadingWidth = .6f;
+        [SerializeField, Range(.05f, .4f)] private float loadingBottom = .12f;
+        [SerializeField, Min(8)] private float loadingHeight = 24;
         private float _timer;
+
+        private void LayoutLoading()
+        {
+            if (loadingFill == null) return;
+            var track = (RectTransform)loadingFill.transform.parent;
+            var screen = transform.parent as RectTransform;
+            if (screen == null) return;
+            track.anchorMin = track.anchorMax = new Vector2(.5f, .5f);
+            track.pivot = new Vector2(.5f, .5f);
+            track.sizeDelta = new Vector2(screen.rect.width * loadingWidth, loadingHeight);
+            track.position = screen.TransformPoint(new Vector3(screen.rect.center.x,
+                screen.rect.yMin + screen.rect.height * loadingBottom, 0));
+            track.rotation = screen.rotation;
+            track.localScale = Vector3.one;
+        }
+
+        private void SetProgress(float progress)
+        {
+            var rect = loadingFill.rectTransform;
+            rect.localScale = Vector3.one;
+            rect.localRotation = Quaternion.identity;
+            rect.pivot = new Vector2(0, .5f);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = new Vector2(progress, 1);
+            rect.offsetMin = new Vector2(4, 4);
+            rect.offsetMax = new Vector2(4 - 8 * progress, -4);
+            loadingPercent.text = $"{Mathf.FloorToInt(progress * 100)}%";
+        }
 
         public void EnsureLoadingBar()
         {
             if (loadingFill != null)
             {
                 EnsurePercentage();
+                LayoutLoading();
                 return;
             }
             var track = new GameObject("LoadingBar", typeof(RectTransform), typeof(Image));
@@ -70,9 +103,8 @@ namespace Slidoo
         public void BeginLoading()
         {
             EnsureLoadingBar();
-            loadingFill.rectTransform.localScale = new Vector3(0, 1, 1);
-            loadingFill.rectTransform.pivot = new Vector2(0, .5f);
-            loadingPercent.text = "0%";
+            LayoutLoading();
+            SetProgress(0);
             _timer = 0f;
             _done  = false;
         }
@@ -81,8 +113,8 @@ namespace Slidoo
         {
             if (_done) return;
             _timer += Time.unscaledDeltaTime;
-            loadingFill.rectTransform.localScale = new Vector3(Mathf.Clamp01(_timer / Mathf.Max(.1f, duration)), 1, 1);
-            loadingPercent.text = $"{Mathf.FloorToInt(Mathf.Clamp01(_timer / Mathf.Max(.1f, duration)) * 100)}%";
+            LayoutLoading();
+            SetProgress(Mathf.Clamp01(_timer / Mathf.Max(.1f, duration)));
             if (_timer >= Mathf.Max(.1f, duration) + completedHoldDuration)
             {
                 _done = true;

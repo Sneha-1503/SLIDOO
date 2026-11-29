@@ -4,6 +4,20 @@ using UnityEngine;
 namespace Slidoo
 {
     // ─── Enums ──────────────────────────────────────────────────────────────────
+    public static class HudNumber
+    {
+        public static string Format(int value)
+        {
+            long magnitude = Math.Abs((long)value);
+            if (magnitude < 1000) return value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            long divisor = magnitude >= 1000000000 ? 1000000000 : magnitude >= 1000000 ? 1000000 : 1000;
+            string suffix = divisor == 1000000000 ? "B" : divisor == 1000000 ? "M" : "K";
+            // Truncate to avoid displaying more spendable coins than the player owns.
+            decimal compact = Math.Truncate((decimal)value * 10 / divisor) / 10;
+            return compact.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + suffix;
+        }
+    }
+
     public enum GameMode    { Easy = 0, Medium = 1, Hard = 2, Master = 3 }
     public enum ControlType { Swipe = 0, Tap = 1, Drag = 2 }
 
@@ -41,6 +55,7 @@ namespace Slidoo
     {
         public bool  unlocked;
         public int   stars;      // 0 = not completed yet
+        public int   coinsAwarded;
         public int   bestMoves;
         public float bestTime;
 
@@ -84,6 +99,11 @@ namespace Slidoo
         public ModeSave[] modes;
         public bool soundEnabled  = true;
         public bool musicEnabled  = true;
+        public int coins = 0;
+        public int gems;
+        public ChallengeSave challenges = new ChallengeSave();
+        public EconomyState economy = new EconomyState();
+        public bool vibrationEnabled = true;
         public int  controlType   = 0;   // ControlType enum index
 
         public GameSaveData()

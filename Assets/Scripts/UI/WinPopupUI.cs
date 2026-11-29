@@ -18,6 +18,8 @@ namespace Slidoo
         [SerializeField] private Color earnedStarColor = Color.white;
         [SerializeField] private Color emptyStarColor = new Color(.3f, .3f, .3f, 1f);
 
+        [SerializeField] private TMP_Text coinsRewardText;
+
         [Header("Stats")]
         [SerializeField] private TMP_Text movesText;
         [SerializeField] private TMP_Text timeText;
@@ -55,6 +57,8 @@ namespace Slidoo
                 if (sprite != null) image.sprite = sprite;
                 image.color = earned ? earnedStarColor : emptyStarColor;
             }
+
+            if (coinsRewardText != null) coinsRewardText.text = $"+{GameManager.Instance.LastCoinReward} coins";
 
             // Stats
             if (movesText != null) movesText.text = $"{moves} Moves";

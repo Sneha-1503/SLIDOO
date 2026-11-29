@@ -19,6 +19,7 @@ namespace Slidoo
         [SerializeField] private Image[] indicatorCircles = new Image[3];
         [SerializeField] private GameObject[] indicatorTicks = new GameObject[3];
         [SerializeField] private Sprite circleSprite;
+        [SerializeField] private Sprite selectedCheckSprite;
         [SerializeField] private Color selectedColor = new Color(.2f, .7f, .2f, 1f);
         [SerializeField] private Color unselectedColor = new Color(.38f, .17f, .07f, 1f);
         [SerializeField] private Color tickColor = Color.white;
@@ -29,6 +30,9 @@ namespace Slidoo
         public void EnsureIndicators()
         {
 #if UNITY_EDITOR
+            if (selectedCheckSprite == null)
+                selectedCheckSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
+                    "Assets/UI/Sprites/ControlSettings/btn_check.png");
             if (circleSprite == null)
                 circleSprite = UnityEditor.AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
 #endif
@@ -103,7 +107,7 @@ namespace Slidoo
                 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return;
                 foreach (var popup in Object.FindObjectsByType<ControlSettingsPopupUI>(
                     FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    if (popup.gameObject.scene.IsValid() && popup.circleSprite == null)
+                    if (popup.gameObject.scene.IsValid() && (popup.circleSprite == null || popup.selectedCheckSprite == null))
                         popup.CreateEditableIndicators();
             };
         }
@@ -142,11 +146,13 @@ namespace Slidoo
             for (int i = 0; i < indicatorCircles.Length; i++)
             {
                 if (indicatorCircles[i] == null || indicatorTicks[i] == null) continue;
-                indicatorCircles[i].sprite = circleSprite;
+                bool useCheckAsset = i == selected && selectedCheckSprite != null;
+                indicatorCircles[i].sprite = useCheckAsset ? selectedCheckSprite : circleSprite;
                 indicatorCircles[i].preserveAspect = true;
                 indicatorCircles[i].raycastTarget = false;
-                indicatorCircles[i].color = i == selected ? selectedColor : unselectedColor;
-                indicatorTicks[i].SetActive(i == selected);
+                indicatorCircles[i].color = useCheckAsset ? Color.white
+                    : i == selected ? selectedColor : unselectedColor;
+                indicatorTicks[i].SetActive(i == selected && !useCheckAsset);
                 foreach (var stroke in indicatorTicks[i].GetComponentsInChildren<Image>(true))
                     stroke.color = tickColor;
             }

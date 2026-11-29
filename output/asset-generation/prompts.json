@@ -1,0 +1,649 @@
+{
+  "mode": "built-in image_gen",
+  "jobs": [
+    {
+      "category": "Coins",
+      "name": "coin_single",
+      "subject": "Single gold coin, embossed star",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single gold coin, embossed star. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Coins",
+      "name": "coin_stack",
+      "subject": "Small stack of five thick gold coins with embossed star on visible coin",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Small stack of five thick gold coins with embossed star on visible coin. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Coins",
+      "name": "coin_pile",
+      "subject": "Large generous compact pile of gold coins with embossed stars",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Large generous compact pile of gold coins with embossed stars. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Gameplay",
+      "name": "hint_bulb",
+      "subject": "Golden glowing light bulb with wood-toned rounded base",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Golden glowing light bulb with wood-toned rounded base. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Gameplay",
+      "name": "undo_arrow",
+      "subject": "Single thick golden curved counterclockwise undo arrow",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single thick golden curved counterclockwise undo arrow. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Gameplay",
+      "name": "classic_slide",
+      "subject": "Four short golden directional arrows pointing up down left right around an empty central gap",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Four short golden directional arrows pointing up down left right around an empty central gap. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Gameplay",
+      "name": "free_swap",
+      "subject": "Two green and gold curved arrows exchanging positions, clear swap symbol",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Two green and gold curved arrows exchanging positions, clear swap symbol. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Gameplay",
+      "name": "relax_leaf",
+      "subject": "Single fresh rounded green jungle leaf with warm brown stem",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single fresh rounded green jungle leaf with warm brown stem. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "shop",
+      "subject": "Tiny friendly wooden shop stall with green leaf awning",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Tiny friendly wooden shop stall with green leaf awning. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "album",
+      "subject": "Closed rounded wood-bound photo album with small picture emblem",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Closed rounded wood-bound photo album with small picture emblem. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "daily_calendar",
+      "subject": "Wood-bound calendar icon with blank cream page and two binding rings, no dates or grid numbers",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Wood-bound calendar icon with blank cream page and two binding rings, no dates or grid numbers. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "trophy",
+      "subject": "Golden trophy cup with leafy handles and wooden foot",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Golden trophy cup with leafy handles and wooden foot. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "missions",
+      "subject": "Wooden clipboard with three blank short recessed rows and a leaf seal, no writing",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Wooden clipboard with three blank short recessed rows and a leaf seal, no writing. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "achievements",
+      "subject": "Golden star medallion on green ribbon",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Golden star medallion on green ribbon. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Navigation",
+      "name": "profile",
+      "subject": "Friendly neutral head-and-shoulders silhouette carved in warm wood inside round frame",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Friendly neutral head-and-shoulders silhouette carved in warm wood inside round frame. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Progression",
+      "name": "xp_symbol",
+      "subject": "Golden five-point star with a little bright green upward arrow; NO letters XP",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Golden five-point star with a little bright green upward arrow; NO letters XP. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Progression",
+      "name": "player_level_badge",
+      "subject": "Blank rounded wooden shield badge with gold trim and large completely empty center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank rounded wooden shield badge with gold trim and large completely empty center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Progression",
+      "name": "rank_bronze",
+      "subject": "Bronze shield rank badge with one small embossed leaf",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Bronze shield rank badge with one small embossed leaf. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Progression",
+      "name": "rank_silver",
+      "subject": "Silver shield rank badge with two small embossed leaves",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Silver shield rank badge with two small embossed leaves. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Progression",
+      "name": "rank_gold",
+      "subject": "Gold shield rank badge with three small embossed leaves",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Gold shield rank badge with three small embossed leaves. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Rewards",
+      "name": "gift_closed",
+      "subject": "Closed rounded golden gift box with bright green ribbon bow",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Closed rounded golden gift box with bright green ribbon bow. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Rewards",
+      "name": "gift_open",
+      "subject": "Open rounded golden gift box with bright green ribbon, lid lifted above empty box; no contents",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Open rounded golden gift box with bright green ribbon, lid lifted above empty box; no contents. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Rewards",
+      "name": "chest_closed",
+      "subject": "Closed friendly rounded wooden treasure chest with gold bands and green leaf accent",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Closed friendly rounded wooden treasure chest with gold bands and green leaf accent. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Rewards",
+      "name": "chest_open",
+      "subject": "Open friendly rounded wooden treasure chest with gold bands and green leaf accent, empty golden interior",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Open friendly rounded wooden treasure chest with gold bands and green leaf accent, empty golden interior. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Account",
+      "name": "guest_avatar",
+      "subject": "Friendly anonymous cream head-and-shoulders silhouette on round wood medallion with small green leaf",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Friendly anonymous cream head-and-shoulders silhouette on round wood medallion with small green leaf. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Account",
+      "name": "cloud_saved",
+      "subject": "Soft cream cloud with prominent green check mark",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Soft cream cloud with prominent green check mark. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Account",
+      "name": "sync",
+      "subject": "Two rounded green and gold circular arrows forming synchronization cycle",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Two rounded green and gold circular arrows forming synchronization cycle. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Account",
+      "name": "sync_error",
+      "subject": "Two rounded synchronization arrows with small red-orange warning triangle containing simple exclamation symbol",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Two rounded synchronization arrows with small red-orange warning triangle containing simple exclamation symbol. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Photo",
+      "name": "gallery",
+      "subject": "Two overlapping rounded wooden photo cards; front card shows simplified green hill and golden sun",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Two overlapping rounded wooden photo cards; front card shows simplified green hill and golden sun. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Photo",
+      "name": "crop",
+      "subject": "Recognizable crop tool icon formed from two overlapping rounded golden right-angle corners",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Recognizable crop tool icon formed from two overlapping rounded golden right-angle corners. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Monetization",
+      "name": "rewarded_video",
+      "subject": "Rounded wooden video play tile with cream triangle play symbol and small star coin",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Rounded wooden video play tile with cream triangle play symbol and small star coin. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Monetization",
+      "name": "remove_ads",
+      "subject": "Small blank wooden advertising panel crossed with a red diagonal prohibition slash, NO words or letters",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Small blank wooden advertising panel crossed with a red diagonal prohibition slash, NO words or letters. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Monetization",
+      "name": "premium_pack",
+      "subject": "Premium rounded gold badge with green jewel and tiny leaf flourishes",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Premium rounded gold badge with green jewel and tiny leaf flourishes. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "item_card",
+      "subject": "Blank portrait shop item card, rounded golden wood border, cream empty opaque interior; broad uninterrupted blank area",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank portrait shop item card, rounded golden wood border, cream empty opaque interior; broad uninterrupted blank area. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "selected_border",
+      "subject": "Rounded square green and gold selected item border, entirely transparent center; no check mark",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Rounded square green and gold selected item border, entirely transparent center; no check mark. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "coin_price_badge",
+      "subject": "Blank horizontal pill-shaped wooden price badge, completely empty light golden center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank horizontal pill-shaped wooden price badge, completely empty light golden center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "hint_bundle",
+      "subject": "Bundle of three golden hint light bulbs tied with green ribbon",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Bundle of three golden hint light bulbs tied with green ribbon. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "starter_bundle",
+      "subject": "Starter bundle illustration: little wooden treasure basket holding gold coins, one hint bulb and wrapped green gift",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Starter bundle illustration: little wooden treasure basket holding gold coins, one hint bulb and wrapped green gift. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Shop",
+      "name": "preview_decoration",
+      "subject": "Square wooden preview area border with sparse leaves on corners, large fully transparent center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square wooden preview area border with sparse leaves on corners, large fully transparent center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Frames",
+      "name": "bamboo",
+      "subject": "Square bamboo puzzle board frame front-on, rounded golden green bamboo poles lashed at corners, subtle green leaves; large fully transparent square interior, no board or tiles",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square bamboo puzzle board frame front-on, rounded golden green bamboo poles lashed at corners, subtle green leaves; large fully transparent square interior, no board or tiles. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Frames",
+      "name": "flowers",
+      "subject": "Square golden wooden puzzle board frame front-on with colorful rounded flowers at corners; large fully transparent square interior, no board or tiles",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square golden wooden puzzle board frame front-on with colorful rounded flowers at corners; large fully transparent square interior, no board or tiles. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Frames",
+      "name": "candy",
+      "subject": "Square candy-themed puzzle board frame front-on, chunky pink cream twisted candy rails and small candy corner accents, brown outlines; large fully transparent square interior, no board or tiles",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square candy-themed puzzle board frame front-on, chunky pink cream twisted candy rails and small candy corner accents, brown outlines; large fully transparent square interior, no board or tiles. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Backgrounds",
+      "name": "beach",
+      "subject": "Portrait 3:4 full bleed sunny beach game background: turquoise sea, warm sand, palm leaves framing upper corners, shells at bottom corners, clear calm central play area; no text, characters, boards or UI",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Portrait 3:4 full bleed sunny beach game background: turquoise sea, warm sand, palm leaves framing upper corners, shells at bottom corners, clear calm central play area; no text, characters, boards or UI. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Backgrounds",
+      "name": "snow",
+      "subject": "Portrait 3:4 full bleed friendly snowy woodland game background: rounded snow-covered evergreens at sides, pale blue sky, soft snowbanks at bottom, clear calm central play area; no text, characters, boards or UI",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Portrait 3:4 full bleed friendly snowy woodland game background: rounded snow-covered evergreens at sides, pale blue sky, soft snowbanks at bottom, clear calm central play area; no text, characters, boards or UI. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Daily",
+      "name": "reward_card",
+      "subject": "Blank portrait daily reward card, rounded golden wood border and light cream empty opaque interior",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank portrait daily reward card, rounded golden wood border and light cream empty opaque interior. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Daily",
+      "name": "day_seven_card",
+      "subject": "Special portrait seventh-day reward card, ornate golden wooden border with leafy crown at top, broad empty cream center; no number, text or reward icon",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Special portrait seventh-day reward card, ornate golden wooden border with leafy crown at top, broad empty cream center; no number, text or reward icon. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Daily",
+      "name": "current_day_border",
+      "subject": "Portrait rounded rectangular bright green and golden highlight border only, fully transparent center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Portrait rounded rectangular bright green and golden highlight border only, fully transparent center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Daily",
+      "name": "mission_card",
+      "subject": "Blank wide horizontal mission row card, rounded golden wooden border, cream empty interior, aspect ratio 4:1",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank wide horizontal mission row card, rounded golden wooden border, cream empty interior, aspect ratio 4:1. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Daily",
+      "name": "daily_challenge",
+      "subject": "Rounded golden wooden challenge badge bearing a simple sun emblem and green leaf",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Rounded golden wooden challenge badge bearing a simple sun emblem and green leaf. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Daily",
+      "name": "weekly_challenge",
+      "subject": "Rounded golden wooden challenge badge bearing a crescent moon and small stars with green leaf",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Rounded golden wooden challenge badge bearing a crescent moon and small stars with green leaf. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "disc",
+      "subject": "Perfect circular FRONT VIEW spin wheel disc, exactly EIGHT equal 45-degree wedge segments alternating warm golden yellow and leafy green; thin brown radial dividers all meet exact center. Blank wedges, no prizes, no text, no numbers, no rim, no pointer, no central button, no stand. Entire circle centered and fully visible",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Perfect circular FRONT VIEW spin wheel disc, exactly EIGHT equal 45-degree wedge segments alternating warm golden yellow and leafy green; thin brown radial dividers all meet exact center. Blank wedges, no prizes, no text, no numbers, no rim, no pointer, no central button, no stand. Entire circle centered and fully visible. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "rim",
+      "subject": "Separate circular golden wooden wheel outer rim, front-on perfect circle, thick glossy rounded wood band with small evenly spaced gold studs, entire interior transparent; no disc, pointer or stand",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Separate circular golden wooden wheel outer rim, front-on perfect circle, thick glossy rounded wood band with small evenly spaced gold studs, entire interior transparent; no disc, pointer or stand. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "pointer",
+      "subject": "Separate fixed wheel pointer: chunky golden downward-pointing rounded triangular arrowhead with brown outline and little wooden round mounting knob above it; no wheel",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Separate fixed wheel pointer: chunky golden downward-pointing rounded triangular arrowhead with brown outline and little wooden round mounting knob above it; no wheel. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "spin_button",
+      "subject": "Blank round convex golden wooden center spin button, empty face, no text or symbol",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank round convex golden wooden center spin button, empty face, no text or symbol. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "stand",
+      "subject": "Symmetrical wooden spin-wheel stand/base: short stout vertical support centered above broad rounded wooden foot with small green leaves, front view, no wheel",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Symmetrical wooden spin-wheel stand/base: short stout vertical support centered above broad rounded wooden foot with small green leaves, front view, no wheel. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Wheel",
+      "name": "prize_burst",
+      "subject": "Warm golden prize reveal radial glow burst, soft luminous rays and tiny star sparkles; transparent fading outer edges, no central object or UI",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Warm golden prize reveal radial glow burst, soft luminous rays and tiny star sparkles; transparent fading outer edges, no central object or UI. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "panda",
+      "subject": "Cute friendly panda head and upper shoulders, black and cream fur, glossy big eyes, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly panda head and upper shoulders, black and cream fur, glossy big eyes, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "fox",
+      "subject": "Cute friendly orange fox head and upper shoulders, cream muzzle and ear interiors, glossy big eyes, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly orange fox head and upper shoulders, cream muzzle and ear interiors, glossy big eyes, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "rabbit",
+      "subject": "Cute friendly cream rabbit head and upper shoulders, long rounded ears, pink ear interiors, glossy big eyes, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly cream rabbit head and upper shoulders, long rounded ears, pink ear interiors, glossy big eyes, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "cat",
+      "subject": "Cute friendly orange tabby cat head and upper shoulders, cream muzzle, rounded ears, glossy big eyes, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly orange tabby cat head and upper shoulders, cream muzzle, rounded ears, glossy big eyes, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "monkey",
+      "subject": "Cute friendly brown monkey head and upper shoulders, cream face, rounded ears, glossy big eyes, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly brown monkey head and upper shoulders, cream face, rounded ears, glossy big eyes, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "koala",
+      "subject": "Cute friendly gray koala head and upper shoulders, fluffy rounded ears, cream chest, glossy big eyes, big dark nose, tiny smile, front view; no border",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Cute friendly gray koala head and upper shoulders, fluffy rounded ears, cream chest, glossy big eyes, big dark nose, tiny smile, front view; no border. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "border_standard",
+      "subject": "Round standard avatar border made of warm golden wood, smooth round outer edge, entirely transparent circular center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Round standard avatar border made of warm golden wood, smooth round outer edge, entirely transparent circular center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Avatars",
+      "name": "border_premium",
+      "subject": "Round premium avatar border made of gold with sparse green leaf flourishes and small crown at top, entirely transparent circular center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Round premium avatar border made of gold with sparse green leaf flourishes and small crown at top, entirely transparent circular center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Leaderboard",
+      "name": "row",
+      "subject": "Blank wide horizontal leaderboard row with rounded golden wood border and cream empty interior, aspect ratio 5:1; no icons or text",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank wide horizontal leaderboard row with rounded golden wood border and cream empty interior, aspect ratio 5:1; no icons or text. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Leaderboard",
+      "name": "current_player_border",
+      "subject": "Wide horizontal rounded rectangular green and gold current-player row highlight border only, aspect ratio 5:1, fully transparent interior",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Wide horizontal rounded rectangular green and gold current-player row highlight border only, aspect ratio 5:1, fully transparent interior. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Leaderboard",
+      "name": "medal_gold",
+      "subject": "Gold round podium medal embossed with single star, two short green ribbon tails; no number",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Gold round podium medal embossed with single star, two short green ribbon tails; no number. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Leaderboard",
+      "name": "medal_silver",
+      "subject": "Silver round podium medal embossed with single star, two short blue-green ribbon tails; no number",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Silver round podium medal embossed with single star, two short blue-green ribbon tails; no number. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Leaderboard",
+      "name": "medal_bronze",
+      "subject": "Bronze round podium medal embossed with single star, two short green ribbon tails; no number",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Bronze round podium medal embossed with single star, two short green ribbon tails; no number. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "first_puzzle",
+      "subject": "Achievement emblem: single golden jigsaw puzzle piece on small rounded wooden medallion",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: single golden jigsaw puzzle piece on small rounded wooden medallion. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "first_perfect",
+      "subject": "Achievement emblem: golden jigsaw piece with clean green check mark and small sparkle on rounded wooden medallion",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: golden jigsaw piece with clean green check mark and small sparkle on rounded wooden medallion. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "puzzles_10",
+      "subject": "Achievement emblem: two small golden jigsaw pieces on bronze rounded medallion, no numbers",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: two small golden jigsaw pieces on bronze rounded medallion, no numbers. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "puzzles_50",
+      "subject": "Achievement emblem: three small golden jigsaw pieces on silver rounded medallion with leaves, no numbers",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: three small golden jigsaw pieces on silver rounded medallion with leaves, no numbers. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "puzzles_100",
+      "subject": "Achievement emblem: cluster of golden jigsaw pieces on gold rounded medallion with leafy wreath, no numbers",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: cluster of golden jigsaw pieces on gold rounded medallion with leafy wreath, no numbers. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "hard_completion",
+      "subject": "Achievement emblem: golden mountain peak with small green flag on dark warm wooden shield",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: golden mountain peak with small green flag on dark warm wooden shield. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "master_completion",
+      "subject": "Achievement emblem: ornate golden crown with green jewel above small puzzle piece on wooden shield",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: ornate golden crown with green jewel above small puzzle piece on wooden shield. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Achievements",
+      "name": "collection_complete",
+      "subject": "Achievement emblem: completed square mosaic of four interlocking golden puzzle pieces encircled by green leaf wreath",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Achievement emblem: completed square mosaic of four interlocking golden puzzle pieces encircled by green leaf wreath. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Album",
+      "name": "thumbnail_frame",
+      "subject": "Blank square album thumbnail frame, rounded golden wood rim with tiny green leaf corner, fully transparent square center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank square album thumbnail frame, rounded golden wood rim with tiny green leaf corner, fully transparent square center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Album",
+      "name": "page_decoration",
+      "subject": "Open album page decoration, small wooden binding on left and sparse green leaf corner ornaments, wide entirely transparent middle reserved for thumbnails, no pages filled with images",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Open album page decoration, small wooden binding on left and sparse green leaf corner ornaments, wide entirely transparent middle reserved for thumbnails, no pages filled with images. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Album",
+      "name": "collection_badge",
+      "subject": "Collection-complete badge: golden closed photo album with prominent green check mark and small leaf accents",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Collection-complete badge: golden closed photo album with prominent green check mark and small leaf accents. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Tutorial",
+      "name": "hand_pointer",
+      "subject": "Friendly cream cartoon gloved hand pointer with raised index finger pointing upward, thick warm brown outline, no sleeve or background",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Friendly cream cartoon gloved hand pointer with raised index finger pointing upward, thick warm brown outline, no sleeve or background. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Tutorial",
+      "name": "direction_arrow",
+      "subject": "Single chunky rounded golden directional arrow pointing right, brown outline",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single chunky rounded golden directional arrow pointing right, brown outline. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Tutorial",
+      "name": "hint_tile_outline",
+      "subject": "Square rounded luminous golden tile outline only, thin inner highlight and brown outer edge, fully transparent center",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square rounded luminous golden tile outline only, thin inner highlight and brown outer edge, fully transparent center. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Tutorial",
+      "name": "correct_tile_overlay",
+      "subject": "Square rounded soft green correct-position highlight overlay, very translucent green center and brighter thin rounded green edges; no check symbol",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square rounded soft green correct-position highlight overlay, very translucent green center and brighter thin rounded green edges; no check symbol. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Effects",
+      "name": "sparkle",
+      "subject": "Single simple glossy golden four-point sparkle particle, softly rounded points, transparent surroundings",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single simple glossy golden four-point sparkle particle, softly rounded points, transparent surroundings. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Effects",
+      "name": "soft_glow",
+      "subject": "Single circular soft warm golden glow particle with smooth radial falloff to fully transparent edges; no outline, no solid disc",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Single circular soft warm golden glow particle with smooth radial falloff to fully transparent edges; no outline, no solid disc. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Effects",
+      "name": "confetti",
+      "subject": "One small curved rounded golden rectangular confetti piece, warm brown thin outline, isolated transparent sprite",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: One small curved rounded golden rectangular confetti piece, warm brown thin outline, isolated transparent sprite. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    },
+    {
+      "category": "Packs",
+      "name": "animals",
+      "subject": "Square full-bleed puzzle-pack cover illustration: friendly panda, fox and rabbit together in lush green jungle clearing, rounded cartoon art, no text or border",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square full-bleed puzzle-pack cover illustration: friendly panda, fox and rabbit together in lush green jungle clearing, rounded cartoon art, no text or border. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Packs",
+      "name": "ocean",
+      "subject": "Square full-bleed puzzle-pack cover illustration: cute sea turtle and colorful fish among rounded coral in turquoise ocean, rounded cartoon art, no text or border",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square full-bleed puzzle-pack cover illustration: cute sea turtle and colorful fish among rounded coral in turquoise ocean, rounded cartoon art, no text or border. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Packs",
+      "name": "space",
+      "subject": "Square full-bleed puzzle-pack cover illustration: friendly rounded wooden-gold toy rocket flying among colorful planets and soft stars, rounded cartoon art, no text or border",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square full-bleed puzzle-pack cover illustration: friendly rounded wooden-gold toy rocket flying among colorful planets and soft stars, rounded cartoon art, no text or border. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Packs",
+      "name": "dinosaurs",
+      "subject": "Square full-bleed puzzle-pack cover illustration: friendly little green sauropod and orange triceratops in lush prehistoric jungle, rounded cartoon art, no text or border",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Square full-bleed puzzle-pack cover illustration: friendly little green sauropod and orange triceratops in lush prehistoric jungle, rounded cartoon art, no text or border. Full bleed opaque scenic illustration; keep composition readable at thumbnail size."
+    },
+    {
+      "category": "Events",
+      "name": "blank_banner",
+      "subject": "Blank wide horizontal golden wooden event banner with rounded ends and sparse green leaf corner flourishes, large empty face, no text or symbols",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production mobile Unity game sprite for SLIDOO. Generate ONE asset only. Match the existing game style: glossy cartoon wooden/jungle artwork, smooth thick dark chocolate-brown outlines, rounded friendly shapes, warm golden wood grain, rich golden yellow and fresh green accents, subtle orange lower shading, cream upper-left highlights, clean polished 2D illustration with soft bevel depth. No text, letters, numerals, prices, reward amounts, watermark or UI mockup. Subject: Blank wide horizontal golden wooden event banner with rounded ends and sparse green leaf corner flourishes, large empty face, no text or symbols. Isolated centered sprite, completely visible, 10% clear margin. Genuine transparent background; transparent cutouts where requested. No checkerboard, backdrop, floor or external cast shadow."
+    }
+  ]
+}

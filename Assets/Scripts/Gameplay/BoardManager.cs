@@ -24,6 +24,10 @@ namespace Slidoo
         [Header("Visuals")]
         [SerializeField] private float animDuration = 0.15f;
         [SerializeField] private float tileGap      = 3f;
+        [Header("Puzzle completion")]
+        [SerializeField, Min(.01f)] private float finalTileDuration = .45f;
+        [SerializeField, Min(0)] private float completedImageHold = .8f;
+        [SerializeField] private Vector2 finalTileEntryOffset = new Vector2(0, -.8f);
 
         // ── Board state ──────────────────────────────────────────────────────────
         public int GridSize { get; private set; }
@@ -36,6 +40,120 @@ namespace Slidoo
         private bool   _animating;
         private int draggedTile = -1;
         private float lastBoardWidth = -1;
+        private struct MoveRecord
+        {
+            public int tile;
+            public int from;
+            public int to;
+        }
+        private readonly Stack<MoveRecord> moveHistory = new Stack<MoveRecord>();
+        [SerializeField] private Sprite hintOutline;
+        [SerializeField, Min(.1f)] private float hintDuration = 2f;
+        private readonly List<GameObject> hintMarkers = new List<GameObject>();
+        private Coroutine hintRoutine;
+
+        public bool CanInteract => _board != null && !_animating && draggedTile < 0
+            && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused;
+        private Powerup? selectedPowerup;
+        private int firstSwapTile = -1;
+        public bool SelectingPowerup => selectedPowerup.HasValue;
+        public void CancelPowerup() { selectedPowerup = null; firstSwapTile = -1; ClearHint(); }
+        public void SelectPowerup(Powerup type)
+        {
+            bool cancel = selectedPowerup == type;
+            CancelPowerup();
+            if (!cancel) selectedPowerup = type;
+        }
+        public void SelectPowerupTile(int tile)
+        {
+            if (!CanInteract || !selectedPowerup.HasValue) return;
+            var type = selectedPowerup.Value;
+            if (type == Powerup.Swap && firstSwapTile < 0)
+            {
+                firstSwapTile = tile;
+                hintRoutine = StartCoroutine(ShowHint(_tilePos[tile], _tilePos[tile]));
+                return;
+            }
+            int moving = type == Powerup.Swap ? firstSwapTile : tile;
+            int from = _tilePos[moving];
+            int target = type == Powerup.Swap ? _tilePos[tile] : tile;
+            if (from == target) return;
+            if (!SaveManager.Instance.ConsumePowerup(type)) { CancelPowerup(); return; }
+            CancelPowerup();
+            StartCoroutine(AnimateMove(moving, from, target));
+        }
+        public bool CanUndo => CanInteract && moveHistory.Count > 0;
+        public bool CanHint => CanInteract && hintRoutine == null;
+
+        public bool TryUndo()
+        {
+            CancelPowerup();
+            if (!CanUndo || !SaveManager.Instance.ConsumePowerup(Powerup.Undo)) return false;
+            var last = moveHistory.Pop();
+            StartCoroutine(AnimateMove(last.tile, last.to, last.from, true));
+            return true;
+        }
+
+        public bool TryHint()
+        {
+            if (!CanHint) return false;
+            CancelPowerup();
+            int source = -1;
+            int target = -1;
+            if ((ControlType)SaveManager.Instance.Data.controlType == ControlType.Drag
+                && (ChallengeRuntime.Instance == null || !ChallengeRuntime.Instance.Active))
+            {
+                for (int i = 0; i < _board.Length; i++)
+                    if (_board[i] >= 0 && _board[i] != i)
+                    { source = i; target = _board[i]; break; }
+            }
+            else
+            {
+                int bestGain = int.MinValue;
+                foreach (int position in GetNeighbors(_emptyPos))
+                {
+                    int tile = _board[position];
+                    int oldDistance = Mathf.Abs(position / GridSize - tile / GridSize)
+                        + Mathf.Abs(position % GridSize - tile % GridSize);
+                    int newDistance = Mathf.Abs(_emptyPos / GridSize - tile / GridSize)
+                        + Mathf.Abs(_emptyPos % GridSize - tile % GridSize);
+                    int gain = oldDistance - newDistance;
+                    if (gain > bestGain) { bestGain = gain; source = position; target = _emptyPos; }
+                }
+            }
+            if (source < 0 || !SaveManager.Instance.ConsumePowerup(Powerup.Hint)) return false;
+            hintRoutine = StartCoroutine(ShowHint(source, target));
+            return true;
+        }
+
+        private IEnumerator ShowHint(int source, int target)
+        {
+            float size = CalcTileSize(GridSize);
+            foreach (int position in new[] { source, target })
+            {
+                var marker = new GameObject("Hint", typeof(RectTransform), typeof(Image));
+                var rect = (RectTransform)marker.transform;
+                rect.SetParent(boardContainer, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+                rect.sizeDelta = new Vector2(size, size);
+                rect.anchoredPosition = PosToAnchor(position, GridSize, size);
+                var image = marker.GetComponent<Image>();
+                image.sprite = hintOutline;
+                image.color = hintOutline != null ? Color.white : new Color(1, .85f, .1f, .45f);
+                image.raycastTarget = false;
+                hintMarkers.Add(marker);
+            }
+            yield return new WaitForSecondsRealtime(hintDuration);
+            ClearHint();
+            hintRoutine = null;
+        }
+
+        private void ClearHint()
+        {
+            foreach (var marker in hintMarkers) if (marker != null) Destroy(marker);
+            hintMarkers.Clear();
+        }
+
 
         // ── Events ───────────────────────────────────────────────────────────────
         public event System.Action OnBoardSolved;
@@ -73,6 +191,10 @@ namespace Slidoo
         {
             draggedTile = -1;
             StopAllCoroutines();
+            hintRoutine = null;
+            ClearHint();
+            moveHistory.Clear();
+            CancelPowerup();
             // Clear previous tiles
             foreach (Transform t in boardContainer) Destroy(t.gameObject);
             _animating = false;
@@ -112,6 +234,30 @@ namespace Slidoo
                 tile.Initialize(ti, texture, _uvRects[ti]);
                 _tiles[ti] = tile;
                 if (finalTile) go.SetActive(false);
+            }
+        }
+
+        public void ApplyChallengePuzzle(ChallengePuzzle puzzle)
+        {
+            if (!puzzle.Validate(GridSize)) throw new System.InvalidOperationException("Invalid challenge puzzle.");
+            _board = (int[])puzzle.board.Clone();
+            _emptyPos = System.Array.IndexOf(_board, -1);
+            float size = CalcTileSize(GridSize);
+            for (int pos = 0; pos < _board.Length; pos++)
+            {
+                int tile = _board[pos]; if (tile < 0) continue;
+                _tilePos[tile] = pos;
+                ((RectTransform)_tiles[tile].transform).anchoredPosition = PosToAnchor(pos, GridSize, size);
+            }
+        }
+        public void SetHiddenTiles(bool[] hidden)
+        {
+            if (_tiles == null) return;
+            for (int i = 0; i < _tiles.Length - 1; i++)
+            {
+                var image = _tiles[i].GetComponent<RawImage>();
+                image.texture = hidden != null && hidden[i] ? null : _tiles[i].GetTexture();
+                image.color = hidden != null && hidden[i] ? new Color(.32f,.19f,.07f,1) : Color.white;
             }
         }
 
@@ -228,11 +374,19 @@ namespace Slidoo
             _emptyPos   = from;
         }
 
-        private IEnumerator AnimateMove(int tileIndex, int fromPos, int toPos)
+        private IEnumerator AnimateMove(int tileIndex, int fromPos, int toPos, bool undo = false)
         {
             _animating = true;
+            if (hintRoutine != null) StopCoroutine(hintRoutine);
+            hintRoutine = null;
+            ClearHint();
+            if (!undo) moveHistory.Push(new MoveRecord { tile = tileIndex, from = fromPos, to = toPos });
+            // Undo keeps the move counter as total actions for star scoring.
             GameManager.Instance.RegisterMove();
             AudioManager.Instance.PlayTileSlide();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (SaveManager.Instance.Data.vibrationEnabled) Handheld.Vibrate();
+#endif
 
             float    tileSize = CalcTileSize(GridSize);
             Vector2  startA   = _tiles[tileIndex].GetComponent<RectTransform>().anchoredPosition;
@@ -251,6 +405,7 @@ namespace Slidoo
             if (other >= 0) _tilePos[other] = fromPos;
             else _emptyPos = fromPos;
 
+            if (ChallengeRuntime.Instance != null) ChallengeRuntime.Instance.OnBoardMove(CheckWin());
             float elapsed = 0f;
             while (elapsed < animDuration)
             {
@@ -263,14 +418,39 @@ namespace Slidoo
             rt.anchoredPosition = endA;
             if (otherRect != null) otherRect.anchoredPosition = otherEnd;
 
+            if (CheckWin() && GameManager.Instance.IsPlaying)
+                yield return CompleteImage();
             _animating = false;
+        }
 
-            if (CheckWin())
+        private IEnumerator CompleteImage()
+        {
+            SetHiddenTiles(null);
+            // Freeze the result while the final piece settles into place.
+            GameManager.Instance.PauseGame();
+            var finalTile = _tiles[_tiles.Length - 1];
+            var rect = (RectTransform)finalTile.transform;
+            var image = finalTile.GetComponent<RawImage>();
+            Color color = image.color;
+            image.raycastTarget = false;
+            finalTile.gameObject.SetActive(true);
+            float elapsed = 0;
+            while (elapsed < finalTileDuration)
             {
-                _tiles[_tiles.Length - 1].gameObject.SetActive(true);
-                OnBoardSolved?.Invoke();
-                GameManager.Instance.OnPuzzleSolved();
+                float size = CalcTileSize(GridSize);
+                Vector2 target = PosToAnchor(_board.Length - 1, GridSize, size);
+                float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / finalTileDuration));
+                rect.sizeDelta = new Vector2(size, size);
+                rect.anchoredPosition = target + finalTileEntryOffset * size * (1 - t);
+                image.color = new Color(color.r, color.g, color.b, color.a * t);
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
             }
+            image.color = color;
+            rect.anchoredPosition = PosToAnchor(_board.Length - 1, GridSize, CalcTileSize(GridSize));
+            yield return new WaitForSecondsRealtime(completedImageHold);
+            OnBoardSolved?.Invoke();
+            GameManager.Instance.OnPuzzleSolved();
         }
 
         private bool CheckWin()

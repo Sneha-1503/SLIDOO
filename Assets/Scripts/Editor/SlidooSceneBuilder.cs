@@ -112,6 +112,8 @@ public static class SlidooSceneBuilder
         var quitUI = quitGO.GetComponent<QuitPopupUI>();
         Set(backBtn, "quitPopup", quitUI);
 
+        SlidooInteractionSetup.SetupGameplaySettings();
+        EconomySceneSetup.Setup();
         UnityEditor.SceneManagement.EditorSceneManager.MarkAllScenesDirty();
         Debug.Log("<color=lime>[SlidooSceneBuilder] ✅ Done! Ctrl+S to save. Assign audio clips in AudioManager.</color>");
     }
@@ -175,7 +177,7 @@ public static class SlidooSceneBuilder
 
             var nameT = TMPRect("Text_Name",  uGrp, 0f,   0.5f, 400, 55, 60, 20, labels[i], 26, TextAlignmentOptions.Left);
             var progT = TMPRect("Text_Prog",  uGrp, 1f,   0.5f, 180, 46,-55, 20, "0 / 30",  22, TextAlignmentOptions.Right);
-            var starT = TMPRect("Text_Stars", uGrp, 1f,   0.5f, 180, 40,-55,-22, "★ 0/90",  18, TextAlignmentOptions.Right);
+            var starT = TMPRect("Text_Stars", uGrp, 1f,   0.5f, 180, 40,-55,-22, "0 / 90",  18, TextAlignmentOptions.Right);
             nameT.color = new Color(0.1f,0.05f,0,1); progT.color = nameT.color; starT.color = C_GOLD;
 
             // ── Locked group ─────────────────────────────────────────────

@@ -13,6 +13,10 @@ namespace Slidoo
         [SerializeField] private ModeButtonUI[] modeButtons;   // length 4, Easy→Master
         [SerializeField] private Button backButton;
 
+        [Header("Layout control")]
+        [Tooltip("Enable to arrange and resize the header/cards automatically. Disable to edit their RectTransforms manually in both Scene and Play mode.")]
+        [SerializeField] private bool automaticLayout = false;
+
         [Header("Responsive layout")]
         [SerializeField, Range(.1f, .4f)] private float topSpace = .22f;
         [SerializeField, Range(0, .15f)] private float bottomSpace = .04f;
@@ -35,7 +39,7 @@ namespace Slidoo
 
         private void ApplyLayout()
         {
-            if (modeButtons == null || modeButtons.Length == 0) return;
+            if (!automaticLayout || modeButtons == null || modeButtons.Length == 0) return;
             if (listViewport == null)
             {
                 titleImage = transform.Find("Header") as RectTransform;

@@ -1,0 +1,10 @@
+[
+  {
+    "asset": "Coins/coin_stack.png",
+    "prompt": "Use case: background-extraction. Edit target: the supplied gold coin stack sprite. Preserve the coin stack and leaves exactly. Remove ALL gray/white/checkerboard background residue and ALL external shadows or haze. Background outside the crisp brown outlined silhouette must be completely transparent alpha zero. Keep clean antialiased outline edges and original gold/green colors. Do not add anything."
+  },
+  {
+    "asset": "Avatars/cat.png",
+    "prompt": "Edit this cat avatar sprite, preserving the exact character design, brown outlines, colors and glossy cartoon jungle style. Reduce the entire artwork slightly and center it so both complete ear tips, whiskers and torso have at least 10 percent empty transparent margin on every side. Restore any clipped ear tip smoothly. One avatar only. No background, shadow, text or extra elements. Genuine transparent background."
+  }
+]

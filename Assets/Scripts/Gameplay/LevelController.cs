@@ -39,9 +39,19 @@ namespace Slidoo
 
         public void LoadLevel(GameMode mode, int levelIndex)
         {
-            UIManager.Instance.ShowScreen(UIScreen.Gameplay);
+            if (ChallengeRuntime.Instance != null) ChallengeRuntime.Instance.Exit();
+            var texture = Resources.Load<Texture2D>(CollectionProgress.ImagePath(levelIndex));
+            if (texture == null)
+            {
+                Debug.LogError($"Missing fixed image for level {levelIndex + 1}.");
+                return;
+            }
+            StopAllCoroutines();
+            _currentTexture = texture;
             GameManager.Instance.StartLevel(mode, levelIndex);
-            _currentTexture = ShuffleBag.Instance.NextImage();
+            UIManager.Instance.ShowScreen(UIScreen.Gameplay);
+            gameplayUI.ResetUI();
+
 
             // Wait one frame so the Canvas/LayoutGroups have finished resizing
             StartCoroutine(BuildAfterLayout(mode, levelIndex));
@@ -49,6 +59,8 @@ namespace Slidoo
 
         public void RestartCurrentLevel()
         {
+            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active)
+            { ChallengeRuntime.Instance.Restart(); return; }
             GameManager.Instance.RestartLevel();
             int   gridSize    = ModeConfig.GetGridSize(GameManager.Instance.CurrentMode);
             int   shuffleDepth= GameManager.Instance.CurrentShuffleDepth;

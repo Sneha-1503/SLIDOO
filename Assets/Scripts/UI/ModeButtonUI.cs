@@ -15,7 +15,7 @@ namespace Slidoo
         [SerializeField] private GameObject unlockedGroup;
         [SerializeField] private TMP_Text   modeNameText;
         [SerializeField] private TMP_Text   progressText;      // e.g. "12 / 30"
-        [SerializeField] private TMP_Text   starsText;         // e.g. "★ 54 / 90"
+        [SerializeField] private TMP_Text   starsText;         // e.g. "54 / 90"; star icon is part of the card artwork
 
         [Header("Locked state")]
         [SerializeField] private GameObject lockedGroup;
@@ -56,7 +56,12 @@ namespace Slidoo
                 modeNameText.text = ModeConfig.ModeNames[(int)mode];
                 int completed = save.CompletedCount();
                 progressText.text = $"{completed} / {ModeConfig.LevelsPerMode}";
-                starsText.text    = $"★ {save.TotalStars()} / {ModeConfig.LevelsPerMode * 3}";
+                starsText.text = $"{save.TotalStars()} / {ModeConfig.LevelsPerMode * 3}";
+                // Fit the full count inside the editable text rectangle.
+                starsText.enableAutoSizing = true;
+                starsText.fontSizeMin = 10;
+                starsText.textWrappingMode = TextWrappingModes.NoWrap;
+                starsText.overflowMode = TextOverflowModes.Overflow;
             }
             else
             {

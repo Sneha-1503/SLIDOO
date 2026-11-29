@@ -1,0 +1,21 @@
+SLIDOO GENERATED ASSETS — 25 November 2026
+
+95 PNG assets generated using the built-in image_gen tool, styled against the existing game artwork.
+Destination: Assets/UI/Sprites/Generated (category subfolders).
+All requested defined initial-release artwork is included, plus four pack covers, a generic chapter milestone and a blank event banner. Confetti includes gold, green and pink variants.
+89 transparent sprites; 2 opaque portrait backgrounds and 4 opaque square pack covers.
+No baked labels, prices, reward amounts or numerals. Add these in Unity UI/TextMeshPro.
+
+IMPORT AND USE
+Single Sprite (2D and UI), centered pivot, 100 pixels per unit, Full Rect, bilinear filtering, clamp, alpha transparency, no mipmaps. Preserve aspect ratio when placing artwork. Decorative cards have no automatic nine-slice borders; use their native proportions or configure slicing for the target layout.
+Layer the wheel stand, eight-segment disc, rim, fixed pointer and blank center button separately. Place coin/hint/gift icons and labels as separate UI objects. Align their visible artwork when assembling; each PNG has its own transparent padding.
+The correct-position overlay has a translucent green center; adjust Image color alpha for the puzzle artwork beneath it. Existing lock/check sprites can be reused for states.
+
+QA
+All 95 PNGs were checked for existence, dimensions and transparency; all six review sheets were visually inspected. Cat padding and coin-stack transparency were repaired. Import metadata was configured and checked. Unity scenes/prefabs were not wired and no in-game visual test was performed.
+Review sheets: output/asset-generation/review/sheet-01.jpg through sheet-06.jpg.
+Generation prompts: prompts.json, extra-prompts.json, repair-prompts.json.
+Validation details: validation.json. File inventory: asset-index.json.
+
+PENDING SCOPE
+Additional puzzle images await approved pack quantities. Journey chapter backgrounds await chapter definitions. Event-specific frames/backgrounds await event themes.

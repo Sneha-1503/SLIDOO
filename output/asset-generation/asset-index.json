@@ -1,0 +1,667 @@
+[
+  {
+    "category": "Account",
+    "name": "cloud_saved",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Account\\cloud_saved.png",
+    "bytes": 1134342,
+    "guid": "1afa072d2785c424ca01919f4fa6a393"
+  },
+  {
+    "category": "Account",
+    "name": "guest_avatar",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Account\\guest_avatar.png",
+    "bytes": 1176567,
+    "guid": "3ce550c151beb8b4684d13ff20de4c31"
+  },
+  {
+    "category": "Account",
+    "name": "sync_error",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Account\\sync_error.png",
+    "bytes": 1001809,
+    "guid": "1bbd910fa7aebb8428a44cdc1e1ff5f1"
+  },
+  {
+    "category": "Account",
+    "name": "sync",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Account\\sync.png",
+    "bytes": 1000712,
+    "guid": "52febffd3e932ee4e92f5a31834f4f89"
+  },
+  {
+    "category": "Achievements",
+    "name": "collection_complete",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\collection_complete.png",
+    "bytes": 1776461,
+    "guid": "10e882d5bf544053aa988f244750b812"
+  },
+  {
+    "category": "Achievements",
+    "name": "first_perfect",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\first_perfect.png",
+    "bytes": 1513405,
+    "guid": "391748e38b5925d4e843f3af1d777a92"
+  },
+  {
+    "category": "Achievements",
+    "name": "first_puzzle",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\first_puzzle.png",
+    "bytes": 1263930,
+    "guid": "cad37fd609f24cd4a9a36addbb9ae8da"
+  },
+  {
+    "category": "Achievements",
+    "name": "hard_completion",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\hard_completion.png",
+    "bytes": 1503857,
+    "guid": "3bdab2d6ce864c0b8f02ade9ed1f24af"
+  },
+  {
+    "category": "Achievements",
+    "name": "master_completion",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\master_completion.png",
+    "bytes": 1487325,
+    "guid": "210b8b4bb3a14ee0bb7c27fa6ce96f4d"
+  },
+  {
+    "category": "Achievements",
+    "name": "puzzles_10",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_10.png",
+    "bytes": 1467711,
+    "guid": "f9ef3e413157a244290efc3b6797cdf6"
+  },
+  {
+    "category": "Achievements",
+    "name": "puzzles_100",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_100.png",
+    "bytes": 1735131,
+    "guid": "01def206944b4e8ab5c2b1b984327ec2"
+  },
+  {
+    "category": "Achievements",
+    "name": "puzzles_50",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Achievements\\puzzles_50.png",
+    "bytes": 1593650,
+    "guid": "a623676f947144a78173097140cc62de"
+  },
+  {
+    "category": "Album",
+    "name": "collection_badge",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Album\\collection_badge.png",
+    "bytes": 1405466,
+    "guid": "d75f86de2151472db99cdf098816da63"
+  },
+  {
+    "category": "Album",
+    "name": "page_decoration",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Album\\page_decoration.png",
+    "bytes": 1574314,
+    "guid": "1b0303fb1b1a461d82047aac577f537b"
+  },
+  {
+    "category": "Album",
+    "name": "thumbnail_frame",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Album\\thumbnail_frame.png",
+    "bytes": 688884,
+    "guid": "fd7e807d978e4af3a45affe745650b2c"
+  },
+  {
+    "category": "Avatars",
+    "name": "border_premium",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\border_premium.png",
+    "bytes": 827340,
+    "guid": "54f71287032cbc24197b2be8a1dd58c7"
+  },
+  {
+    "category": "Avatars",
+    "name": "border_standard",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\border_standard.png",
+    "bytes": 931881,
+    "guid": "87f9ab6151eabe54f90f60aae230b67a"
+  },
+  {
+    "category": "Avatars",
+    "name": "cat",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\cat.png",
+    "bytes": 987396,
+    "guid": "4d21a837162647b4788c93495abaa09b"
+  },
+  {
+    "category": "Avatars",
+    "name": "fox",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\fox.png",
+    "bytes": 1696900,
+    "guid": "773375314a996534d92a8b29d3d7d3da"
+  },
+  {
+    "category": "Avatars",
+    "name": "koala",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\koala.png",
+    "bytes": 1723710,
+    "guid": "483c8cac791f5224eb1ac803ad748c69"
+  },
+  {
+    "category": "Avatars",
+    "name": "monkey",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\monkey.png",
+    "bytes": 1604896,
+    "guid": "ed50405d60186ad4ab7c1c6523197780"
+  },
+  {
+    "category": "Avatars",
+    "name": "panda",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\panda.png",
+    "bytes": 1526542,
+    "guid": "c2d1cbb6234ec08448f39e145850b516"
+  },
+  {
+    "category": "Avatars",
+    "name": "rabbit",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Avatars\\rabbit.png",
+    "bytes": 1322485,
+    "guid": "7be09474f956e324580fd62de70a3713"
+  },
+  {
+    "category": "Backgrounds",
+    "name": "beach",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Backgrounds\\beach.png",
+    "bytes": 1947825,
+    "guid": "1e06367526449b6448485eb272df8393"
+  },
+  {
+    "category": "Backgrounds",
+    "name": "snow",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Backgrounds\\snow.png",
+    "bytes": 1676537,
+    "guid": "2fc60da463ef9d84cbae1a2b857f59d7"
+  },
+  {
+    "category": "Coins",
+    "name": "coin_pile",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Coins\\coin_pile.png",
+    "bytes": 1362698,
+    "guid": "d968b99633861354a9d5b7af174abc27"
+  },
+  {
+    "category": "Coins",
+    "name": "coin_single",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Coins\\coin_single.png",
+    "bytes": 1165808,
+    "guid": "83b145d0c0766624ebf50459a3cc9439"
+  },
+  {
+    "category": "Coins",
+    "name": "coin_stack",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Coins\\coin_stack.png",
+    "bytes": 1090308,
+    "guid": "638448f1ef77b1b429da739659fbea2f"
+  },
+  {
+    "category": "Daily",
+    "name": "current_day_border",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\current_day_border.png",
+    "bytes": 766815,
+    "guid": "217f6a06955f34c42aacaa42610c37e4"
+  },
+  {
+    "category": "Daily",
+    "name": "daily_challenge",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\daily_challenge.png",
+    "bytes": 1468804,
+    "guid": "82c0b97af68ac954395c921245b2550e"
+  },
+  {
+    "category": "Daily",
+    "name": "day_seven_card",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\day_seven_card.png",
+    "bytes": 1505666,
+    "guid": "fa896a1ca6649d44b866f1a290651b68"
+  },
+  {
+    "category": "Daily",
+    "name": "mission_card",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\mission_card.png",
+    "bytes": 1478663,
+    "guid": "0d62c0d0af67eea4e88240ed062848d0"
+  },
+  {
+    "category": "Daily",
+    "name": "reward_card",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\reward_card.png",
+    "bytes": 1611184,
+    "guid": "b876e6c288060c14fa393e8f84799b13"
+  },
+  {
+    "category": "Daily",
+    "name": "weekly_challenge",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Daily\\weekly_challenge.png",
+    "bytes": 1768347,
+    "guid": "76dca25ea157d5046b5e236d07509939"
+  },
+  {
+    "category": "Effects",
+    "name": "confetti_green",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Effects\\confetti_green.png",
+    "bytes": 819333,
+    "guid": "33c76226a42cbc34b98175fd1ea8e9aa"
+  },
+  {
+    "category": "Effects",
+    "name": "confetti_pink",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Effects\\confetti_pink.png",
+    "bytes": 917675,
+    "guid": "634bba500b010374d9b86d7c19f749b2"
+  },
+  {
+    "category": "Effects",
+    "name": "confetti",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Effects\\confetti.png",
+    "bytes": 991410,
+    "guid": "b271c8491c1540e2b5e319da82f4b116"
+  },
+  {
+    "category": "Effects",
+    "name": "soft_glow",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Effects\\soft_glow.png",
+    "bytes": 1600095,
+    "guid": "75e80bc257bc4c2aace72f6060aed4e1"
+  },
+  {
+    "category": "Effects",
+    "name": "sparkle",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Effects\\sparkle.png",
+    "bytes": 595122,
+    "guid": "7dfe927a9034469f9700e008e76ce637"
+  },
+  {
+    "category": "Events",
+    "name": "blank_banner",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Events\\blank_banner.png",
+    "bytes": 1726992,
+    "guid": "136f1953ea134fb78495cd95e594b087"
+  },
+  {
+    "category": "Frames",
+    "name": "bamboo",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Frames\\bamboo.png",
+    "bytes": 1016424,
+    "guid": "7401b13644f914e4180c43bc96d4642b"
+  },
+  {
+    "category": "Frames",
+    "name": "candy",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Frames\\candy.png",
+    "bytes": 954796,
+    "guid": "e069624961804ca468c23d72408a49a6"
+  },
+  {
+    "category": "Frames",
+    "name": "flowers",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Frames\\flowers.png",
+    "bytes": 973587,
+    "guid": "86720b015b2eaa1438ed9f3077868464"
+  },
+  {
+    "category": "Gameplay",
+    "name": "classic_slide",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Gameplay\\classic_slide.png",
+    "bytes": 770442,
+    "guid": "06a9d8da67cc45248b4e5a43a0310ae1"
+  },
+  {
+    "category": "Gameplay",
+    "name": "free_swap",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Gameplay\\free_swap.png",
+    "bytes": 1360746,
+    "guid": "8e82dccfcc6b54a4e87e2b190748046a"
+  },
+  {
+    "category": "Gameplay",
+    "name": "hint_bulb",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Gameplay\\hint_bulb.png",
+    "bytes": 952641,
+    "guid": "b2a0cdcfdb1738b48b5319e34f5aff00"
+  },
+  {
+    "category": "Gameplay",
+    "name": "relax_leaf",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Gameplay\\relax_leaf.png",
+    "bytes": 1164530,
+    "guid": "ecbb2412fc400a24aacb6de0913ab3fc"
+  },
+  {
+    "category": "Gameplay",
+    "name": "undo_arrow",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Gameplay\\undo_arrow.png",
+    "bytes": 989482,
+    "guid": "c271b1b508da1b5449f8dfac6e3d183e"
+  },
+  {
+    "category": "Journey",
+    "name": "chapter_milestone",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Journey\\chapter_milestone.png",
+    "bytes": 1226286,
+    "guid": "c412c8ec21cf2bd499e119c46e83f803"
+  },
+  {
+    "category": "Leaderboard",
+    "name": "current_player_border",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Leaderboard\\current_player_border.png",
+    "bytes": 872481,
+    "guid": "91ba425106c3f42468717e71d2aa3a3e"
+  },
+  {
+    "category": "Leaderboard",
+    "name": "medal_bronze",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_bronze.png",
+    "bytes": 1486051,
+    "guid": "a3c3f59f85029d7468fd9076e48cd4a6"
+  },
+  {
+    "category": "Leaderboard",
+    "name": "medal_gold",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_gold.png",
+    "bytes": 1112423,
+    "guid": "73e9b7401a949af46b3b4a6840268d4c"
+  },
+  {
+    "category": "Leaderboard",
+    "name": "medal_silver",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Leaderboard\\medal_silver.png",
+    "bytes": 1150795,
+    "guid": "c03bfa6b5efc7fd47b368272c5d410ca"
+  },
+  {
+    "category": "Leaderboard",
+    "name": "row",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Leaderboard\\row.png",
+    "bytes": 1482407,
+    "guid": "05bca0abd8f1cd54f9e486a0b651d779"
+  },
+  {
+    "category": "Monetization",
+    "name": "premium_pack",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Monetization\\premium_pack.png",
+    "bytes": 1325776,
+    "guid": "bfd6e0403515fca4dbb8b4421f653e39"
+  },
+  {
+    "category": "Monetization",
+    "name": "remove_ads",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Monetization\\remove_ads.png",
+    "bytes": 1331636,
+    "guid": "b48ec8c365275a54db0992dbf4f1db8a"
+  },
+  {
+    "category": "Monetization",
+    "name": "rewarded_video",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Monetization\\rewarded_video.png",
+    "bytes": 1379908,
+    "guid": "5f3c4cffd72b4da4fad1d2433cc9d6f0"
+  },
+  {
+    "category": "Navigation",
+    "name": "achievements",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\achievements.png",
+    "bytes": 1189844,
+    "guid": "bed89ee361ba2d04ca7b6802f1f48b60"
+  },
+  {
+    "category": "Navigation",
+    "name": "album",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\album.png",
+    "bytes": 1871731,
+    "guid": "b621587ee37666c439b282c6512d39e2"
+  },
+  {
+    "category": "Navigation",
+    "name": "daily_calendar",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\daily_calendar.png",
+    "bytes": 1337332,
+    "guid": "2d1d202e285bfb941b0b79a832309e12"
+  },
+  {
+    "category": "Navigation",
+    "name": "missions",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\missions.png",
+    "bytes": 1626016,
+    "guid": "39f295e6df8885741ad40745895e24da"
+  },
+  {
+    "category": "Navigation",
+    "name": "profile",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\profile.png",
+    "bytes": 1803711,
+    "guid": "8607602049f8d7b439b3b54aabd82a82"
+  },
+  {
+    "category": "Navigation",
+    "name": "shop",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\shop.png",
+    "bytes": 1521536,
+    "guid": "4d447c2105e1f0a43afa4913617c22c1"
+  },
+  {
+    "category": "Navigation",
+    "name": "trophy",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Navigation\\trophy.png",
+    "bytes": 1195793,
+    "guid": "c800be7daea6b264e89b853fc58acbea"
+  },
+  {
+    "category": "Packs",
+    "name": "animals",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Packs\\animals.png",
+    "bytes": 2325040,
+    "guid": "e2c01d4811524db793e2148f6e8f4335"
+  },
+  {
+    "category": "Packs",
+    "name": "dinosaurs",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Packs\\dinosaurs.png",
+    "bytes": 2251990,
+    "guid": "0cba6f0b3f2f4d5f9fe1c6adb2823e53"
+  },
+  {
+    "category": "Packs",
+    "name": "ocean",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Packs\\ocean.png",
+    "bytes": 1977671,
+    "guid": "ee5d52410279455387597818ea58b093"
+  },
+  {
+    "category": "Packs",
+    "name": "space",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Packs\\space.png",
+    "bytes": 2138228,
+    "guid": "73858a4f7822424b821833be75ef112d"
+  },
+  {
+    "category": "Photo",
+    "name": "crop",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Photo\\crop.png",
+    "bytes": 914271,
+    "guid": "bb78e1f1f658e8248b713e4a6ba555ac"
+  },
+  {
+    "category": "Photo",
+    "name": "gallery",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Photo\\gallery.png",
+    "bytes": 1356681,
+    "guid": "a05f1125ccb92cd48927de9b6bb324da"
+  },
+  {
+    "category": "Progression",
+    "name": "player_level_badge",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Progression\\player_level_badge.png",
+    "bytes": 1372278,
+    "guid": "507edd72dc37eee4cb5029019282c7c2"
+  },
+  {
+    "category": "Progression",
+    "name": "rank_bronze",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Progression\\rank_bronze.png",
+    "bytes": 1480032,
+    "guid": "95401692a3885c842b928c9519ab7db8"
+  },
+  {
+    "category": "Progression",
+    "name": "rank_gold",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Progression\\rank_gold.png",
+    "bytes": 1511842,
+    "guid": "697b2083722b1d24399968f0762e44f0"
+  },
+  {
+    "category": "Progression",
+    "name": "rank_silver",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Progression\\rank_silver.png",
+    "bytes": 1285608,
+    "guid": "1be6fc5d05aad8d438c6093d43f0a5bb"
+  },
+  {
+    "category": "Progression",
+    "name": "xp_symbol",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Progression\\xp_symbol.png",
+    "bytes": 1103493,
+    "guid": "e1a795d77ed95d640962e3d2a341ed3a"
+  },
+  {
+    "category": "Rewards",
+    "name": "chest_closed",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Rewards\\chest_closed.png",
+    "bytes": 1562487,
+    "guid": "ebee0b440d99b6b4baece1c6a77992b4"
+  },
+  {
+    "category": "Rewards",
+    "name": "chest_open",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Rewards\\chest_open.png",
+    "bytes": 1367846,
+    "guid": "a12343942764fbf4aaee36a86ec52930"
+  },
+  {
+    "category": "Rewards",
+    "name": "gift_closed",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Rewards\\gift_closed.png",
+    "bytes": 1304677,
+    "guid": "4e266cc3f637ca041b0617cd78ef75c2"
+  },
+  {
+    "category": "Rewards",
+    "name": "gift_open",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Rewards\\gift_open.png",
+    "bytes": 1240437,
+    "guid": "d5f39d9f584e6094d9815e11e366b8b6"
+  },
+  {
+    "category": "Shop",
+    "name": "coin_price_badge",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\coin_price_badge.png",
+    "bytes": 1793990,
+    "guid": "a59f3ef92ede0254485f55c79a9fa965"
+  },
+  {
+    "category": "Shop",
+    "name": "hint_bundle",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\hint_bundle.png",
+    "bytes": 1368974,
+    "guid": "935d91d82d51a9d4e853f827c1876953"
+  },
+  {
+    "category": "Shop",
+    "name": "item_card",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\item_card.png",
+    "bytes": 1692535,
+    "guid": "6fc2f7db2f2df3d49be926b8f846a69d"
+  },
+  {
+    "category": "Shop",
+    "name": "preview_decoration",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\preview_decoration.png",
+    "bytes": 755407,
+    "guid": "b2bd0272cdbc3f5409ba0bac6e492703"
+  },
+  {
+    "category": "Shop",
+    "name": "selected_border",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\selected_border.png",
+    "bytes": 835626,
+    "guid": "7b7bcf64e0f663c4b9e62382a26b3127"
+  },
+  {
+    "category": "Shop",
+    "name": "starter_bundle",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Shop\\starter_bundle.png",
+    "bytes": 1632112,
+    "guid": "ab725e7574f32d34dbd0ccd34ee83066"
+  },
+  {
+    "category": "Tutorial",
+    "name": "correct_tile_overlay",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Tutorial\\correct_tile_overlay.png",
+    "bytes": 1242559,
+    "guid": "c86288d2dc8b491ab56b8ad8c649ab2e"
+  },
+  {
+    "category": "Tutorial",
+    "name": "direction_arrow",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Tutorial\\direction_arrow.png",
+    "bytes": 937953,
+    "guid": "0ed02ef6fa7745f292c4e41fbbdd10ac"
+  },
+  {
+    "category": "Tutorial",
+    "name": "hand_pointer",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Tutorial\\hand_pointer.png",
+    "bytes": 908316,
+    "guid": "62eea470e3ce434897dd027a66f2e07f"
+  },
+  {
+    "category": "Tutorial",
+    "name": "hint_tile_outline",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Tutorial\\hint_tile_outline.png",
+    "bytes": 723840,
+    "guid": "6926f56f58b0432f9e993a8c1a8f4976"
+  },
+  {
+    "category": "Wheel",
+    "name": "disc",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\disc.png",
+    "bytes": 1528391,
+    "guid": "7707d2add4bbf8646ae86764e5b4e153"
+  },
+  {
+    "category": "Wheel",
+    "name": "pointer",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\pointer.png",
+    "bytes": 900811,
+    "guid": "fb5b836b4f8e83e4796b8ba7ffd9a367"
+  },
+  {
+    "category": "Wheel",
+    "name": "prize_burst",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\prize_burst.png",
+    "bytes": 1539956,
+    "guid": "66dd8b8da10e4f644aa88ecf793ea953"
+  },
+  {
+    "category": "Wheel",
+    "name": "rim",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\rim.png",
+    "bytes": 836029,
+    "guid": "c5639154a89cad944b579087e72b0e55"
+  },
+  {
+    "category": "Wheel",
+    "name": "spin_button",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\spin_button.png",
+    "bytes": 1492998,
+    "guid": "581ffc47a9d6d1f4e97e55c5c4894b04"
+  },
+  {
+    "category": "Wheel",
+    "name": "stand",
+    "path": "C:\\gAME PROJECT\\SLIDOO\\Assets\\UI\\Sprites\\Generated\\Wheel\\stand.png",
+    "bytes": 690663,
+    "guid": "3d3beff172e8a50469e4923bc6aac48c"
+  }
+]

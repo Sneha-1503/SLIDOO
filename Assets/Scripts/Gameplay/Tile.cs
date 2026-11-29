@@ -18,6 +18,7 @@ namespace Slidoo
         public int TileIndex { get; private set; }
 
         private RawImage _img;
+        private Texture2D sourceTexture;
         private Vector2  _pointerDown;
 
         // ─────────────────────────────────────────────────────────────────────────
@@ -26,11 +27,12 @@ namespace Slidoo
         public void Initialize(int tileIndex, Texture2D texture, Rect uvRect)
         {
             TileIndex   = tileIndex;
+            sourceTexture = texture;
             _img.texture = texture;
             _img.uvRect  = uvRect;
         }
 
-        public Texture2D GetTexture() => _img.texture as Texture2D;
+        public Texture2D GetTexture() => sourceTexture;
 
         // ── Gesture detection ────────────────────────────────────────────────────
 
@@ -50,11 +52,19 @@ namespace Slidoo
             _pointerDown = e.position;
             movedPointer = false;
             gestureControl = (ControlType)(SaveManager.Instance.Data.controlType);
+            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active && gestureControl == ControlType.Drag)
+                gestureControl = ControlType.Tap;
         }
 
         public void OnPointerUp(PointerEventData e)
         {
             if (pointerId != e.pointerId) return;
+            if (BoardManager.Instance.SelectingPowerup)
+            {
+                BoardManager.Instance.SelectPowerupTile(TileIndex);
+                pointerId = null;
+                return;
+            }
             if (gestureControl == ControlType.Drag)
             {
                 OnDrag(e);
@@ -74,6 +84,7 @@ namespace Slidoo
         public void OnBeginDrag(PointerEventData e)
         {
             if (pointerId != e.pointerId) return;
+            if (BoardManager.Instance.SelectingPowerup) return;
             movedPointer = true;
             if (gestureControl != ControlType.Drag) return;
             tileRect = (RectTransform)transform;

@@ -1,0 +1,1547 @@
+fileFormatVersion: 2
+guid: 91a8aac4ff57f844d834cd6011172f8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3960798241828313674
+    second: Glossy Cream Leaf Plaque_0
+  - first:
+      213: -2518878660131119770
+    second: Glossy Cream Leaf Plaque_1
+  - first:
+      213: -5530645918199707347
+    second: Glossy Cream Leaf Plaque_2
+  - first:
+      213: 3362120939794190765
+    second: Glossy Cream Leaf Plaque_3
+  - first:
+      213: -5093305758502210523
+    second: Glossy Cream Leaf Plaque_4
+  - first:
+      213: 1824020595949259712
+    second: Glossy Cream Leaf Plaque_5
+  - first:
+      213: 6584236947233999558
+    second: Glossy Cream Leaf Plaque_6
+  - first:
+      213: -2545006131891644892
+    second: Glossy Cream Leaf Plaque_7
+  - first:
+      213: 909929588376005050
+    second: Glossy Cream Leaf Plaque_8
+  - first:
+      213: -728307193675423362
+    second: Glossy Cream Leaf Plaque_9
+  - first:
+      213: 7357105411824835846
+    second: Glossy Cream Leaf Plaque_10
+  - first:
+      213: -1211835976793204959
+    second: Glossy Cream Leaf Plaque_11
+  - first:
+      213: 797256812707690801
+    second: Glossy Cream Leaf Plaque_12
+  - first:
+      213: 5689017445059088417
+    second: Glossy Cream Leaf Plaque_13
+  - first:
+      213: 2816800451930919428
+    second: Glossy Cream Leaf Plaque_14
+  - first:
+      213: 2991230828207355839
+    second: Glossy Cream Leaf Plaque_15
+  - first:
+      213: 5014754927746751626
+    second: Glossy Cream Leaf Plaque_16
+  - first:
+      213: 4524268432160288676
+    second: Glossy Cream Leaf Plaque_17
+  - first:
+      213: -9087624930809815431
+    second: Glossy Cream Leaf Plaque_18
+  - first:
+      213: -5527076081695426652
+    second: Glossy Cream Leaf Plaque_19
+  - first:
+      213: -8023965563427696843
+    second: Glossy Cream Leaf Plaque_20
+  - first:
+      213: -354243877700277983
+    second: Glossy Cream Leaf Plaque_21
+  - first:
+      213: 682961013465999708
+    second: Glossy Cream Leaf Plaque_22
+  - first:
+      213: 2725736365107844488
+    second: Glossy Cream Leaf Plaque_23
+  - first:
+      213: 1756306546630213216
+    second: Glossy Cream Leaf Plaque_24
+  - first:
+      213: -2786798052285018993
+    second: Glossy Cream Leaf Plaque_25
+  - first:
+      213: 7927223586245176023
+    second: Glossy Cream Leaf Plaque_26
+  - first:
+      213: 4409039559797016164
+    second: Glossy Cream Leaf Plaque_27
+  - first:
+      213: 7600442366195620179
+    second: Glossy Cream Leaf Plaque_28
+  - first:
+      213: 1663166893313408253
+    second: Glossy Cream Leaf Plaque_29
+  - first:
+      213: 273375047158039675
+    second: Glossy Cream Leaf Plaque_30
+  - first:
+      213: 9162573666365278267
+    second: Glossy Cream Leaf Plaque_31
+  - first:
+      213: 381656648900773909
+    second: Glossy Cream Leaf Plaque_32
+  - first:
+      213: -3994749656206318127
+    second: Glossy Cream Leaf Plaque_33
+  - first:
+      213: 6463272204620863217
+    second: Glossy Cream Leaf Plaque_34
+  - first:
+      213: 4499065326195942506
+    second: Glossy Cream Leaf Plaque_35
+  - first:
+      213: 4952023016996753352
+    second: Glossy Cream Leaf Plaque_36
+  - first:
+      213: -5761320656494645001
+    second: Glossy Cream Leaf Plaque_37
+  - first:
+      213: 307136649713964456
+    second: Glossy Cream Leaf Plaque_38
+  - first:
+      213: -6537585401816142805
+    second: Glossy Cream Leaf Plaque_39
+  - first:
+      213: -4710766447119142206
+    second: Glossy Cream Leaf Plaque_40
+  - first:
+      213: -3090091154777786106
+    second: Glossy Cream Leaf Plaque_41
+  - first:
+      213: -725538720026447477
+    second: Glossy Cream Leaf Plaque_42
+  - first:
+      213: 2574425114497574193
+    second: Glossy Cream Leaf Plaque_43
+  - first:
+      213: -3536646336244356710
+    second: Glossy Cream Leaf Plaque_44
+  - first:
+      213: 790708772837306368
+    second: Glossy Cream Leaf Plaque_45
+  - first:
+      213: -4883662736592494316
+    second: Glossy Cream Leaf Plaque_46
+  - first:
+      213: 7483836513556631239
+    second: Glossy Cream Leaf Plaque_47
+  - first:
+      213: -6931929301539507196
+    second: Glossy Cream Leaf Plaque_48
+  - first:
+      213: -2992441654219525869
+    second: Glossy Cream Leaf Plaque_49
+  - first:
+      213: -5225619650858702366
+    second: Glossy Cream Leaf Plaque_50
+  - first:
+      213: -2910696786445195187
+    second: Glossy Cream Leaf Plaque_51
+  - first:
+      213: -8765210963595461796
+    second: Glossy Cream Leaf Plaque_52
+  - first:
+      213: 7402451586876348803
+    second: Glossy Cream Leaf Plaque_53
+  - first:
+      213: -2953880930658097406
+    second: Glossy Cream Leaf Plaque_54
+  - first:
+      213: -6524089018252007072
+    second: Glossy Cream Leaf Plaque_55
+  - first:
+      213: -9015754996075397852
+    second: Glossy Cream Leaf Plaque_56
+  - first:
+      213: -2305383823090445064
+    second: Glossy Cream Leaf Plaque_57
+  - first:
+      213: -7153447426704883038
+    second: Glossy Cream Leaf Plaque_58
+  - first:
+      213: -8501333235463845775
+    second: Glossy Cream Leaf Plaque_59
+  - first:
+      213: 100924730777832143
+    second: Glossy Cream Leaf Plaque_60
+  - first:
+      213: 7180986790402480351
+    second: Glossy Cream Leaf Plaque_61
+  - first:
+      213: 2243420406248583596
+    second: Glossy Cream Leaf Plaque_62
+  - first:
+      213: 5051807379565359086
+    second: Glossy Cream Leaf Plaque_63
+  - first:
+      213: 5327209152288440232
+    second: Glossy Cream Leaf Plaque_64
+  - first:
+      213: 5317600964929988861
+    second: Glossy Cream Leaf Plaque_65
+  - first:
+      213: -5919828723734799046
+    second: Glossy Cream Leaf Plaque_66
+  - first:
+      213: 7976676965232724999
+    second: Glossy Cream Leaf Plaque_67
+  - first:
+      213: -1709148602048198708
+    second: Glossy Cream Leaf Plaque_68
+  - first:
+      213: -5344360639208261824
+    second: Glossy Cream Leaf Plaque_69
+  - first:
+      213: -7754135628891169865
+    second: Glossy Cream Leaf Plaque_70
+  - first:
+      213: -5356735230110238482
+    second: Glossy Cream Leaf Plaque_71
+  - first:
+      213: 7083161421287617454
+    second: Glossy Cream Leaf Plaque_72
+  - first:
+      213: 5174668419228783345
+    second: Glossy Cream Leaf Plaque_73
+  - first:
+      213: 6722812139842532837
+    second: Glossy Cream Leaf Plaque_74
+  - first:
+      213: -4607242096840502166
+    second: Glossy Cream Leaf Plaque_75
+  - first:
+      213: -2192404075950365294
+    second: Glossy Cream Leaf Plaque_76
+  - first:
+      213: 557530508948775166
+    second: Glossy Cream Leaf Plaque_77
+  - first:
+      213: -5869368502172770063
+    second: Glossy Cream Leaf Plaque_78
+  - first:
+      213: -2625830177055648537
+    second: Glossy Cream Leaf Plaque_79
+  - first:
+      213: 9000012522622078171
+    second: Glossy Cream Leaf Plaque_80
+  - first:
+      213: 3478395257199027832
+    second: Glossy Cream Leaf Plaque_81
+  - first:
+      213: -278298807105528882
+    second: Glossy Cream Leaf Plaque_82
+  - first:
+      213: -4705775566802911211
+    second: Glossy Cream Leaf Plaque_83
+  - first:
+      213: -4563624175604269528
+    second: Glossy Cream Leaf Plaque_84
+  - first:
+      213: 7673716142070905947
+    second: Glossy Cream Leaf Plaque_85
+  - first:
+      213: -592487926809364074
+    second: Glossy Cream Leaf Plaque_86
+  - first:
+      213: 7281386179740823873
+    second: Glossy Cream Leaf Plaque_87
+  - first:
+      213: -5304391766863572786
+    second: Glossy Cream Leaf Plaque_88
+  - first:
+      213: -4298671361021052190
+    second: Glossy Cream Leaf Plaque_89
+  - first:
+      213: -4301968645287432242
+    second: Glossy Cream Leaf Plaque_90
+  - first:
+      213: 7551261024091241078
+    second: Glossy Cream Leaf Plaque_91
+  - first:
+      213: -1344447829409238441
+    second: Glossy Cream Leaf Plaque_92
+  - first:
+      213: -6165407687334438396
+    second: Glossy Cream Leaf Plaque_93
+  - first:
+      213: -3171971815684189878
+    second: Glossy Cream Leaf Plaque_94
+  - first:
+      213: 2227331542371530927
+    second: Glossy Cream Leaf Plaque_95
+  - first:
+      213: -4380735369839323170
+    second: Glossy Cream Leaf Plaque_96
+  - first:
+      213: 6481444282401349604
+    second: Glossy Cream Leaf Plaque_97
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 146
+        width: 2138
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5e4d8fbfa6809c0800000000000000
+      internalID: -3960798241828313674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_13
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 653
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1205fbd793373fe40800000000000000
+      internalID: 5689017445059088417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_24
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 645
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e3694bf77af5810800000000000000
+      internalID: 1756306546630213216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_32
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 634
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51885e733baeb4500800000000000000
+      internalID: 381656648900773909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_47
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 85
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce04a378adebd760800000000000000
+      internalID: 7483836513556631239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_48
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 87
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404bd95f607dccf90800000000000000
+      internalID: -6931929301539507196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_49
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 94
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311b92d8b26b876d0800000000000000
+      internalID: -2992441654219525869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_54
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207e253a1f4b107d0800000000000000
+      internalID: -2953880930658097406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_55
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069ef00aa97c575a0800000000000000
+      internalID: -6524089018252007072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_56
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 81
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42df8fc399a91e280800000000000000
+      internalID: -9015754996075397852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_57
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 79
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f413c990a1a100e0800000000000000
+      internalID: -2305383823090445064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_59
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17884fed672350a80800000000000000
+      internalID: -8501333235463845775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_60
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca8017028e866100800000000000000
+      internalID: 100924730777832143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_61
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd856ba707df7a360800000000000000
+      internalID: 7180986790402480351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_64
+      rect:
+        serializedVersion: 2
+        x: 2095
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afbc5ecf7c0ee940800000000000000
+      internalID: 5327209152288440232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_65
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 49
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df82deb57e9ebc940800000000000000
+      internalID: 5317600964929988861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_66
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d12aee32b88dda0800000000000000
+      internalID: -5919828723734799046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_67
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 47
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cccb80079d2be60800000000000000
+      internalID: 7976676965232724999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_68
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7cf82e662e748e0800000000000000
+      internalID: -1709148602048198708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_69
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 67
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0477964705405d5b0800000000000000
+      internalID: -5344360639208261824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_70
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bbddbb8ab6c36490800000000000000
+      internalID: -7754135628891169865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_71
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 63
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8757d70bd09a5b0800000000000000
+      internalID: -5356735230110238482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_72
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 64
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea37992d8c17c4260800000000000000
+      internalID: 7083161421287617454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_73
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 63
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2509eb28d10d740800000000000000
+      internalID: 5174668419228783345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_74
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 71
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e57ffea50a3c4d50800000000000000
+      internalID: 6722812139842532837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_75
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 63
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64989f19b9cf00c0800000000000000
+      internalID: -4607242096840502166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_76
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 43
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2952cd8db140391e0800000000000000
+      internalID: -2192404075950365294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_77
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 46
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0a5514b0fbcb700800000000000000
+      internalID: 557530508948775166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_78
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 55
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0202cc170db8ea0800000000000000
+      internalID: -5869368502172770063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_79
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 61
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4d810cd5d2f8bd0800000000000000
+      internalID: -2625830177055648537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_80
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdcc4f884b776ec70800000000000000
+      internalID: 9000012522622078171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_81
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 57
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87660cd9e0eb54030800000000000000
+      internalID: 3478395257199027832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_82
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 55
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb5f0d95b8432cf0800000000000000
+      internalID: -278298807105528882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_83
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 55
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5100004ed0ab1beb0800000000000000
+      internalID: -4705775566802911211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_84
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 51
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ef8bccdffbaa0c0800000000000000
+      internalID: -4563624175604269528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_85
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 47
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c31539c248e7a60800000000000000
+      internalID: 7673716142070905947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_86
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 50
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699f1d4ae5f07c7f0800000000000000
+      internalID: -592487926809364074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_87
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 53
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141f3ebe62eac0560800000000000000
+      internalID: 7281386179740823873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_88
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 49
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0179abac30366b0800000000000000
+      internalID: -5304391766863572786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_90
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 33
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf26c65f465c44c0800000000000000
+      internalID: -4301968645287432242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_92
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752740582df875de0800000000000000
+      internalID: -1344447829409238441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_93
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 31
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ad7f4cf52107aa0800000000000000
+      internalID: -6165407687334438396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_94
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 21
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41d7908074eaf3d0800000000000000
+      internalID: -3171971815684189878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_95
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 15
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8f314ac3219ee10800000000000000
+      internalID: 2227331542371530927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_96
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 7
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7dcb924608433c0800000000000000
+      internalID: -4380735369839323170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cream Leaf Plaque_97
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 7
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4efd4041c37b2f950800000000000000
+      internalID: 6481444282401349604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7d5bb01d6dacd7641a79f5a887dfebad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Cream Leaf Plaque_0: -3960798241828313674
+      Glossy Cream Leaf Plaque_1: -2518878660131119770
+      Glossy Cream Leaf Plaque_10: 7357105411824835846
+      Glossy Cream Leaf Plaque_11: -1211835976793204959
+      Glossy Cream Leaf Plaque_12: 797256812707690801
+      Glossy Cream Leaf Plaque_13: 5689017445059088417
+      Glossy Cream Leaf Plaque_14: 2816800451930919428
+      Glossy Cream Leaf Plaque_15: 2991230828207355839
+      Glossy Cream Leaf Plaque_16: 5014754927746751626
+      Glossy Cream Leaf Plaque_17: 4524268432160288676
+      Glossy Cream Leaf Plaque_18: -9087624930809815431
+      Glossy Cream Leaf Plaque_19: -5527076081695426652
+      Glossy Cream Leaf Plaque_2: -5530645918199707347
+      Glossy Cream Leaf Plaque_20: -8023965563427696843
+      Glossy Cream Leaf Plaque_21: -354243877700277983
+      Glossy Cream Leaf Plaque_22: 682961013465999708
+      Glossy Cream Leaf Plaque_23: 2725736365107844488
+      Glossy Cream Leaf Plaque_24: 1756306546630213216
+      Glossy Cream Leaf Plaque_25: -2786798052285018993
+      Glossy Cream Leaf Plaque_26: 7927223586245176023
+      Glossy Cream Leaf Plaque_27: 4409039559797016164
+      Glossy Cream Leaf Plaque_28: 7600442366195620179
+      Glossy Cream Leaf Plaque_29: 1663166893313408253
+      Glossy Cream Leaf Plaque_3: 3362120939794190765
+      Glossy Cream Leaf Plaque_30: 273375047158039675
+      Glossy Cream Leaf Plaque_31: 9162573666365278267
+      Glossy Cream Leaf Plaque_32: 381656648900773909
+      Glossy Cream Leaf Plaque_33: -3994749656206318127
+      Glossy Cream Leaf Plaque_34: 6463272204620863217
+      Glossy Cream Leaf Plaque_35: 4499065326195942506
+      Glossy Cream Leaf Plaque_36: 4952023016996753352
+      Glossy Cream Leaf Plaque_37: -5761320656494645001
+      Glossy Cream Leaf Plaque_38: 307136649713964456
+      Glossy Cream Leaf Plaque_39: -6537585401816142805
+      Glossy Cream Leaf Plaque_4: -5093305758502210523
+      Glossy Cream Leaf Plaque_40: -4710766447119142206
+      Glossy Cream Leaf Plaque_41: -3090091154777786106
+      Glossy Cream Leaf Plaque_42: -725538720026447477
+      Glossy Cream Leaf Plaque_43: 2574425114497574193
+      Glossy Cream Leaf Plaque_44: -3536646336244356710
+      Glossy Cream Leaf Plaque_45: 790708772837306368
+      Glossy Cream Leaf Plaque_46: -4883662736592494316
+      Glossy Cream Leaf Plaque_47: 7483836513556631239
+      Glossy Cream Leaf Plaque_48: -6931929301539507196
+      Glossy Cream Leaf Plaque_49: -2992441654219525869
+      Glossy Cream Leaf Plaque_5: 1824020595949259712
+      Glossy Cream Leaf Plaque_50: -5225619650858702366
+      Glossy Cream Leaf Plaque_51: -2910696786445195187
+      Glossy Cream Leaf Plaque_52: -8765210963595461796
+      Glossy Cream Leaf Plaque_53: 7402451586876348803
+      Glossy Cream Leaf Plaque_54: -2953880930658097406
+      Glossy Cream Leaf Plaque_55: -6524089018252007072
+      Glossy Cream Leaf Plaque_56: -9015754996075397852
+      Glossy Cream Leaf Plaque_57: -2305383823090445064
+      Glossy Cream Leaf Plaque_58: -7153447426704883038
+      Glossy Cream Leaf Plaque_59: -8501333235463845775
+      Glossy Cream Leaf Plaque_6: 6584236947233999558
+      Glossy Cream Leaf Plaque_60: 100924730777832143
+      Glossy Cream Leaf Plaque_61: 7180986790402480351
+      Glossy Cream Leaf Plaque_62: 2243420406248583596
+      Glossy Cream Leaf Plaque_63: 5051807379565359086
+      Glossy Cream Leaf Plaque_64: 5327209152288440232
+      Glossy Cream Leaf Plaque_65: 5317600964929988861
+      Glossy Cream Leaf Plaque_66: -5919828723734799046
+      Glossy Cream Leaf Plaque_67: 7976676965232724999
+      Glossy Cream Leaf Plaque_68: -1709148602048198708
+      Glossy Cream Leaf Plaque_69: -5344360639208261824
+      Glossy Cream Leaf Plaque_7: -2545006131891644892
+      Glossy Cream Leaf Plaque_70: -7754135628891169865
+      Glossy Cream Leaf Plaque_71: -5356735230110238482
+      Glossy Cream Leaf Plaque_72: 7083161421287617454
+      Glossy Cream Leaf Plaque_73: 5174668419228783345
+      Glossy Cream Leaf Plaque_74: 6722812139842532837
+      Glossy Cream Leaf Plaque_75: -4607242096840502166
+      Glossy Cream Leaf Plaque_76: -2192404075950365294
+      Glossy Cream Leaf Plaque_77: 557530508948775166
+      Glossy Cream Leaf Plaque_78: -5869368502172770063
+      Glossy Cream Leaf Plaque_79: -2625830177055648537
+      Glossy Cream Leaf Plaque_8: 909929588376005050
+      Glossy Cream Leaf Plaque_80: 9000012522622078171
+      Glossy Cream Leaf Plaque_81: 3478395257199027832
+      Glossy Cream Leaf Plaque_82: -278298807105528882
+      Glossy Cream Leaf Plaque_83: -4705775566802911211
+      Glossy Cream Leaf Plaque_84: -4563624175604269528
+      Glossy Cream Leaf Plaque_85: 7673716142070905947
+      Glossy Cream Leaf Plaque_86: -592487926809364074
+      Glossy Cream Leaf Plaque_87: 7281386179740823873
+      Glossy Cream Leaf Plaque_88: -5304391766863572786
+      Glossy Cream Leaf Plaque_89: -4298671361021052190
+      Glossy Cream Leaf Plaque_9: -728307193675423362
+      Glossy Cream Leaf Plaque_90: -4301968645287432242
+      Glossy Cream Leaf Plaque_91: 7551261024091241078
+      Glossy Cream Leaf Plaque_92: -1344447829409238441
+      Glossy Cream Leaf Plaque_93: -6165407687334438396
+      Glossy Cream Leaf Plaque_94: -3171971815684189878
+      Glossy Cream Leaf Plaque_95: 2227331542371530927
+      Glossy Cream Leaf Plaque_96: -4380735369839323170
+      Glossy Cream Leaf Plaque_97: 6481444282401349604
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

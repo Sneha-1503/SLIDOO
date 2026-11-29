@@ -36,6 +36,8 @@ namespace Slidoo
 
         private void OnMenu()
         {
+            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active)
+            { ChallengeRuntime.Instance.ReturnToHub(); return; }
             AudioManager.Instance.PlayButtonClick();
             GameManager.Instance.ResumeGame();
             UIManager.Instance.ShowScreen(UIScreen.LevelSelect);
