@@ -616,6 +616,8 @@ public static class SlidooSceneBuilder
         mus.playOnAwake = false; mus.loop = true;
         Set(am,"sfxSource",  sfx);
         Set(am,"musicSource",mus);
+        var bgClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Background/BG_Music.mp3");
+        if (bgClip != null) Set(am, "backgroundMusic", bgClip);
     }
 
     // ════════════════════════════════════════════════════════════════════
