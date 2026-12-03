@@ -240,10 +240,10 @@ TextureImporter:
       name: ChatGPT Image Nov 29, 2026, 05_52_43 PM-3_0
       rect:
         serializedVersion: 2
-        x: 82
-        y: 71
-        width: 1983
-        height: 555
+        x: 89
+        y: 87
+        width: 1976
+        height: 525
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

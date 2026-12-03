@@ -385,7 +385,19 @@ namespace Slidoo
             GameManager.Instance.RegisterMove();
             AudioManager.Instance.PlayTileSlide();
 #if UNITY_ANDROID && !UNITY_EDITOR
-            if (SaveManager.Instance.Data.vibrationEnabled) Handheld.Vibrate();
+            if (SaveManager.Instance.Data.vibrationEnabled)
+            {
+                try
+                {
+                    using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                    using (var activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
+                    using (var vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator"))
+                    {
+                        if (vibrator != null) vibrator.Call("vibrate", 12L);
+                    }
+                }
+                catch { }
+            }
 #endif
 
             float    tileSize = CalcTileSize(GridSize);

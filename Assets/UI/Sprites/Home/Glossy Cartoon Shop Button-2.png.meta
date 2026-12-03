@@ -129,12 +129,12 @@ TextureImporter:
       name: Glossy Cartoon Shop Button-2_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 21
-        width: 1523
-        height: 926
+        x: 206
+        y: 70
+        width: 1118
+        height: 877
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 45d531cc320d9c84097c6ddaa1b36e89
     internalID: 0
     vertices: []
     indices: 

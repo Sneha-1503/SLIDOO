@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 3c5b1014c89da1246a2b3a6ec20949a0
+guid: d3b1f53028574484d89805e8b3ca789c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5109772961128600484
-    second: Glossy Tropical Seashell Frame 1_0
+      213: 8657704752175088258
+    second: Magical Star Swap Booster Icon_0
+  - first:
+      213: -2964661109200090574
+    second: Magical Star Swap Booster Icon_1
+  - first:
+      213: 9136042682336425930
+    second: Magical Star Swap Booster Icon_2
+  - first:
+      213: -7115685968159125372
+    second: Magical Star Swap Booster Icon_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Glossy Tropical Seashell Frame 1_0
+      name: Magical Star Swap Booster Icon_0
       rect:
         serializedVersion: 2
-        x: 30
-        y: 13
-        width: 1195
-        height: 1234
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +150,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a357f67f6f89e640800000000000000
-      internalID: 5109772961128600484
+      spriteID: 2828b930a98562870800000000000000
+      internalID: 8657704752175088258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magical Star Swap Booster Icon_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 63
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a86babd686bd6d0800000000000000
+      internalID: -2964661109200090574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magical Star Swap Booster Icon_2
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 31
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7387d2a6eb9ce70800000000000000
+      internalID: 9136042682336425930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magical Star Swap Booster Icon_3
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 97
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480d4aeff41004d90800000000000000
+      internalID: -7115685968159125372
       vertices: []
       indices: 
       edges: []
@@ -161,7 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Glossy Tropical Seashell Frame 1_0: 5109772961128600484
+      Magical Star Swap Booster Icon_0: 8657704752175088258
+      Magical Star Swap Booster Icon_1: -2964661109200090574
+      Magical Star Swap Booster Icon_2: 9136042682336425930
+      Magical Star Swap Booster Icon_3: -7115685968159125372
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

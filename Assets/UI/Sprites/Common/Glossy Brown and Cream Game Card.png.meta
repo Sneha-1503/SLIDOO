@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: e7770abbb489e5d478e9c9a8a533463b
+guid: 3a849fb3c7429b547999f7596651dced
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3552031576220239202
-    second: Colorful Cartoon Racing Border (1) 1_0
+      213: -3548219828839023099
+    second: Glossy Brown and Cream Game Card_0
+  - first:
+      213: 3049290321927052578
+    second: Glossy Brown and Cream Game Card_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +129,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Colorful Cartoon Racing Border (1) 1_0
+      name: Glossy Brown and Cream Game Card_0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 0
-        width: 1226
-        height: 1254
+        x: 0
+        y: 1298
+        width: 5
+        height: 13
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +144,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 265049b26e95b4130800000000000000
-      internalID: 3552031576220239202
+      spriteID: 50e7d0d6dd032cec0800000000000000
+      internalID: -3548219828839023099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Brown and Cream Game Card_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 13
+        width: 1028
+        height: 1428
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d9f775461415a20800000000000000
+      internalID: 3049290321927052578
       vertices: []
       indices: 
       edges: []
@@ -161,7 +186,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Colorful Cartoon Racing Border (1) 1_0: 3552031576220239202
+      Glossy Brown and Cream Game Card_0: -3548219828839023099
+      Glossy Brown and Cream Game Card_1: 3049290321927052578
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

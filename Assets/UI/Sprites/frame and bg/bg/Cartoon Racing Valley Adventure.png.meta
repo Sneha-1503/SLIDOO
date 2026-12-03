@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c0bdd455a56370840b8a1943014b6396
+guid: 52bbafd2d7845a04e8e05110a0e884da
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1006020779894319533
-    second: Cartoon Rock and Moss Frame 1_0
+      213: 5713122270453727903
+    second: Cartoon Racing Valley Adventure_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cartoon Rock and Moss Frame 1_0
+      name: Cartoon Racing Valley Adventure_0
       rect:
         serializedVersion: 2
-        x: 24
+        x: 0
         y: 0
-        width: 1206
-        height: 1254
+        width: 1024
+        height: 1536
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da92346b19a16fd00800000000000000
-      internalID: 1006020779894319533
+      spriteID: f9284c08f66194f40800000000000000
+      internalID: 5713122270453727903
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cartoon Rock and Moss Frame 1_0: 1006020779894319533
+      Cartoon Racing Valley Adventure_0: 5713122270453727903
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

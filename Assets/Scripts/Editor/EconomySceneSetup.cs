@@ -38,8 +38,10 @@ public static class EconomySceneSetup
                 BindCoinEntry(gameplayHud.transform);
             if (slot.objectReferenceValue != null)
             {
+                RestoreOriginalShop((EconomyPopupUI)slot.objectReferenceValue);
                 SeparateSpin(manager, (EconomyPopupUI)slot.objectReferenceValue);
                 ExtendShop((EconomyPopupUI)slot.objectReferenceValue);
+                SetupCosmeticCards((EconomyPopupUI)slot.objectReferenceValue, gameplayHud);
                 continue;
             }
             var settings = Get<GameObject>(manager, "settingsPopup");
@@ -74,6 +76,168 @@ public static class EconomySceneSetup
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(manager.gameObject.scene);
             Debug.Log("[SLIDOO] Currency UI installed. Save the open scene. Prices and daily allowances are editable on SaveManager.");
         }
+    }
+
+    [MenuItem("Slidoo/Setup Shop Cosmetic Cards")]
+    public static void SetupShopCards()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        foreach (var manager in Object.FindObjectsByType<UIManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var shop = Get<EconomyPopupUI>(manager, "economyPopup");
+            if (shop != null) SetupCosmeticCards(shop, Get<GameObject>(manager, "gameplayScreen"));
+        }
+    }
+
+    private static void SetupCosmeticCards(EconomyPopupUI shop, GameObject gameplay)
+    {
+        var coin = SpriteAt("Glossy Golden Star Coin");
+        if (coin != null && Get<Sprite>(shop, "cosmeticCoinSprite") != coin)
+        {
+            Set(shop, "cosmeticCoinSprite", coin);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(shop.gameObject.scene);
+        }
+        SyncCosmeticCatalog(shop, gameplay);
+        var page = Get<GameObject>(shop, "cosmeticsPage");
+        if (page == null || page.transform.Find("CosmeticCards") != null) return;
+        var back = Get<Button>(shop, "backButton");
+        var cosmetics = gameplay != null ? gameplay.GetComponent<GameplayCosmetics>() : null;
+        // Preserve the old artwork/layout for Undo; only the new cosmetics view is visible.
+        foreach (Transform child in page.transform)
+            if (back == null || child != back.transform)
+            { Undo.RecordObject(child.gameObject, "Hide old cosmetics layout"); child.gameObject.SetActive(false); }
+        var root = Rect("CosmeticCards", page.transform, 0, 0, 900, 1100);
+        Undo.RegisterCreatedObjectUndo(root.gameObject, "Create cosmetic card tabs");
+        root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = root.offsetMax = Vector2.zero;
+        var boardsTab = Button("BoardsTab", root, -200, 440, 360, 70, "Boards");
+        var backgroundsTab = Button("BackgroundsTab", root, 200, 440, 360, 70, "Backgrounds");
+        var boards = BuildCosmeticGrid(root, shop, cosmetics, true);
+        var backgrounds = BuildCosmeticGrid(root, shop, cosmetics, false);
+        UnityEditor.Events.UnityEventTools.AddBoolPersistentListener(boardsTab.onClick, boards.SetActive, true);
+        UnityEditor.Events.UnityEventTools.AddBoolPersistentListener(boardsTab.onClick, backgrounds.SetActive, false);
+        UnityEditor.Events.UnityEventTools.AddBoolPersistentListener(backgroundsTab.onClick, backgrounds.SetActive, true);
+        UnityEditor.Events.UnityEventTools.AddBoolPersistentListener(backgroundsTab.onClick, boards.SetActive, false);
+        boards.SetActive(true); backgrounds.SetActive(false);
+        if (back != null) back.transform.SetAsLastSibling();
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(page.scene);
+    }
+
+    private static void SyncCosmeticCatalog(EconomyPopupUI shop, GameObject gameplay)
+    {
+        const string folder = "Assets/UI/Sprites/frame and bg/";
+        var page = Get<GameObject>(shop, "cosmeticsPage");
+        var cosmetics = gameplay != null ? gameplay.GetComponent<GameplayCosmetics>() : null;
+        if (page == null || cosmetics == null) return;
+        var framePaths = CosmeticPaths(folder + "frames", new[] { "Cartoon Rock and Moss Frame", "Autumn Leaf Frame with Transparent Center", "Colorful Candy Cookie Game Frame" });
+        var bgPaths = CosmeticPaths(folder + "bg", new[] { "beach", "summer" });
+        if (framePaths.Length == 0 || bgPaths.Length == 0) return;
+        string signature = string.Join("|", framePaths.Concat(bgPaths));
+        var data = new SerializedObject(shop);
+        if (data.FindProperty("cosmeticCatalogSignature").stringValue == signature) return;
+        var frames = framePaths.Select(LoadCosmeticSprite).ToArray();
+        var backgrounds = bgPaths.Select(LoadCosmeticSprite).ToArray();
+        if (frames.Any(x => x == null) || backgrounds.Any(x => x == null))
+        { Debug.LogError("Shop catalog: an image could not be imported as a sprite."); return; }
+        SetArray(cosmetics, "frames", frames); SetArray(cosmetics, "backgrounds", backgrounds);
+        foreach (bool isFrame in new[] { true, false })
+        {
+            string buttonField = isFrame ? "frameButtons" : "backgroundButtons";
+            string labelField = isFrame ? "frameLabels" : "backgroundLabels";
+            var paths = isFrame ? framePaths : bgPaths;
+            data.Update();
+            var old = data.FindProperty(buttonField);
+            var buttons = new Button[paths.Length + 1]; var labels = new TMP_Text[buttons.Length];
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                buttons[i] = i < old.arraySize ? old.GetArrayElementAtIndex(i).objectReferenceValue as Button : null;
+                if (buttons[i] == null) buttons[i] = Button((isFrame ? "Frame_" : "Background_") + i, page.transform, 0, 0, 340, 95, "");
+                labels[i] = buttons[i].GetComponentInChildren<TMP_Text>(true);
+            }
+            SetArray(shop, buttonField, buttons); SetArray(shop, labelField, labels);
+            data.Update(); var names = data.FindProperty(isFrame ? "FrameNames" : "BackgroundNames"); names.arraySize = buttons.Length;
+            names.GetArrayElementAtIndex(0).stringValue = isFrame ? "Classic" : "Default";
+            for (int i = 0; i < paths.Length; i++) names.GetArrayElementAtIndex(i + 1).stringValue = System.IO.Path.GetFileNameWithoutExtension(paths[i]);
+            data.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var save in Object.FindObjectsByType<SaveManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var saveData = new SerializedObject(save);
+                var prices = saveData.FindProperty("economyConfig").FindPropertyRelative(isFrame ? "framePrices" : "backgroundPrices");
+                int previous = prices.arraySize; prices.arraySize = Math.Max(previous, paths.Length);
+                for (int i = previous; i < paths.Length; i++) prices.GetArrayElementAtIndex(i).intValue = isFrame ? 15000 : 15000;
+                saveData.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(save);
+            }
+        }
+        var oldCards = page.transform.Find("CosmeticCards");
+        if (oldCards != null) { Undo.RecordObject(oldCards.gameObject,"Archive old catalog view"); oldCards.name = "PreviousCosmeticCards"; oldCards.gameObject.SetActive(false); }
+        data.Update(); data.FindProperty("cosmeticCatalogSignature").stringValue = signature; data.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(shop);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(page.scene);
+    }
+
+    private static string[] CosmeticPaths(string folder, string[] first)
+    {
+        if (!AssetDatabase.IsValidFolder(folder)) return new string[0];
+        return AssetDatabase.FindAssets("t:Texture2D", new[] { folder }).Select(AssetDatabase.GUIDToAssetPath)
+            .OrderBy(path => { int index = Array.IndexOf(first, System.IO.Path.GetFileNameWithoutExtension(path)); return index < 0 ? first.Length : index; })
+            .ThenBy(path => path, StringComparer.Ordinal).ToArray();
+    }
+
+    private static Sprite LoadCosmeticSprite(string path)
+    {
+        var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (importer != null && importer.textureType != TextureImporterType.Sprite)
+        { importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single; importer.SaveAndReimport(); }
+        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderByDescending(s => s.rect.width * s.rect.height).FirstOrDefault();
+    }
+
+    private static GameObject BuildCosmeticGrid(Transform parent, EconomyPopupUI shop, GameplayCosmetics cosmetics, bool frames)
+    {
+        var viewport = Rect(frames ? "BoardsScroll" : "BackgroundsScroll", parent, 0, -10, 800, 780);
+        viewport.gameObject.AddComponent<Image>().color = new Color(1, .9f, .7f, .12f);
+        viewport.gameObject.AddComponent<RectMask2D>();
+        var content = Rect("Content", viewport, 0, 0, 800, 0);
+        content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(.5f, 1); content.sizeDelta = Vector2.zero;
+        var grid = content.gameObject.AddComponent<GridLayoutGroup>();
+        grid.cellSize = new Vector2(370, 430); grid.spacing = new Vector2(20, 20); grid.padding = new RectOffset(20,20,20,20);
+        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount; grid.constraintCount = 2;
+        var fitter = content.gameObject.AddComponent<ContentSizeFitter>(); fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        var scroll = viewport.gameObject.AddComponent<ScrollRect>(); scroll.viewport = viewport; scroll.content = content;
+        scroll.horizontal = false; scroll.vertical = true; scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 35;
+        var data = new SerializedObject(shop);
+        var buttons = data.FindProperty(frames ? "frameButtons" : "backgroundButtons");
+        var labels = data.FindProperty(frames ? "frameLabels" : "backgroundLabels");
+        var cosmeticData = cosmetics != null ? new SerializedObject(cosmetics) : null;
+        for (int i = 0; i < buttons.arraySize; i++)
+        {
+            var button = buttons.GetArrayElementAtIndex(i).objectReferenceValue as Button;
+            if (button == null) continue;
+            var card = Rect("Card_" + i, content, 0, 0, 370, 430);
+            card.gameObject.AddComponent<Image>().color = new Color(.46f, .22f, .07f);
+            Sprite sprite = null;
+            if (cosmeticData != null)
+            {
+                if (i == 0) sprite = cosmeticData.FindProperty(frames ? "defaultFrame" : "defaultBackground").objectReferenceValue as Sprite;
+                else { var sprites = cosmeticData.FindProperty(frames ? "frames" : "backgrounds"); if (i - 1 < sprites.arraySize) sprite = sprites.GetArrayElementAtIndex(i - 1).objectReferenceValue as Sprite; }
+            }
+            var preview = Rect("Preview", card, 0, 45, 330, 300).gameObject.AddComponent<Image>();
+            preview.sprite = sprite; preview.preserveAspect = true; preview.raycastTarget = false; preview.enabled = sprite != null;
+            if (sprite == null) Text("MissingPreview", card, 0, 45, 300, 100, "Preview unavailable", 25);
+            Undo.SetTransformParent(button.transform, card, "Move cosmetic purchase button");
+            Undo.RecordObject(button.gameObject, "Show purchase button"); button.gameObject.SetActive(true);
+            var rect = (RectTransform)button.transform; Undo.RecordObject(rect, "Fit card action");
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f,.5f); rect.anchoredPosition = new Vector2(0,-155); rect.sizeDelta = new Vector2(340,95); rect.localScale = Vector3.one;
+            var label = labels.GetArrayElementAtIndex(i).objectReferenceValue as TMP_Text;
+            foreach (Transform child in button.transform) if (label == null || child != label.transform) { Undo.RecordObject(child.gameObject,"Hide legacy thumbnail"); child.gameObject.SetActive(false); }
+            if (label != null)
+            {
+                Undo.RecordObject(label.rectTransform,"Fit price label"); Undo.RecordObject(label,"Fit price text");
+                label.rectTransform.anchorMin = Vector2.zero; label.rectTransform.anchorMax = Vector2.one;
+                label.rectTransform.offsetMin = new Vector2(12,8); label.rectTransform.offsetMax = new Vector2(-12,-8);
+                label.enableAutoSizing = true; label.fontSizeMin = 20; label.fontSizeMax = 28;
+                label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.Center;
+            }
+        }
+        return viewport.gameObject;
     }
 
     private static void SetupBottomBar(GameplayUI ui)
@@ -135,6 +299,66 @@ public static class EconomySceneSetup
             Set(ui, name + "CountText", badge.GetComponentInChildren<TMP_Text>(true));
         }
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(ui.gameObject.scene);
+    }
+
+    private static void RestoreOriginalShop(EconomyPopupUI shop)
+    {
+        var page = Get<GameObject>(shop, "cosmeticsPage");
+        if (page == null) return;
+        var scroll = page.transform.Find("ShopScroll");
+        if (scroll == null) return;
+        Undo.SetCurrentGroupName("Restore original shop layout");
+        var data = new SerializedObject(shop);
+        foreach (var field in new[] { "frameButtons", "backgroundButtons" })
+        {
+            var buttons = data.FindProperty(field);
+            bool frame = field == "frameButtons";
+            for (int i = 0; i < buttons.arraySize; i++)
+            {
+                var button = buttons.GetArrayElementAtIndex(i).objectReferenceValue as Button;
+                if (button == null) continue;
+                float y = frame ? 355 - 110 * i : -155 - 95 * i;
+                var rect = (RectTransform)button.transform;
+                Undo.SetTransformParent(rect, page.transform, "Restore shop row");
+                Undo.RecordObject(rect, "Restore row bounds");
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = new Vector2(70, y);
+                rect.sizeDelta = new Vector2(610, frame ? 80 : 75);
+                var label = button.GetComponentInChildren<TMP_Text>(true);
+                if (label != null)
+                {
+                    Undo.RecordObject(label.rectTransform, "Restore label bounds");
+                    label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(.5f,.5f);
+                    label.rectTransform.anchoredPosition = Vector2.zero;
+                    label.rectTransform.sizeDelta = new Vector2(600, frame ? 72 : 67);
+                }
+            }
+        }
+        // These are the original seven previews that the failed migration nested under a row.
+        var previews = page.GetComponentsInChildren<Image>(true).Where(x => x.name == "Preview").ToArray();
+        for (int i = 0; i < previews.Length; i++)
+        {
+            var rect = previews[i].rectTransform;
+            Undo.SetTransformParent(rect, page.transform, "Restore original preview");
+            Undo.RecordObject(rect, "Restore preview bounds");
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f,.5f);
+            rect.anchoredPosition = new Vector2(-330, i < 4 ? 355 - 110 * i : -155 - 95 * (i - 4));
+            rect.sizeDelta = new Vector2(90, i < 4 ? 90 : 80);
+        }
+        foreach (var title in page.GetComponentsInChildren<TMP_Text>(true).Where(x => x.name == "FramesTitle" || x.name == "BackgroundTitle"))
+        {
+            Undo.SetTransformParent(title.transform, page.transform, "Restore section title");
+            Undo.RecordObject(title.rectTransform, "Restore title bounds");
+            title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(.5f,.5f);
+            title.rectTransform.anchoredPosition = new Vector2(0, title.name == "FramesTitle" ? 445 : -70);
+            title.rectTransform.sizeDelta = new Vector2(700, 45);
+        }
+        // Keep the failed generated objects recoverable, but remove them from the visible layout.
+        Undo.RecordObject(scroll.gameObject, "Disable failed shop layout");
+        scroll.gameObject.SetActive(false);
+        Undo.RecordObject(scroll.gameObject, "Archive failed shop layout");
+        scroll.name = "ShopScroll_Reverted";
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(page.scene);
     }
 
     private static void ExtendShop(EconomyPopupUI shop)

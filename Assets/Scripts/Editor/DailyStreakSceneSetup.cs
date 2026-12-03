@@ -30,6 +30,29 @@ public static class DailyStreakSceneSetup
             if(home==null || settings==null)continue;
             bool changed=false;
             var children=home.GetComponentsInChildren<Transform>(true);
+            foreach (var child in children)
+            {
+                if (child.GetComponent<Button>() == null || child.GetComponent<SafeAreaHudAnchor>() != null) continue;
+                string name = child.name.Replace("_", "").Replace(" ", "").ToLowerInvariant();
+                Vector2 position;
+                if (child.GetComponent<CollectionEntryButton>() != null || name.Contains("collection")) position = new Vector2(.17f, .16f);
+                else if (child.GetComponent<ChallengeEntryButton>() != null || name.Contains("challenge")) position = new Vector2(.83f, .16f);
+                else if (name.Contains("spin")) position = new Vector2(.83f, 0);
+                else if (name.Contains("shop")) position = new Vector2(.5f, .08f);
+                else continue;
+                var anchor = Undo.AddComponent<SafeAreaHudAnchor>(child.gameObject);
+                var layout = new SerializedObject(anchor);
+                layout.FindProperty("position").vector2Value = position;
+                layout.FindProperty("pivot").vector2Value = new Vector2(.5f, 0);
+                layout.FindProperty("inset").vector2Value = new Vector2(0, 20);
+                var image = child.GetComponent<Image>();
+                var reference = image != null && image.sprite != null ? image.sprite.rect.size : new Vector2(400, 250);
+                layout.FindProperty("referenceSize").vector2Value = reference;
+                layout.FindProperty("widthFraction").floatValue = .32f;
+                layout.FindProperty("heightFraction").floatValue = .14f;
+                layout.ApplyModifiedPropertiesWithoutUndo();
+                anchor.Refresh(); changed = true;
+            }
             var coin=children.FirstOrDefault(t=>t.name.Equals("coin_hud",StringComparison.OrdinalIgnoreCase));
             var streak=children.FirstOrDefault(t=>t.name.ToLowerInvariant().Contains("dailystreek") || t.name.ToLowerInvariant().Contains("dailystreak"));
             if(coin!=null && coin.GetComponent<SafeAreaHudAnchor>()==null)

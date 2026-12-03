@@ -132,12 +132,12 @@ TextureImporter:
       name: Glossy Trophy Challenges Badge-4_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1525
-        height: 1003
+        x: 72
+        y: 113
+        width: 1390
+        height: 845
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,7 +159,7 @@ TextureImporter:
         width: 11
         height: 11
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -176,7 +176,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: dd301161c8e066b41a2166e8f9d9e532
     internalID: 0
     vertices: []
     indices: 

@@ -25,13 +25,17 @@ namespace Slidoo
         [SerializeField] private TMP_Text[] frameLabels;
         [SerializeField] private Button[] backgroundButtons;
         [SerializeField] private TMP_Text[] backgroundLabels;
+        [SerializeField] private Sprite cosmeticCoinSprite;
         [SerializeField, Min(.1f)] private float spinDuration = 2.8f;
         [SerializeField] private bool fitToScreen = true;
         [SerializeField] private bool spinOnly;
         private bool spinning;
+        private Coroutine messageRoutine;
+        private SaveManager subscribedSave;
         private static readonly string[] Rewards = { "100 coins", "2 Undo", "3 Preview", "1 Hint", "1 Undo + 1 Preview + 1 Hint" };
-        private static readonly string[] FrameNames = { "Classic", "Bamboo", "Flowers", "Candy" };
-        private static readonly string[] BackgroundNames = { "Default", "Beach", "Snow" };
+        [SerializeField] private string[] FrameNames = { "Classic", "Bamboo", "Flowers", "Candy" };
+        [SerializeField] private string[] BackgroundNames = { "Default", "Beach", "Snow" };
+        [SerializeField, HideInInspector] private string cosmeticCatalogSignature;
 
         private void Start()
         {
@@ -78,23 +82,33 @@ namespace Slidoo
                 rewardsPage.SetActive(true);
                 cosmeticsPage.SetActive(false);
             }
-            SaveManager.Instance.RefreshDaily();
-            SaveManager.Instance.OnDataSaved += Refresh;
-            Refresh();
             Fit();
+            StartCoroutine(InitializeWhenSaveReady());
+        }
+
+        private IEnumerator InitializeWhenSaveReady()
+        {
+            while (SaveManager.Instance == null || SaveManager.Instance.Data == null)
+                yield return null;
+            subscribedSave = SaveManager.Instance;
+            subscribedSave.RefreshDaily();
+            subscribedSave.OnDataSaved += Refresh;
+            Refresh();
         }
 
         private void OnDisable()
         {
-            if (SaveManager.Instance != null) SaveManager.Instance.OnDataSaved -= Refresh;
+            if (subscribedSave != null) subscribedSave.OnDataSaved -= Refresh;
+            subscribedSave = null;
             StopAllCoroutines();
+            messageRoutine = null;
             spinning = false;
         }
 
         private void LateUpdate()
         {
             Fit();
-            if (!spinning && spinButton != null)
+            if (!spinning && spinButton != null && subscribedSave != null)
             {
                 bool available = !SaveManager.Instance.Data.economy.spinClaimed;
                 spinButton.interactable = available;
@@ -111,7 +125,29 @@ namespace Slidoo
 
         public void SetMessage(string value)
         {
-            if (!string.IsNullOrEmpty(value)) messageText.text = value;
+            // Opening a popup passes an empty optional shop message. Keep the spin status.
+            if (spinOnly)
+            {
+                if (messageRoutine != null) { StopCoroutine(messageRoutine); messageRoutine = null; }
+                if (SaveManager.Instance != null && SaveManager.Instance.Data != null) RefreshSpin();
+                return;
+            }
+            ShowTimedMessage(value);
+        }
+
+        private void ShowTimedMessage(string value)
+        {
+            if (messageText == null) return;
+            if (messageRoutine != null) StopCoroutine(messageRoutine);
+            messageText.text = value ?? string.Empty;
+            if (!string.IsNullOrEmpty(value)) messageRoutine = StartCoroutine(ClearMessageAfterDelay());
+        }
+
+        private IEnumerator ClearMessageAfterDelay()
+        {
+            yield return new WaitForSecondsRealtime(3f);
+            if (messageText != null) messageText.text = string.Empty;
+            messageRoutine = null;
         }
 
         private void Refresh()
@@ -136,15 +172,15 @@ namespace Slidoo
                 buyPowerupButtons[i].interactable = save.Data.coins >= price && price > 0;
             }
             for (int i = 0; i < frameLabels.Length; i++)
-                frameLabels[i].text = ItemLabel(FrameNames[i], i - 1, state.equippedFrame,
-                    state.ownedFrames, save.EconomyConfig.framePrices);
+                RefreshCosmeticLabel(frameLabels[i], i - 1, save.EconomyConfig.framePrices, state.ownedFrames, state.equippedFrame);
             for (int i = 0; i < backgroundLabels.Length; i++)
-                backgroundLabels[i].text = ItemLabel(BackgroundNames[i], i - 1, state.equippedBackground,
-                    state.ownedBackgrounds, save.EconomyConfig.backgroundPrices);
+                RefreshCosmeticLabel(backgroundLabels[i], i - 1, save.EconomyConfig.backgroundPrices, state.ownedBackgrounds, state.equippedBackground);
         }
 
         private void RefreshSpin()
         {
+            if (messageRoutine != null) { StopCoroutine(messageRoutine); messageRoutine = null; }
+            if (messageText != null) { messageText.gameObject.SetActive(true); messageText.enabled = true; }
             var state = SaveManager.Instance.Data.economy;
             spinButton.interactable = !spinning && !state.spinClaimed;
             spinLabel.text = state.spinClaimed ? "Come back tomorrow" : "Free daily spin";
@@ -152,28 +188,66 @@ namespace Slidoo
             {
                 messageText.text = state.spinClaimed && state.lastSpin >= 0
                     ? "Today's reward: " + Rewards[state.lastSpin]
-                    : "One free spin daily. Every segment has equal chance by default.";
+                    : "One free spin daily";
                 if (state.spinClaimed) wheel.localEulerAngles = new Vector3(0, 0, 36 + state.lastSpin * 72);
             }
         }
 
-        private static string ItemLabel(string name, int index, int equipped, bool[] owned, int[] prices)
+        private void RefreshCosmeticLabel(TMP_Text label, int index, int[] prices, bool[] owned, int equipped)
         {
-            if (index == equipped) return name + " - Equipped";
-            if (index < 0 || owned[index]) return name + " - Equip";
-            return name + " - " + prices[index] + " coins";
+            if (label == null) return;
+            bool purchased = index < 0 || (index < owned.Length && owned[index]);
+            label.text = index == equipped ? "Equipped" : purchased ? "Equip" : prices[index].ToString();
+            var parent = label.transform.parent;
+            var icon = parent.Find("PriceCoin")?.GetComponent<Image>();
+            if (icon == null && cosmeticCoinSprite != null)
+            {
+                var go = new GameObject("PriceCoin", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(parent, false); icon = go.GetComponent<Image>();
+                var rect = icon.rectTransform; rect.anchorMin = new Vector2(.04f,.2f); rect.anchorMax = new Vector2(.21f,.8f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                icon.preserveAspect = true; icon.raycastTarget = false;
+            }
+            if (icon != null) { icon.sprite = cosmeticCoinSprite; icon.gameObject.SetActive(!purchased && cosmeticCoinSprite != null); }
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = new Vector2(12,8); label.rectTransform.offsetMax = new Vector2(-12,-8);
+            label.alignment = TextAlignmentOptions.Center;
+            if (!purchased && icon != null && cosmeticCoinSprite != null)
+            {
+                // Centre the icon and rendered price together, with a consistent small gap.
+                Canvas.ForceUpdateCanvases();
+                label.ForceMeshUpdate();
+                float availableWidth = ((RectTransform)parent).rect.width - 24f;
+                float availableHeight = ((RectTransform)parent).rect.height - 16f;
+                float iconSize = Mathf.Min(availableHeight * .65f, 40f);
+                float gap = iconSize * .2f;
+                float textWidth = Mathf.Min(label.GetPreferredValues(label.text).x, Mathf.Max(1f, availableWidth - iconSize - gap));
+                float combinedWidth = iconSize + gap + textWidth;
+                var coinRect = icon.rectTransform;
+                coinRect.anchorMin = coinRect.anchorMax = coinRect.pivot = new Vector2(.5f,.5f);
+                coinRect.sizeDelta = new Vector2(iconSize, iconSize);
+                coinRect.anchoredPosition = new Vector2(-combinedWidth * .5f + iconSize * .5f, 0);
+                var textRect = label.rectTransform;
+                textRect.anchorMin = textRect.anchorMax = textRect.pivot = new Vector2(.5f,.5f);
+                textRect.sizeDelta = new Vector2(textWidth, availableHeight);
+                textRect.anchoredPosition = new Vector2((iconSize + gap) * .5f, 0);
+            }
         }
 
         private void Buy(Powerup type)
         {
             bool bought = SaveManager.Instance.BuyPowerup(type);
-            messageText.text = bought ? type + " added. Close this window to use it." : "Not enough coins.";
+            ShowTimedMessage(bought ? type + " added. Close this window to use it." : "Not enough coins.");
         }
 
         private void Equip(bool frame, int index)
         {
+            var owned = frame ? SaveManager.Instance.Data.economy.ownedFrames : SaveManager.Instance.Data.economy.ownedBackgrounds;
+            bool purchasing = index >= 0 && !owned[index];
             bool equipped = SaveManager.Instance.BuyOrEquipCosmetic(frame, index);
-            messageText.text = equipped ? "Equipped." : "Not enough coins.";
+            Refresh();
+            ShowTimedMessage(equipped ? (purchasing ? "Purchased. Tap Equip to use it." : "Equipped.") : "Not enough coins.");
         }
 
         private void Spin()

@@ -87,6 +87,8 @@ namespace Slidoo
             if (state.claimedRewards == null) state.claimedRewards = new List<string>();
             if (state.ownedFrames == null) state.ownedFrames = new bool[3];
             if (state.ownedBackgrounds == null) state.ownedBackgrounds = new bool[2];
+            if (state.ownedFrames.Length < config.framePrices.Length) Array.Resize(ref state.ownedFrames, config.framePrices.Length);
+            if (state.ownedBackgrounds.Length < config.backgroundPrices.Length) Array.Resize(ref state.ownedBackgrounds, config.backgroundPrices.Length);
             if (state.version == 0)
             {
                 // Existing completed levels keep their records without retroactive grants.
@@ -237,6 +239,7 @@ namespace Slidoo
                 if (prices[index] <= 0 || save.coins < prices[index]) return false;
                 save.coins -= prices[index];
                 owned[index] = true;
+                return true; // Purchase first; a subsequent tap equips the owned cosmetic.
             }
             if (frame) save.economy.equippedFrame = index;
             else save.economy.equippedBackground = index;
