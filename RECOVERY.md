@@ -36,3 +36,9 @@ The latest manually edited `SampleScene.unity` was not found. This scene starts 
 Device Google login/cloud sync must be tested again with the restored build. Existing Firebase Console data and published rules were not modified. Google Play Console integration remains optional/disabled, as before.
 
 Open `Assets/Scenes/SampleScene.unity` in Unity 6000.1.17f1. Do not use the full scene-builder command over manual edits. The recovery setup utility is intended for restoration, not for resetting UI every time.
+
+Android recovery build uses the original Firebase application ID and requires API 24 (Android 7.0) or newer to match Firebase Auth 25.0.0. The first build exposed the old API-23 setting; this was corrected. Cosmetic prices serialized in the baseline scene are migrated once to the agreed increased values. The avatar picker is refreshed when its restored image count changes.
+
+## Final Android validation
+
+`Builds/Slidoo-Recovery.apk` built successfully with zero build errors. File size: 144,593,024 bytes (144.6 MB / 137.9 MiB). This is a local debug-signed recovery test build, not a store release. The saved scene has six avatar references and zero missing scripts. Restored serialized prices: frames 5,000 / 10,000 / 15,000 (additional frames 15,000); backgrounds 7,500 / 15,000 (additional backgrounds 15,000).

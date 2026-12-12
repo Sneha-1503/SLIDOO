@@ -27,8 +27,34 @@ public static class RecoverySetup
         SlidooInteractionSetup.Apply();
         EconomySceneSetup.Setup();
         EconomySceneSetup.SetupShopCards();
+        foreach(var save in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+        {
+            var data = new SerializedObject(save);
+            foreach(var field in new[]{"framePrices","backgroundPrices"})
+            {
+                var prices=data.FindProperty("economyConfig").FindPropertyRelative(field);
+                for(int i=0;i<prices.arraySize;i++)
+                {
+                    var value=prices.GetArrayElementAtIndex(i);
+                    if(value.intValue==500 || value.intValue==750 || value.intValue==1000 || value.intValue==1500) value.intValue*=10;
+                }
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
         DailyStreakSceneSetup.Setup();
         GoogleLoginSetup.InstallEditablePopup();
+        foreach (var profile in UnityEngine.Object.FindObjectsByType<PlayerProfileUI>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+        {
+            int available = AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/UI/Sprites/Avtar"}).Length;
+            if(profile.avatarScroll != null && profile.avatarPresets.Length != available)
+            {
+                profile.avatarScroll.name = "PreviousAvatarScroll";
+                profile.avatarScroll.gameObject.SetActive(false);
+                profile.avatarScroll = null;
+                profile.avatarButtons = new UnityEngine.UI.Button[0];
+                profile.avatarLayoutVersion = 0;
+            }
+        }
         PlayerProfileSetup.Install();
         MainMenuProfileSetup.Install();
         ChallengeCardLayoutSetup.Install();

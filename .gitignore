@@ -72,3 +72,4 @@ output/SLIDOO-Generated-Assets.zip
 !Tests/**/*.csproj
 Tests/**/bin/
 Tests/**/obj/
+/.utmp/
