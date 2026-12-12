@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: 50a55b6b830816b4fb55d6e99d9e80c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6569969565666763093
+    second: Bright daily streak flame-1_0
+  - first:
+      213: 7928564798789893725
+    second: Bright daily streak flame-1_1
+  - first:
+      213: -3037743122358080415
+    second: Bright daily streak flame-1_2
+  - first:
+      213: 7271364591425987576
+    second: Bright daily streak flame-1_3
+  - first:
+      213: -2489772601581280527
+    second: Bright daily streak flame-1_4
+  - first:
+      213: -1476522716093004678
+    second: Bright daily streak flame-1_5
+  - first:
+      213: 7664341833666726001
+    second: Bright daily streak flame-1_6
+  - first:
+      213: 4267456100278334974
+    second: Bright daily streak flame-1_7
+  - first:
+      213: 3274975319284816914
+    second: Bright daily streak flame-1_8
+  - first:
+      213: 961738136808621395
+    second: Bright daily streak flame-1_9
+  - first:
+      213: 4500303953115846299
+    second: Bright daily streak flame-1_10
+  - first:
+      213: 2789926252158557648
+    second: Bright daily streak flame-1_11
+  - first:
+      213: -9015593214526542807
+    second: Bright daily streak flame-1_12
+  - first:
+      213: -8962325554675403565
+    second: Bright daily streak flame-1_13
+  - first:
+      213: 285641635572182784
+    second: Bright daily streak flame-1_14
+  - first:
+      213: -3029035288630996760
+    second: Bright daily streak flame-1_15
+  - first:
+      213: 7617743254981077440
+    second: Bright daily streak flame-1_16
+  - first:
+      213: -224204436154314567
+    second: Bright daily streak flame-1_17
+  - first:
+      213: 2186513606035816613
+    second: Bright daily streak flame-1_18
+  - first:
+      213: -1941756235974644807
+    second: Bright daily streak flame-1_19
+  - first:
+      213: 5035958868586404385
+    second: Bright daily streak flame-1_20
+  - first:
+      213: 7493606139524882589
+    second: Bright daily streak flame-1_21
+  - first:
+      213: 2655821153660686561
+    second: Bright daily streak flame-1_22
+  - first:
+      213: -6483590023869808179
+    second: Bright daily streak flame-1_23
+  - first:
+      213: 5183268814896365850
+    second: Bright daily streak flame-1_24
+  - first:
+      213: 3113642208058262129
+    second: Bright daily streak flame-1_25
+  - first:
+      213: 4096169346743255054
+    second: Bright daily streak flame-1_26
+  - first:
+      213: 6208645886170936410
+    second: Bright daily streak flame-1_27
+  - first:
+      213: -8851714516083182565
+    second: Bright daily streak flame-1_28
+  - first:
+      213: -2787488583211534876
+    second: Bright daily streak flame-1_29
+  - first:
+      213: 4603436088878147700
+    second: Bright daily streak flame-1_30
+  - first:
+      213: -6888406059285320103
+    second: Bright daily streak flame-1_31
+  - first:
+      213: 2149106485407038057
+    second: Bright daily streak flame-1_32
+  - first:
+      213: 1802032716494300670
+    second: Bright daily streak flame-1_33
+  - first:
+      213: 722773477001934815
+    second: Bright daily streak flame-1_34
+  - first:
+      213: 488176687414011546
+    second: Bright daily streak flame-1_35
+  - first:
+      213: 3896873448964169238
+    second: Bright daily streak flame-1_36
+  - first:
+      213: 3220764934870513534
+    second: Bright daily streak flame-1_37
+  - first:
+      213: -3661610936028606619
+    second: Bright daily streak flame-1_38
+  - first:
+      213: -8783617688736501571
+    second: Bright daily streak flame-1_39
+  - first:
+      213: -2723026927163411004
+    second: Bright daily streak flame-1_40
+  - first:
+      213: -2627290449311834832
+    second: Bright daily streak flame-1_41
+  - first:
+      213: -4337999950583262586
+    second: Bright daily streak flame-1_42
+  - first:
+      213: 9198218036971060405
+    second: Bright daily streak flame-1_43
+  - first:
+      213: -6110129871009546996
+    second: Bright daily streak flame-1_44
+  - first:
+      213: 3912406076305863483
+    second: Bright daily streak flame-1_45
+  - first:
+      213: 2607343205022081385
+    second: Bright daily streak flame-1_46
+  - first:
+      213: -8580019875898879329
+    second: Bright daily streak flame-1_47
+  - first:
+      213: -2213141539357704779
+    second: Bright daily streak flame-1_48
+  - first:
+      213: -8377674724155294739
+    second: Bright daily streak flame-1_49
+  - first:
+      213: 7752139243728745962
+    second: Bright daily streak flame-1_50
+  - first:
+      213: 1663393833560080626
+    second: Bright daily streak flame-1_51
+  - first:
+      213: 2291263322121495484
+    second: Bright daily streak flame-1_52
+  - first:
+      213: 1323679248785246256
+    second: Bright daily streak flame-1_53
+  - first:
+      213: -2448136634938213947
+    second: Bright daily streak flame-1_54
+  - first:
+      213: -4523877709074454541
+    second: Bright daily streak flame-1_55
+  - first:
+      213: 2937198850820207655
+    second: Bright daily streak flame-1_56
+  - first:
+      213: 5880812623263308742
+    second: Bright daily streak flame-1_57
+  - first:
+      213: -3947607596119893625
+    second: Bright daily streak flame-1_58
+  - first:
+      213: 3198228355873654216
+    second: Bright daily streak flame-1_59
+  - first:
+      213: 6109900541308071350
+    second: Bright daily streak flame-1_60
+  - first:
+      213: -6375980050611221641
+    second: Bright daily streak flame-1_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 0
+        width: 1201
+        height: 1233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae1e4d3d77c2d4a0800000000000000
+      internalID: -6569969565666763093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_1
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1183
+        width: 80
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5eb98a5dabe70e60800000000000000
+      internalID: 7928564798789893725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1185
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ce5f099b4c7d5d0800000000000000
+      internalID: -3037743122358080415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_3
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 972
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3ac40129319e460800000000000000
+      internalID: 7271364591425987576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_4
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 947
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f26f3f920d827dd0800000000000000
+      internalID: -2489772601581280527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_5
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 803
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a744b74a966528be0800000000000000
+      internalID: -1476522716093004678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_6
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 803
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1780fd05a463d5a60800000000000000
+      internalID: 7664341833666726001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_7
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 755
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5f9a796bc093b30800000000000000
+      internalID: 4267456100278334974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_8
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 739
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c942a83bc037d20800000000000000
+      internalID: 3274975319284816914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 736
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3558c6b6db7c85d00800000000000000
+      internalID: 961738136808621395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_10
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 712
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9691ca0a9a447e30800000000000000
+      internalID: 4500303953115846299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_11
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 706
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd9279052fc7b620800000000000000
+      internalID: 2789926252158557648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_12
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 704
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c29b0fcbd22e280800000000000000
+      internalID: -9015593214526542807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_13
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 690
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4ba28746c6f9380800000000000000
+      internalID: -8962325554675403565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_14
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 682
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f675ddd8dc6f300800000000000000
+      internalID: 285641635572182784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 682
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0d6091474b6f5d0800000000000000
+      internalID: -3029035288630996760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_16
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 680
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9664f3129a7b960800000000000000
+      internalID: 7617743254981077440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_17
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 666
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b094f1d04773ecf0800000000000000
+      internalID: -224204436154314567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_18
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 668
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0c2504a8e085e10800000000000000
+      internalID: 2186513606035816613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_19
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 660
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbe452cdfe7d05e0800000000000000
+      internalID: -1941756235974644807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_20
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 628
+        width: 46
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a1299c8e153e540800000000000000
+      internalID: 5035958868586404385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_21
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 630
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d902111c413aef760800000000000000
+      internalID: 7493606139524882589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_22
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 618
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0d9e2a44f5bd420800000000000000
+      internalID: 2655821153660686561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_23
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 617
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc149fd8939a506a0800000000000000
+      internalID: -6483590023869808179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 538
+        width: 29
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a110247668baee740800000000000000
+      internalID: 5183268814896365850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_25
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 594
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172c9f86711e53b20800000000000000
+      internalID: 3113642208058262129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_26
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 588
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00c974815488d830800000000000000
+      internalID: 4096169346743255054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 546
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54b865e98a892650800000000000000
+      internalID: 6208645886170936410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_28
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 554
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1471b7cb84682580800000000000000
+      internalID: -8851714516083182565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_29
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 556
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5383ef6e9d059d0800000000000000
+      internalID: -2787488583211534876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_30
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 546
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478abc79bb0b2ef30800000000000000
+      internalID: 4603436088878147700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_31
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 553
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e66a77f277760a0800000000000000
+      internalID: -6888406059285320103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_32
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 550
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96abc2746f823dd10800000000000000
+      internalID: 2149106485407038057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_33
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 523
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef56644453b120910800000000000000
+      internalID: 1802032716494300670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_34
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 519
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd736cdd5aec70a00800000000000000
+      internalID: 722773477001934815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 45
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9660f85c1a56c600800000000000000
+      internalID: 488176687414011546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 274
+        width: 5
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e192c51c9741630800000000000000
+      internalID: 3896873448964169238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_37
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 471
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77bdf7d4a472bc20800000000000000
+      internalID: 3220764934870513534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_38
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 444
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f4454f0485f2dc0800000000000000
+      internalID: -3661610936028606619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_39
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 437
+        width: 46
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0f50cef325a1680800000000000000
+      internalID: -8783617688736501571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_40
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 419
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5f99cdf6dd53ad0800000000000000
+      internalID: -2723026927163411004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_41
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 364
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03dddfe914df98bd0800000000000000
+      internalID: -2627290449311834832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_42
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 337
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68292d557045cc3c0800000000000000
+      internalID: -4337999950583262586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_43
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 423
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc30440292a6af70800000000000000
+      internalID: 9198218036971060405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_44
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 395
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0df8f25145743ba0800000000000000
+      internalID: -6110129871009546996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_45
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 481
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b337a4bf898ab4630800000000000000
+      internalID: 3912406076305863483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_46
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 455
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961aed6a4d42f2420800000000000000
+      internalID: 2607343205022081385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_47
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 419
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92914bb165ade880800000000000000
+      internalID: -8580019875898879329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_48
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 401
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd3ce4ee775941e0800000000000000
+      internalID: -2213141539357704779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_49
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 380
+        width: 18
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb74f6a9358cbb80800000000000000
+      internalID: -8377674724155294739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_50
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 308
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae531dfc191259b60800000000000000
+      internalID: 7752139243728745962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_51
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 306
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f08ceae0ef851710800000000000000
+      internalID: 1663393833560080626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_52
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 280
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3eee11ad33ccf10800000000000000
+      internalID: 2291263322121495484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_53
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 264
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038866c7347ae5210800000000000000
+      internalID: 1323679248785246256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_54
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 272
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c933e883b8760ed0800000000000000
+      internalID: -2448136634938213947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_55
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 256
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f72f4f2135f731c0800000000000000
+      internalID: -4523877709074454541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_56
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 240
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724f2d9fac603c820800000000000000
+      internalID: 2937198850820207655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 5
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb1e384ce7dc9150800000000000000
+      internalID: 5880812623263308742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 208
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789d3a08ec74739c0800000000000000
+      internalID: -3947607596119893625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_59
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 218
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c54e66aeb3626c20800000000000000
+      internalID: 3198228355873654216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_60
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 160
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd62a1bb2abac450800000000000000
+      internalID: 6109900541308071350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bright daily streak flame-1_61
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 125
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b4754ece7f387a0800000000000000
+      internalID: -6375980050611221641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bright daily streak flame-1_0: -6569969565666763093
+      Bright daily streak flame-1_1: 7928564798789893725
+      Bright daily streak flame-1_10: 4500303953115846299
+      Bright daily streak flame-1_11: 2789926252158557648
+      Bright daily streak flame-1_12: -9015593214526542807
+      Bright daily streak flame-1_13: -8962325554675403565
+      Bright daily streak flame-1_14: 285641635572182784
+      Bright daily streak flame-1_15: -3029035288630996760
+      Bright daily streak flame-1_16: 7617743254981077440
+      Bright daily streak flame-1_17: -224204436154314567
+      Bright daily streak flame-1_18: 2186513606035816613
+      Bright daily streak flame-1_19: -1941756235974644807
+      Bright daily streak flame-1_2: -3037743122358080415
+      Bright daily streak flame-1_20: 5035958868586404385
+      Bright daily streak flame-1_21: 7493606139524882589
+      Bright daily streak flame-1_22: 2655821153660686561
+      Bright daily streak flame-1_23: -6483590023869808179
+      Bright daily streak flame-1_24: 5183268814896365850
+      Bright daily streak flame-1_25: 3113642208058262129
+      Bright daily streak flame-1_26: 4096169346743255054
+      Bright daily streak flame-1_27: 6208645886170936410
+      Bright daily streak flame-1_28: -8851714516083182565
+      Bright daily streak flame-1_29: -2787488583211534876
+      Bright daily streak flame-1_3: 7271364591425987576
+      Bright daily streak flame-1_30: 4603436088878147700
+      Bright daily streak flame-1_31: -6888406059285320103
+      Bright daily streak flame-1_32: 2149106485407038057
+      Bright daily streak flame-1_33: 1802032716494300670
+      Bright daily streak flame-1_34: 722773477001934815
+      Bright daily streak flame-1_35: 488176687414011546
+      Bright daily streak flame-1_36: 3896873448964169238
+      Bright daily streak flame-1_37: 3220764934870513534
+      Bright daily streak flame-1_38: -3661610936028606619
+      Bright daily streak flame-1_39: -8783617688736501571
+      Bright daily streak flame-1_4: -2489772601581280527
+      Bright daily streak flame-1_40: -2723026927163411004
+      Bright daily streak flame-1_41: -2627290449311834832
+      Bright daily streak flame-1_42: -4337999950583262586
+      Bright daily streak flame-1_43: 9198218036971060405
+      Bright daily streak flame-1_44: -6110129871009546996
+      Bright daily streak flame-1_45: 3912406076305863483
+      Bright daily streak flame-1_46: 2607343205022081385
+      Bright daily streak flame-1_47: -8580019875898879329
+      Bright daily streak flame-1_48: -2213141539357704779
+      Bright daily streak flame-1_49: -8377674724155294739
+      Bright daily streak flame-1_5: -1476522716093004678
+      Bright daily streak flame-1_50: 7752139243728745962
+      Bright daily streak flame-1_51: 1663393833560080626
+      Bright daily streak flame-1_52: 2291263322121495484
+      Bright daily streak flame-1_53: 1323679248785246256
+      Bright daily streak flame-1_54: -2448136634938213947
+      Bright daily streak flame-1_55: -4523877709074454541
+      Bright daily streak flame-1_56: 2937198850820207655
+      Bright daily streak flame-1_57: 5880812623263308742
+      Bright daily streak flame-1_58: -3947607596119893625
+      Bright daily streak flame-1_59: 3198228355873654216
+      Bright daily streak flame-1_6: 7664341833666726001
+      Bright daily streak flame-1_60: 6109900541308071350
+      Bright daily streak flame-1_61: -6375980050611221641
+      Bright daily streak flame-1_7: 4267456100278334974
+      Bright daily streak flame-1_8: 3274975319284816914
+      Bright daily streak flame-1_9: 961738136808621395
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

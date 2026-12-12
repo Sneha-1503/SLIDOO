@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="com.slidoo.playgames">
+  <application>
+    <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/slidoo_games_app_id" />
+    <!-- Initialize explicitly only once the real project ID has been configured. -->
+    <provider android:name="com.google.android.gms.games.provider.PlayGamesInitProvider" tools:node="remove" />
+  </application>
+</manifest>

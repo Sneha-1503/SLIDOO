@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Empty public collection used ONLY for Firestore's authoritative response readTime.
+    // Guests can verify time too. Never store player data here; no client can write.
+    match /serverClock/{document} {
+      allow list: if request.query.limit != null && request.query.limit == 1;
+      allow get, write: if false;
+    }
+    match /playerSaves/{uid} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasAll(['schema', 'revision', 'payload', 'updatedAt'])
+          && d.keys().hasOnly(['schema', 'revision', 'payload', 'updatedAt'])
+          && d.schema == 1 && d.revision is int && d.revision > 0
+          && d.payload is string && d.payload.size() > 0 && d.payload.size() < 700000
+          && d.updatedAt == request.time;
+      }
+      allow get: if owner();
+      allow create: if owner() && valid() && request.resource.data.revision == 1;
+      allow update: if owner() && valid()
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow list, delete: if false;
+    }
+  }
+}

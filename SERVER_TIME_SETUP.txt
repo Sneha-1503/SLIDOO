@@ -1,0 +1,63 @@
+SLIDOO - Trusted daily reward dates
+
+REQUIRED BEFORE RELEASING THIS BUILD
+1. Open Firebase Console > slidoo-36f2e > Firestore Database > Rules.
+2. Merge the serverClock block below INSIDE match /databases/{database}/documents.
+   Preserve the existing playerSaves and starLeaderboard rules.
+   The project's firestore.rules contains the complete combined version.
+3. Click Publish.
+4. Run the updated game with internet enabled. No serverClock collection/document
+   needs creating. The empty query itself returns Firestore's readTime.
+
+    match /serverClock/{document} {
+      allow list: if request.query.limit != null && request.query.limit == 1;
+      allow get, write: if false;
+    }
+
+Do not store any player/private data in serverClock. This one empty collection
+is publicly queryable so guests also get trusted time; client writes are denied.
+No changes to authentication providers or paid Cloud Functions are needed.
+
+BEHAVIOR
+- Reward day comes from Firestore readTime over HTTPS, never device DateTime.Now.
+- Day boundaries: 00:00 UTC, i.e. 05:30 India time. Device timezone has no effect.
+- A server sample is valid for at most 15 minutes and cannot cross midnight.
+- Verify at launch, on returning to the app, and every 10 minutes in foreground.
+- Failed requests retry after 60 seconds. Offline verification never grants a new day.
+- A previously saved server date is display context only, not verification after restart.
+- Playing remains available offline. Existing earned coins/inventory stay available.
+- New daily login rewards/resets and free spin require a verified current date.
+- A move made while awaiting verification is queued only in this app session and
+  granted once verification succeeds on the SAME profile. Signing out/switching
+  profiles clears it. Offline days cannot be backfilled from the device clock.
+- Existing daily/weekly missions and free-use quotas can be used offline; they
+  cannot reset to a new day until the server date is verified.
+- Old future-dated markers are clamped to the verified date without adding coins
+  or clearing already-used quotas. Existing balances and records are preserved.
+
+SECURITY SCOPE
+This prevents device-clock/timezone reward-reset cheating in the normal client.
+Wallet and claim counters still use the existing local/cloud-save model. This
+is not a server-authoritative economy and does not prevent modified binaries,
+edited save files, or concurrent multi-device claim exploits. Those require a
+server-owned wallet and atomic reward ledger; no such claim is made here.
+
+DEVICE CHECK AFTER RULES PUBLISH
+1. Open with internet and make a move; verify one daily streak reward.
+2. Change phone date forward/back and timezone; reopen and make a move.
+   No second same-server-day reward, spin, or quota reset should occur.
+3. Restart offline; daily reward/spin must wait for verification. Puzzles work.
+4. Reconnect without restarting; pending play should be credited once.
+5. Change account while pending; no reward from the old profile is transferred.
+6. Verify the UTC midnight boundary on a test build; server recheck is required.
+
+REFERENCE
+https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/runQuery
+https://firebase.google.com/docs/firestore/use-rest-api
+
+LIVE CHECK ON 2026-12-11
+After the user published the rules, the live limit=1 query returned HTTP 200
+and readTime 2026-12-11T14:26:25.066210Z. A limit=2 query was correctly denied
+with HTTP 403 PERMISSION_DENIED. No write requests were sent.
+Rules publication and server-time endpoint verification are complete.
+Live device verification with the updated game build is still required.

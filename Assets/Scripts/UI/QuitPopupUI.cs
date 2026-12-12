@@ -1,39 +1,37 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Quit confirmation popup (Android back button or quit icon).
-    /// </summary>
-    public class QuitPopupUI : MonoBehaviour
-    {
-        [SerializeField] private Button quitButton;
-        [SerializeField] private Button cancelButton;
+	public class QuitPopupUI : MonoBehaviour
+	{
+		[SerializeField]
+		private Button quitButton;
 
-        private void Start()
-        {
-            quitButton  .onClick.AddListener(OnQuit);
-            cancelButton.onClick.AddListener(OnCancel);
-        }
+		[SerializeField]
+		private Button cancelButton;
 
-        public void Show() => gameObject.SetActive(true);
+		private void Start()
+		{
+			quitButton.onClick.AddListener(OnQuit);
+			cancelButton.onClick.AddListener(OnCancel);
+		}
 
-        private void OnQuit()
-        {
-            AudioManager.Instance.PlayButtonClick();
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-        }
+		public void Show()
+		{
+			base.gameObject.SetActive(value: true);
+		}
 
-        private void OnCancel()
-        {
-            AudioManager.Instance.PlayButtonClick();
-            gameObject.SetActive(false);
-        }
-    }
+		private void OnQuit()
+		{
+			AudioManager.Instance.PlayButtonClick();
+			Application.Quit();
+		}
+
+		private void OnCancel()
+		{
+			AudioManager.Instance.PlayButtonClick();
+			base.gameObject.SetActive(value: false);
+		}
+	}
 }

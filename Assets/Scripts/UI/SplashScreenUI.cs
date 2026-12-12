@@ -1,134 +1,171 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Splash screen – shows logo and auto-advances to Main Menu.
-    /// Works independently (does NOT require other managers at start).
-    /// </summary>
-    public class SplashScreenUI : MonoBehaviour
-    {
-        [SerializeField] private float duration = 5f;
-        [SerializeField] private Image loadingFill;
-        [SerializeField] private Color trackColor = new Color(.3f, .13f, .04f, 1);
-        [SerializeField] private Color fillColor = new Color(.5f, .85f, .12f, 1);
-        [SerializeField] private TMP_Text loadingPercent;
-        [SerializeField, Min(0)] private float completedHoldDuration = 1f;
-        [SerializeField, HideInInspector] private bool timingUpdated;
-        [Header("Responsive loading layout")]
-        [SerializeField, Range(.1f, .95f)] private float loadingWidth = .6f;
-        [SerializeField, Range(.05f, .4f)] private float loadingBottom = .12f;
-        [SerializeField, Min(8)] private float loadingHeight = 24;
-        private float _timer;
+	public class SplashScreenUI : MonoBehaviour
+	{
+		[SerializeField]
+		private float duration = 5f;
 
-        private void LayoutLoading()
-        {
-            if (loadingFill == null) return;
-            var track = (RectTransform)loadingFill.transform.parent;
-            var screen = transform.parent as RectTransform;
-            if (screen == null) return;
-            track.anchorMin = track.anchorMax = new Vector2(.5f, .5f);
-            track.pivot = new Vector2(.5f, .5f);
-            track.sizeDelta = new Vector2(screen.rect.width * loadingWidth, loadingHeight);
-            track.position = screen.TransformPoint(new Vector3(screen.rect.center.x,
-                screen.rect.yMin + screen.rect.height * loadingBottom, 0));
-            track.rotation = screen.rotation;
-            track.localScale = Vector3.one;
-        }
+		[SerializeField]
+		private Image loadingFill;
 
-        private void SetProgress(float progress)
-        {
-            var rect = loadingFill.rectTransform;
-            rect.localScale = Vector3.one;
-            rect.localRotation = Quaternion.identity;
-            rect.pivot = new Vector2(0, .5f);
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = new Vector2(progress, 1);
-            rect.offsetMin = new Vector2(4, 4);
-            rect.offsetMax = new Vector2(4 - 8 * progress, -4);
-            loadingPercent.text = $"{Mathf.FloorToInt(progress * 100)}%";
-        }
+		[SerializeField]
+		private Color trackColor = new Color(0.3f, 0.13f, 0.04f, 1f);
 
-        public void EnsureLoadingBar()
-        {
-            if (loadingFill != null)
-            {
-                EnsurePercentage();
-                LayoutLoading();
-                return;
-            }
-            var track = new GameObject("LoadingBar", typeof(RectTransform), typeof(Image));
-            track.transform.SetParent(transform, false);
-            var rect = (RectTransform)track.transform;
-            rect.anchorMin = new Vector2(.2f, .12f);
-            rect.anchorMax = new Vector2(.8f, .12f);
-            rect.sizeDelta = new Vector2(0, 24);
-            track.GetComponent<Image>().color = trackColor;
-            track.GetComponent<Image>().raycastTarget = false;
-            var fill = new GameObject("Fill", typeof(RectTransform), typeof(Image));
-            fill.transform.SetParent(track.transform, false);
-            var fillRect = (RectTransform)fill.transform;
-            fillRect.anchorMin = Vector2.zero;
-            fillRect.anchorMax = Vector2.one;
-            fillRect.offsetMin = new Vector2(4, 4);
-            fillRect.offsetMax = new Vector2(-4, -4);
-            loadingFill = fill.GetComponent<Image>();
-            loadingFill.color = fillColor;
-            loadingFill.raycastTarget = false;
-            EnsurePercentage();
-        }
-        private void EnsurePercentage()
-        {
-            if (loadingPercent != null) return;
-            var label = new GameObject("LoadingPercent", typeof(RectTransform), typeof(TextMeshProUGUI));
-            label.transform.SetParent(loadingFill.transform.parent, false);
-            var rect = (RectTransform)label.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
-            rect.anchoredPosition = new Vector2(0, 32);
-            rect.sizeDelta = new Vector2(220, 55);
-            loadingPercent = label.GetComponent<TextMeshProUGUI>();
-            loadingPercent.text = "0%";
-            loadingPercent.fontSize = 36;
-            loadingPercent.alignment = TextAlignmentOptions.Center;
-            loadingPercent.color = Color.white;
-            loadingPercent.raycastTarget = false;
-        }
+		[SerializeField]
+		private Color fillColor = new Color(0.5f, 0.85f, 0.12f, 1f);
 
-        private bool  _done;
+		[SerializeField]
+		private TMP_Text loadingPercent;
 
-        private void OnEnable() => BeginLoading();
+		[SerializeField]
+		[Min(0f)]
+		private float completedHoldDuration = 1f;
 
-        public void BeginLoading()
-        {
-            EnsureLoadingBar();
-            LayoutLoading();
-            SetProgress(0);
-            _timer = 0f;
-            _done  = false;
-        }
+		[SerializeField]
+		[HideInInspector]
+		private bool timingUpdated;
 
-        private void Update()
-        {
-            if (_done) return;
-            _timer += Time.unscaledDeltaTime;
-            LayoutLoading();
-            SetProgress(Mathf.Clamp01(_timer / Mathf.Max(.1f, duration)));
-            if (_timer >= Mathf.Max(.1f, duration) + completedHoldDuration)
-            {
-                _done = true;
-                Advance();
-            }
-        }
+		[Header("Responsive loading layout")]
+		[SerializeField]
+		[Range(0.1f, 0.95f)]
+		private float loadingWidth = 0.6f;
 
-        private void Advance()
-        {
-            if (UIManager.Instance != null)
-                UIManager.Instance.ShowScreen(UIScreen.MainMenu);
-            else
-                Debug.LogError("[SplashScreenUI] UIManager not found in scene! " +
-                               "Please run Slidoo → Build Scene from the menu bar.");
-        }
-    }
+		[SerializeField]
+		[Range(0.05f, 0.4f)]
+		private float loadingBottom = 0.12f;
+
+		[SerializeField]
+		[Min(8f)]
+		private float loadingHeight = 24f;
+
+		private float _timer;
+
+		private bool _done;
+
+		private void LayoutLoading()
+		{
+			if (!(loadingFill == null))
+			{
+				RectTransform rectTransform = (RectTransform)loadingFill.transform.parent;
+				RectTransform rectTransform2 = base.transform.parent as RectTransform;
+				if (!(rectTransform2 == null))
+				{
+					Vector2 anchorMin = (rectTransform.anchorMax = new Vector2(0.5f, 0.5f));
+					rectTransform.anchorMin = anchorMin;
+					rectTransform.pivot = new Vector2(0.5f, 0.5f);
+					rectTransform.sizeDelta = new Vector2(rectTransform2.rect.width * loadingWidth, loadingHeight);
+					rectTransform.position = rectTransform2.TransformPoint(new Vector3(rectTransform2.rect.center.x, rectTransform2.rect.yMin + rectTransform2.rect.height * loadingBottom, 0f));
+					rectTransform.rotation = rectTransform2.rotation;
+					rectTransform.localScale = Vector3.one;
+				}
+			}
+		}
+
+		private void SetProgress(float progress)
+		{
+			RectTransform rectTransform = loadingFill.rectTransform;
+			rectTransform.localScale = Vector3.one;
+			rectTransform.localRotation = Quaternion.identity;
+			rectTransform.pivot = new Vector2(0f, 0.5f);
+			rectTransform.anchorMin = Vector2.zero;
+			rectTransform.anchorMax = new Vector2(progress, 1f);
+			rectTransform.offsetMin = new Vector2(4f, 4f);
+			rectTransform.offsetMax = new Vector2(4f - 8f * progress, -4f);
+			loadingPercent.text = $"{Mathf.FloorToInt(progress * 100f)}%";
+		}
+
+		public void EnsureLoadingBar()
+		{
+			if (loadingFill != null)
+			{
+				EnsurePercentage();
+				LayoutLoading();
+				return;
+			}
+			GameObject gameObject = new GameObject("LoadingBar", typeof(RectTransform), typeof(Image));
+			gameObject.transform.SetParent(base.transform, worldPositionStays: false);
+			RectTransform obj = (RectTransform)gameObject.transform;
+			obj.anchorMin = new Vector2(0.2f, 0.12f);
+			obj.anchorMax = new Vector2(0.8f, 0.12f);
+			obj.sizeDelta = new Vector2(0f, 24f);
+			gameObject.GetComponent<Image>().color = trackColor;
+			gameObject.GetComponent<Image>().raycastTarget = false;
+			GameObject gameObject2 = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+			gameObject2.transform.SetParent(gameObject.transform, worldPositionStays: false);
+			RectTransform obj2 = (RectTransform)gameObject2.transform;
+			obj2.anchorMin = Vector2.zero;
+			obj2.anchorMax = Vector2.one;
+			obj2.offsetMin = new Vector2(4f, 4f);
+			obj2.offsetMax = new Vector2(-4f, -4f);
+			loadingFill = gameObject2.GetComponent<Image>();
+			loadingFill.color = fillColor;
+			loadingFill.raycastTarget = false;
+			EnsurePercentage();
+		}
+
+		private void EnsurePercentage()
+		{
+			if (!(loadingPercent != null))
+			{
+				GameObject gameObject = new GameObject("LoadingPercent", typeof(RectTransform), typeof(TextMeshProUGUI));
+				gameObject.transform.SetParent(loadingFill.transform.parent, worldPositionStays: false);
+				RectTransform obj = (RectTransform)gameObject.transform;
+				Vector2 anchorMin = (obj.anchorMax = new Vector2(0.5f, 1f));
+				obj.anchorMin = anchorMin;
+				obj.anchoredPosition = new Vector2(0f, 32f);
+				obj.sizeDelta = new Vector2(220f, 55f);
+				loadingPercent = gameObject.GetComponent<TextMeshProUGUI>();
+				loadingPercent.text = "0%";
+				loadingPercent.fontSize = 36f;
+				loadingPercent.alignment = TextAlignmentOptions.Center;
+				loadingPercent.color = Color.white;
+				loadingPercent.raycastTarget = false;
+			}
+		}
+
+		private void OnEnable()
+		{
+			BeginLoading();
+		}
+
+		public void BeginLoading()
+		{
+			EnsureLoadingBar();
+			LayoutLoading();
+			SetProgress(0f);
+			_timer = 0f;
+			_done = false;
+		}
+
+		private void Update()
+		{
+			if (!_done)
+			{
+				_timer += Time.unscaledDeltaTime;
+				LayoutLoading();
+				SetProgress(Mathf.Clamp01(_timer / Mathf.Max(0.1f, duration)));
+				if (_timer >= Mathf.Max(0.1f, duration) + completedHoldDuration)
+				{
+					_done = true;
+					Advance();
+				}
+			}
+		}
+
+		private void Advance()
+		{
+			if (UIManager.Instance != null)
+			{
+				UIManager.Instance.ShowScreen(UIScreen.MainMenu);
+			}
+			else
+			{
+				Debug.LogError("[SplashScreenUI] UIManager not found in scene! Please run Slidoo → Build Scene from the menu bar.");
+			}
+		}
+	}
 }

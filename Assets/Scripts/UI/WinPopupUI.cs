@@ -1,128 +1,198 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Win popup. Receives the result when UIManager opens it.
-    /// Shows stars, moves, time, and optional "New mode unlocked!" banner.
-    /// </summary>
-    public class WinPopupUI : MonoBehaviour
-    {
-        [Header("Star display")]
-        [SerializeField] private Image[] starImages;       // 3 star images
-        [SerializeField] private Sprite  starFilled;
-        [SerializeField] private Sprite  starEmpty;
+	public class WinPopupUI : MonoBehaviour
+	{
+		[Header("Victory celebration")]
+		[SerializeField]
+		private bool showConfetti = true;
 
-        [SerializeField] private Color earnedStarColor = Color.white;
-        [SerializeField] private Color emptyStarColor = new Color(.3f, .3f, .3f, 1f);
+		[SerializeField]
+		[Range(10f, 120f)]
+		private int confettiCount = 70;
 
-        [SerializeField] private TMP_Text coinsRewardText;
+		[SerializeField]
+		[Range(1f, 10f)]
+		private float confettiDuration = 3.5f;
 
-        [Header("Stats")]
-        [SerializeField] private TMP_Text movesText;
-        [SerializeField] private TMP_Text timeText;
-        [SerializeField] private TMP_Text bestMovesText;   // "Best: X moves"
-        [SerializeField] private TMP_Text bestTimeText;    // "Best: MM:SS"
+		[Tooltip("Optional overrides. Empty uses the supplied WinConfetti assets.")]
+		[SerializeField]
+		private Sprite[] confettiSprites;
 
-        [Header("Mode unlock banner")]
-        [SerializeField] private GameObject unlockBanner;
-        [SerializeField] private TMP_Text   unlockBannerText;
+		[Header("Star display")]
+		[SerializeField]
+		private Image[] starImages;
 
-        [Header("Buttons")]
-        [SerializeField] private Button nextButton;
-        [SerializeField] private Button replayButton;
-        [SerializeField] private Button menuButton;
+		[SerializeField]
+		private Sprite starFilled;
 
-        // ─────────────────────────────────────────────────────────────────────────
-        private void Start()
-        {
-            nextButton  .onClick.AddListener(OnNext);
-            replayButton.onClick.AddListener(OnReplay);
-            menuButton  .onClick.AddListener(OnMenu);
-        }
+		[SerializeField]
+		private Sprite starEmpty;
 
-        // ── Populate ─────────────────────────────────────────────────────────────
+		[SerializeField]
+		private Color earnedStarColor = Color.white;
 
-        public void Populate(int stars, int moves, float time, bool newModeUnlocked)
-        {
-            // Stars
-            for (int i = 0; i < starImages.Length; i++)
-            {
-                var image = starImages[i];
-                if (image == null) continue;
-                bool earned = i < stars;
-                var sprite = earned ? starFilled : starEmpty;
-                if (sprite != null) image.sprite = sprite;
-                image.color = earned ? earnedStarColor : emptyStarColor;
-            }
+		[SerializeField]
+		private Color emptyStarColor = new Color(0.3f, 0.3f, 0.3f, 1f);
 
-            if (coinsRewardText != null) coinsRewardText.text = $"+{GameManager.Instance.LastCoinReward} coins";
+		[SerializeField]
+		private TMP_Text coinsRewardText;
 
-            // Stats
-            if (movesText != null) movesText.text = $"{moves} Moves";
-            if (timeText != null) timeText.text = FormatTime(time);
+		[Header("Stats")]
+		[SerializeField]
+		private TMP_Text movesText;
 
-            // Best scores (read from save)
-            var gm   = GameManager.Instance;
-            var lvl  = SaveManager.Instance.Data.modes[(int)gm.CurrentMode].levels[gm.CurrentLevelIndex];
-            if (bestMovesText != null) bestMovesText.text = $"Best: {lvl.bestMoves} moves";
-            if (bestTimeText  != null) bestTimeText .text = $"Best: {FormatTime(lvl.bestTime)}";
+		[SerializeField]
+		private TMP_Text timeText;
 
-            AudioManager.Instance.PlayWin();
+		[SerializeField]
+		private TMP_Text bestMovesText;
 
-            // Mode unlock banner
-            if (unlockBanner != null)
-            {
-                unlockBanner.SetActive(newModeUnlocked);
-                if (newModeUnlocked && unlockBannerText != null)
-                {
-                    int nextModeIdx = (int)gm.CurrentMode + 1;
-                    if (nextModeIdx < 4)
-                    {
-                        unlockBannerText.text =
-                            $"🎉 {ModeConfig.ModeNames[nextModeIdx]} Mode Unlocked!";
-                        AudioManager.Instance.PlayUnlock();
-                    }
-                }
-            }
-        }
+		[SerializeField]
+		private TMP_Text bestTimeText;
 
-        // ── Button handlers ──────────────────────────────────────────────────────
+		[Header("Mode unlock banner")]
+		[SerializeField]
+		private GameObject unlockBanner;
 
-        private void OnNext()
-        {
-            AudioManager.Instance.PlayButtonClick();
-            UIManager.Instance.HideWinPopup();
+		[SerializeField]
+		private TMP_Text unlockBannerText;
 
-            var  gm        = GameManager.Instance;
-            int  nextLevel = gm.CurrentLevelIndex + 1;
-            var  modeSave  = SaveManager.Instance.Data.modes[(int)gm.CurrentMode];
+		[Header("Buttons")]
+		[SerializeField]
+		private Button nextButton;
 
-            if (nextLevel < ModeConfig.LevelsPerMode && modeSave.levels[nextLevel].unlocked)
-                LevelController.Instance.LoadLevel(gm.CurrentMode, nextLevel);
-            else
-                UIManager.Instance.ShowScreen(UIScreen.LevelSelect);
-        }
+		[SerializeField]
+		private Button replayButton;
 
-        private void OnReplay()
-        {
-            AudioManager.Instance.PlayButtonClick();
-            UIManager.Instance.HideWinPopup();
-            LevelController.Instance.RestartCurrentLevel();
-        }
+		[SerializeField]
+		private Button menuButton;
 
-        private void OnMenu()
-        {
-            AudioManager.Instance.PlayButtonClick();
-            UIManager.Instance.ShowScreen(UIScreen.LevelSelect);
-        }
+		[Header("Next Level attention animation")]
+		[SerializeField]
+		private bool animateNextButton = true;
 
-        private static string FormatTime(float t)
-        {
-            int m = (int)(t / 60), s = (int)(t % 60);
-            return $"{m:D2}:{s:D2}";
-        }
-    }
+		[SerializeField]
+		[Range(0f, 0.15f)]
+		private float nextButtonPulseAmount = 0.065f;
+
+		[SerializeField]
+		[Min(1.2f)]
+		private float nextButtonPulseInterval = 2.4f;
+
+		private void Start()
+		{
+			nextButton.onClick.AddListener(OnNext);
+			replayButton.onClick.AddListener(OnReplay);
+			menuButton.onClick.AddListener(OnMenu);
+		}
+
+		public void Populate(int stars, int moves, float time, bool newModeUnlocked)
+		{
+			if (nextButton != null)
+			{
+				ButtonPressFeedback buttonPressFeedback = nextButton.GetComponent<ButtonPressFeedback>();
+				if (buttonPressFeedback == null)
+				{
+					buttonPressFeedback = nextButton.gameObject.AddComponent<ButtonPressFeedback>();
+				}
+				buttonPressFeedback.SetAttentionPulse(animateNextButton, nextButtonPulseAmount, nextButtonPulseInterval);
+			}
+			for (int i = 0; i < starImages.Length; i++)
+			{
+				Image image = starImages[i];
+				if (!(image == null))
+				{
+					bool flag = i < stars;
+					Sprite sprite = (flag ? starFilled : starEmpty);
+					if (sprite != null)
+					{
+						image.sprite = sprite;
+					}
+					image.color = (flag ? earnedStarColor : emptyStarColor);
+				}
+			}
+			if (coinsRewardText != null)
+			{
+				coinsRewardText.text = $"+{GameManager.Instance.LastCoinReward} coins";
+			}
+			if (movesText != null)
+			{
+				movesText.text = $"{moves} Moves";
+			}
+			if (timeText != null)
+			{
+				timeText.text = FormatTime(time);
+			}
+			GameManager instance = GameManager.Instance;
+			LevelSave levelSave = SaveManager.Instance.Data.modes[(int)instance.CurrentMode].levels[instance.CurrentLevelIndex];
+			if (bestMovesText != null)
+			{
+				bestMovesText.text = $"Best: {levelSave.bestMoves} moves";
+			}
+			if (bestTimeText != null)
+			{
+				bestTimeText.text = "Best: " + FormatTime(levelSave.bestTime);
+			}
+			AudioManager.Instance.PlayWin();
+			if (showConfetti)
+			{
+				WinConfetti.Play(base.transform, confettiSprites, confettiCount, confettiDuration);
+			}
+			if (!(unlockBanner != null))
+			{
+				return;
+			}
+			unlockBanner.SetActive(newModeUnlocked);
+			if (newModeUnlocked && unlockBannerText != null)
+			{
+				int num = (int)(instance.CurrentMode + 1);
+				if (num < 4)
+				{
+					unlockBannerText.text = "\ud83c\udf89 " + ModeConfig.ModeNames[num] + " Mode Unlocked!";
+					AudioManager.Instance.PlayUnlock();
+				}
+			}
+		}
+
+		private void OnNext()
+		{
+			AudioManager.Instance.PlayButtonClick();
+			UIManager.Instance.HideWinPopup();
+			GameManager instance = GameManager.Instance;
+			int num = instance.CurrentLevelIndex + 1;
+			ModeSave modeSave = SaveManager.Instance.Data.modes[(int)instance.CurrentMode];
+			if (num < 30 && modeSave.levels[num].unlocked)
+			{
+				LevelController.Instance.LoadLevel(instance.CurrentMode, num);
+			}
+			else
+			{
+				UIManager.Instance.ShowScreen(UIScreen.LevelSelect);
+			}
+		}
+
+		private void OnReplay()
+		{
+			AudioManager.Instance.PlayButtonClick();
+			UIManager.Instance.HideWinPopup();
+			LevelController.Instance.RestartCurrentLevel();
+		}
+
+		private void OnMenu()
+		{
+			AudioManager.Instance.PlayButtonClick();
+			UIManager.Instance.ShowScreen(UIScreen.LevelSelect);
+		}
+
+		private static string FormatTime(float t)
+		{
+			int num = (int)(t / 60f);
+			int num2 = (int)(t % 60f);
+			return $"{num:D2}:{num2:D2}";
+		}
+	}
 }

@@ -1,151 +1,243 @@
-#if UNITY_EDITOR
-using UnityEngine;
-using UnityEditor;
-using UnityEngine.UI;
+using System;
 using Slidoo;
 using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
 
 public static class SlidooInteractionSetup
 {
-    [InitializeOnLoadMethod]
-    private static void Schedule() => EditorApplication.delayCall += Apply;
+	[InitializeOnLoadMethod]
+	private static void Schedule()
+	{
+		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Apply));
+	}
 
-    [MenuItem("Slidoo/Update UI Interactions")]
-    public static void Apply()
-    {
-        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-        foreach (var splash in Object.FindObjectsByType<SplashScreenUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            Undo.RegisterFullObjectHierarchyUndo(splash.gameObject, "Add loading bar");
-            splash.EnsureLoadingBar();
-            var splashSettings = new SerializedObject(splash);
-            var duration = splashSettings.FindProperty("duration");
-            var hold = splashSettings.FindProperty("completedHoldDuration");
-            var timingUpdated = splashSettings.FindProperty("timingUpdated");
-            if (!timingUpdated.boolValue && duration.floatValue <= 2f)
-            {
-                duration.floatValue = 5f;
-                hold.floatValue = 1f;
-            }
-            timingUpdated.boolValue = true;
-            splashSettings.ApplyModifiedProperties();
-            EditorUtility.SetDirty(splash);
-            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(splash.gameObject.scene);
-        }
-        foreach (var settings in Object.FindObjectsByType<SettingsPopupUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            Undo.RegisterFullObjectHierarchyUndo(settings.gameObject, "Fix toggle input");
-            settings.ConfigureInputs();
-            EditorUtility.SetDirty(settings);
-            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(settings.gameObject.scene);
-        }
-        SetupGameplaySettings();
-        foreach (var gameplay in Object.FindObjectsByType<GameplayUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            gameplay.BindAdditionalHud();
-            var hudData = new SerializedObject(gameplay);
-            var configured = hudData.FindProperty("levelLabelConfigured");
-            if (!configured.boolValue)
-            {
-                var label = hudData.FindProperty("levelNumberText").objectReferenceValue as TMP_Text;
-                if (label != null)
-                {
-                    Undo.RecordObject(label, "Show gameplay level number");
-                    Undo.RecordObject(label.rectTransform, "Fit gameplay level label");
-                    label.text = "Level 1";
-                    label.alignment = TextAlignmentOptions.Center;
-                    label.textWrappingMode = TextWrappingModes.NoWrap;
-                    label.enableAutoSizing = true;
-                    label.fontSizeMin = 18; label.fontSizeMax = 72;
-                    label.raycastTarget = false;
-                    var rect = label.rectTransform;
-                    rect.anchorMin = new Vector2(.16f, .25f);
-                    rect.anchorMax = new Vector2(.84f, .75f);
-                    rect.offsetMin = rect.offsetMax = Vector2.zero;
-                    hudData.FindProperty("levelNumberFormat").stringValue = "Level {0}";
-                    configured.boolValue = true;
-                    hudData.ApplyModifiedProperties();
-                    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameplay.gameObject.scene);
-                }
-            }
-            EditorUtility.SetDirty(gameplay);
-            var area = gameplay.transform.Find("BoardArea");
-            if (area == null) continue;
-            var layout = area.GetComponent<PuzzleBoardLayout>();
-            if (layout == null) layout = Undo.AddComponent<PuzzleBoardLayout>(area.gameObject);
-            layout.Refresh();
-        }
-        foreach (var button in Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            if (button.GetComponent<ModeButtonUI>() == null && button.GetComponent<LevelButtonUI>() == null) continue;
-            if (button.GetComponent<ButtonPressFeedback>() == null)
-                Undo.AddComponent<ButtonPressFeedback>(button.gameObject);
-        }
-    }
-    public static void SetupGameplaySettings()
-    {
-        foreach (var manager in Object.FindObjectsByType<UIManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            var managerData = new SerializedObject(manager);
-            var target = managerData.FindProperty("gameplaySettingsPopup");
-            if (target.objectReferenceValue != null) continue;
-            var source = managerData.FindProperty("settingsPopup").objectReferenceValue as GameObject;
-            if (source == null) continue;
-            var popup = Object.Instantiate(source, source.transform.parent);
-            popup.name = "[ Popup_GameplaySettings ]";
-            Undo.RegisterCreatedObjectUndo(popup, "Create gameplay settings");
-            popup.SetActive(false);
-            var ui = popup.GetComponent<SettingsPopupUI>();
-            var data = new SerializedObject(ui);
-            data.FindProperty("gameplaySettings").boolValue = true;
-            var music = (Toggle)data.FindProperty("musicToggle").objectReferenceValue;
-            var sound = (Toggle)data.FindProperty("soundToggle").objectReferenceValue;
-            var panel = (RectTransform)music.transform.parent;
-            panel.sizeDelta = new Vector2(620, 720);
-            var panelImage = panel.GetComponent<Image>();
-            panelImage.sprite = null;
-            panelImage.color = new Color(.26f, .12f, .05f, 1);
-            Position(sound.transform, 150, 150, 130, 65);
-            Position(music.transform, 150, 40, 130, 65);
-            Position(panel.Find("Lbl_Sound"), -120, 150, 240, 60);
-            Position(panel.Find("Lbl_Music"), -120, 40, 240, 60);
-            var vibration = Object.Instantiate(music, panel);
-            vibration.name = "Toggle_Vibration";
-            Position(vibration.transform, 150, -70, 130, 65);
-            var label = Object.Instantiate(panel.Find("Lbl_Music").gameObject, panel);
-            label.name = "Lbl_Vibration";
-            label.GetComponent<TMP_Text>().text = "Vibration";
-            Position(label.transform, -120, -70, 240, 60);
-            var controls = new GameObject("Btn_Control", typeof(RectTransform), typeof(Image), typeof(Button));
-            controls.transform.SetParent(panel, false);
-            Position(controls.transform, 0, -210, 410, 75);
-            controls.GetComponent<Image>().color = new Color(.85f, .46f, .1f, 1);
-            controls.GetComponent<Button>().targetGraphic = controls.GetComponent<Image>();
-            var controlLabel = Object.Instantiate(label, controls.transform);
-            controlLabel.name = "Label";
-            Position(controlLabel.transform, 0, 0, 390, 65);
-            var text = controlLabel.GetComponent<TMP_Text>();
-            text.text = "Controls";
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-            data.FindProperty("vibrationToggle").objectReferenceValue = vibration;
-            data.FindProperty("controlButton").objectReferenceValue = controls.GetComponent<Button>();
-            data.ApplyModifiedProperties();
-            ui.ConfigureInputs();
-            target.objectReferenceValue = popup;
-            managerData.ApplyModifiedProperties();
-            EditorUtility.SetDirty(ui);
-            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(manager.gameObject.scene);
-        }
-    }
+	[MenuItem("Slidoo/Apply Amber Level Tiles")]
+	public static void ApplyAmberTiles()
+	{
+		if (EditorApplication.isPlayingOrWillChangePlaymode)
+		{
+			return;
+		}
+		Sprite sprite = null;
+		UnityEngine.Object[] array = AssetDatabase.LoadAllAssetsAtPath("Assets/UI/Sprites/LevelSelect/Glossy golden amber rounded tile.png");
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i] is Sprite sprite2 && (sprite == null || sprite2.rect.width * sprite2.rect.height > sprite.rect.width * sprite.rect.height))
+			{
+				sprite = sprite2;
+			}
+		}
+		if (sprite == null)
+		{
+			Debug.LogWarning("Amber tile sprite is not imported as a Sprite.");
+			return;
+		}
+		LevelButtonUI[] array2 = UnityEngine.Object.FindObjectsByType<LevelButtonUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (LevelButtonUI levelButtonUI in array2)
+		{
+			if (!levelButtonUI.gameObject.scene.IsValid())
+			{
+				continue;
+			}
+			SerializedObject serializedObject = new SerializedObject(levelButtonUI);
+			if (serializedObject.FindProperty("amberStyleInstalled").boolValue)
+			{
+				continue;
+			}
+			Undo.RegisterFullObjectHierarchyUndo(levelButtonUI.gameObject, "Apply amber tile style");
+			Image image = serializedObject.FindProperty("buttonBg").objectReferenceValue as Image;
+			if (image != null)
+			{
+				image.sprite = sprite;
+				image.type = Image.Type.Simple;
+				image.preserveAspect = true;
+				EditorUtility.SetDirty(image);
+			}
+			Image[] componentsInChildren = levelButtonUI.GetComponentsInChildren<Image>(includeInactive: true);
+			foreach (Image image2 in componentsInChildren)
+			{
+				if (image2.name == "Bg_Locked" || image2.name == "Bg_Unlocked")
+				{
+					image2.sprite = sprite;
+					image2.type = Image.Type.Simple;
+					image2.preserveAspect = true;
+					EditorUtility.SetDirty(image2);
+				}
+			}
+			Button button = serializedObject.FindProperty("button").objectReferenceValue as Button;
+			if (button != null && button.GetComponent<ButtonPressFeedback>() == null)
+			{
+				Undo.AddComponent<ButtonPressFeedback>(button.gameObject);
+			}
+			serializedObject.FindProperty("amberStyleInstalled").boolValue = true;
+			serializedObject.ApplyModifiedProperties();
+			EditorSceneManager.MarkSceneDirty(levelButtonUI.gameObject.scene);
+		}
+	}
 
-    private static void Position(Transform item, float x, float y, float width, float height)
-    {
-        if (item == null) return;
-        var rect = (RectTransform)item;
-        rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
-        rect.anchoredPosition = new Vector2(x, y);
-        rect.sizeDelta = new Vector2(width, height);
-    }
+	[MenuItem("Slidoo/Update UI Interactions")]
+	public static void Apply()
+	{
+		if (EditorApplication.isPlayingOrWillChangePlaymode)
+		{
+			return;
+		}
+		ApplyAmberTiles();
+		SplashScreenUI[] array = UnityEngine.Object.FindObjectsByType<SplashScreenUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (SplashScreenUI obj in array)
+		{
+			Undo.RegisterFullObjectHierarchyUndo(obj.gameObject, "Add loading bar");
+			obj.EnsureLoadingBar();
+			SerializedObject serializedObject = new SerializedObject(obj);
+			SerializedProperty serializedProperty = serializedObject.FindProperty("duration");
+			SerializedProperty serializedProperty2 = serializedObject.FindProperty("completedHoldDuration");
+			SerializedProperty serializedProperty3 = serializedObject.FindProperty("timingUpdated");
+			if (!serializedProperty3.boolValue && serializedProperty.floatValue <= 2f)
+			{
+				serializedProperty.floatValue = 5f;
+				serializedProperty2.floatValue = 1f;
+			}
+			serializedProperty3.boolValue = true;
+			serializedObject.ApplyModifiedProperties();
+			EditorUtility.SetDirty(obj);
+			EditorSceneManager.MarkSceneDirty(obj.gameObject.scene);
+		}
+		SettingsPopupUI[] array2 = UnityEngine.Object.FindObjectsByType<SettingsPopupUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (SettingsPopupUI obj2 in array2)
+		{
+			Undo.RegisterFullObjectHierarchyUndo(obj2.gameObject, "Fix toggle input");
+			obj2.ConfigureInputs();
+			EditorUtility.SetDirty(obj2);
+			EditorSceneManager.MarkSceneDirty(obj2.gameObject.scene);
+		}
+		SetupGameplaySettings();
+		GameplayUI[] array3 = UnityEngine.Object.FindObjectsByType<GameplayUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (GameplayUI gameplayUI in array3)
+		{
+			gameplayUI.BindAdditionalHud();
+			SerializedObject serializedObject2 = new SerializedObject(gameplayUI);
+			SerializedProperty serializedProperty4 = serializedObject2.FindProperty("levelLabelConfigured");
+			if (!serializedProperty4.boolValue)
+			{
+				TMP_Text tMP_Text = serializedObject2.FindProperty("levelNumberText").objectReferenceValue as TMP_Text;
+				if (tMP_Text != null)
+				{
+					Undo.RecordObject(tMP_Text, "Show gameplay level number");
+					Undo.RecordObject(tMP_Text.rectTransform, "Fit gameplay level label");
+					tMP_Text.text = "Level 1";
+					tMP_Text.alignment = TextAlignmentOptions.Center;
+					tMP_Text.textWrappingMode = TextWrappingModes.NoWrap;
+					tMP_Text.enableAutoSizing = true;
+					tMP_Text.fontSizeMin = 18f;
+					tMP_Text.fontSizeMax = 72f;
+					tMP_Text.raycastTarget = false;
+					RectTransform rectTransform = tMP_Text.rectTransform;
+					rectTransform.anchorMin = new Vector2(0.16f, 0.25f);
+					rectTransform.anchorMax = new Vector2(0.84f, 0.75f);
+					Vector2 offsetMin = (rectTransform.offsetMax = Vector2.zero);
+					rectTransform.offsetMin = offsetMin;
+					serializedObject2.FindProperty("levelNumberFormat").stringValue = "Level {0}";
+					serializedProperty4.boolValue = true;
+					serializedObject2.ApplyModifiedProperties();
+					EditorSceneManager.MarkSceneDirty(gameplayUI.gameObject.scene);
+				}
+			}
+			EditorUtility.SetDirty(gameplayUI);
+			Transform transform = gameplayUI.transform.Find("BoardArea");
+			if (!(transform == null))
+			{
+				PuzzleBoardLayout puzzleBoardLayout = transform.GetComponent<PuzzleBoardLayout>();
+				if (puzzleBoardLayout == null)
+				{
+					puzzleBoardLayout = Undo.AddComponent<PuzzleBoardLayout>(transform.gameObject);
+				}
+				puzzleBoardLayout.Refresh();
+			}
+		}
+		Button[] array4 = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (Button button in array4)
+		{
+			if ((!(button.GetComponent<ModeButtonUI>() == null) || !(button.GetComponent<LevelButtonUI>() == null)) && button.GetComponent<ButtonPressFeedback>() == null)
+			{
+				Undo.AddComponent<ButtonPressFeedback>(button.gameObject);
+			}
+		}
+	}
+
+	public static void SetupGameplaySettings()
+	{
+		UIManager[] array = UnityEngine.Object.FindObjectsByType<UIManager>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+		foreach (UIManager uIManager in array)
+		{
+			SerializedObject serializedObject = new SerializedObject(uIManager);
+			SerializedProperty serializedProperty = serializedObject.FindProperty("gameplaySettingsPopup");
+			if (!(serializedProperty.objectReferenceValue != null))
+			{
+				GameObject gameObject = serializedObject.FindProperty("settingsPopup").objectReferenceValue as GameObject;
+				if (!(gameObject == null))
+				{
+					GameObject gameObject2 = UnityEngine.Object.Instantiate(gameObject, gameObject.transform.parent);
+					gameObject2.name = "[ Popup_GameplaySettings ]";
+					Undo.RegisterCreatedObjectUndo(gameObject2, "Create gameplay settings");
+					gameObject2.SetActive(value: false);
+					SettingsPopupUI component = gameObject2.GetComponent<SettingsPopupUI>();
+					SerializedObject serializedObject2 = new SerializedObject(component);
+					serializedObject2.FindProperty("gameplaySettings").boolValue = true;
+					Toggle toggle = (Toggle)serializedObject2.FindProperty("musicToggle").objectReferenceValue;
+					Toggle obj = (Toggle)serializedObject2.FindProperty("soundToggle").objectReferenceValue;
+					RectTransform rectTransform = (RectTransform)toggle.transform.parent;
+					rectTransform.sizeDelta = new Vector2(620f, 720f);
+					Image component2 = rectTransform.GetComponent<Image>();
+					component2.sprite = null;
+					component2.color = new Color(0.26f, 0.12f, 0.05f, 1f);
+					Position(obj.transform, 150f, 150f, 130f, 65f);
+					Position(toggle.transform, 150f, 40f, 130f, 65f);
+					Position(rectTransform.Find("Lbl_Sound"), -120f, 150f, 240f, 60f);
+					Position(rectTransform.Find("Lbl_Music"), -120f, 40f, 240f, 60f);
+					Toggle toggle2 = UnityEngine.Object.Instantiate(toggle, rectTransform);
+					toggle2.name = "Toggle_Vibration";
+					Position(toggle2.transform, 150f, -70f, 130f, 65f);
+					GameObject gameObject3 = UnityEngine.Object.Instantiate(rectTransform.Find("Lbl_Music").gameObject, rectTransform);
+					gameObject3.name = "Lbl_Vibration";
+					gameObject3.GetComponent<TMP_Text>().text = "Vibration";
+					Position(gameObject3.transform, -120f, -70f, 240f, 60f);
+					GameObject gameObject4 = new GameObject("Btn_Control", typeof(RectTransform), typeof(Image), typeof(Button));
+					gameObject4.transform.SetParent(rectTransform, worldPositionStays: false);
+					Position(gameObject4.transform, 0f, -210f, 410f, 75f);
+					gameObject4.GetComponent<Image>().color = new Color(0.85f, 0.46f, 0.1f, 1f);
+					gameObject4.GetComponent<Button>().targetGraphic = gameObject4.GetComponent<Image>();
+					GameObject gameObject5 = UnityEngine.Object.Instantiate(gameObject3, gameObject4.transform);
+					gameObject5.name = "Label";
+					Position(gameObject5.transform, 0f, 0f, 390f, 65f);
+					TMP_Text component3 = gameObject5.GetComponent<TMP_Text>();
+					component3.text = "Controls";
+					component3.alignment = TextAlignmentOptions.Center;
+					component3.raycastTarget = false;
+					serializedObject2.FindProperty("vibrationToggle").objectReferenceValue = toggle2;
+					serializedObject2.FindProperty("controlButton").objectReferenceValue = gameObject4.GetComponent<Button>();
+					serializedObject2.ApplyModifiedProperties();
+					component.ConfigureInputs();
+					serializedProperty.objectReferenceValue = gameObject2;
+					serializedObject.ApplyModifiedProperties();
+					EditorUtility.SetDirty(component);
+					EditorSceneManager.MarkSceneDirty(uIManager.gameObject.scene);
+				}
+			}
+		}
+	}
+
+	private static void Position(Transform item, float x, float y, float width, float height)
+	{
+		if (!(item == null))
+		{
+			RectTransform obj = (RectTransform)item;
+			Vector2 anchorMin = (obj.anchorMax = new Vector2(0.5f, 0.5f));
+			obj.anchorMin = anchorMin;
+			obj.anchoredPosition = new Vector2(x, y);
+			obj.sizeDelta = new Vector2(width, height);
+		}
+	}
 }
-#endif

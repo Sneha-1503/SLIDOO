@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,507 +6,705 @@ using UnityEngine.UI;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Owns the grid. Responsible for:
-    ///   • Building tile GameObjects from a texture
-    ///   • Shuffling (always-solvable, never undoes last move)
-    ///   • Responding to swipe inputs routed from Tile components
-    ///   • Win detection
-    /// </summary>
-    public class BoardManager : MonoBehaviour
-    {
-        public static BoardManager Instance { get; private set; }
+	public class BoardManager : MonoBehaviour
+	{
+		private struct MoveRecord
+		{
+			public int[] board;
+		}
 
-        // ── Inspector references ─────────────────────────────────────────────────
-        [Header("Board")]
-        [SerializeField] private RectTransform boardContainer;   // square panel that holds tiles
-        [SerializeField] private GameObject    tilePrefab;       // has Tile + RawImage
+		[Header("Board")]
+		[SerializeField]
+		private RectTransform boardContainer;
 
-        [Header("Visuals")]
-        [SerializeField] private float animDuration = 0.15f;
-        [SerializeField] private float tileGap      = 3f;
-        [Header("Puzzle completion")]
-        [SerializeField, Min(.01f)] private float finalTileDuration = .45f;
-        [SerializeField, Min(0)] private float completedImageHold = .8f;
-        [SerializeField] private Vector2 finalTileEntryOffset = new Vector2(0, -.8f);
+		[SerializeField]
+		private GameObject tilePrefab;
 
-        // ── Board state ──────────────────────────────────────────────────────────
-        public int GridSize { get; private set; }
+		[Header("Visuals")]
+		[SerializeField]
+		private float animDuration = 0.15f;
 
-        private int[]  _board;          // _board[position] = tileIndex  (-1 = empty)
-        private int[]  _tilePos;        // _tilePos[tileIndex] = position
-        private Tile[] _tiles;          // indexed by tileIndex (0 … n²-2)
-        private int    _emptyPos;       // flat position of the empty slot
-        private Rect[] _uvRects;
-        private bool   _animating;
-        private int draggedTile = -1;
-        private float lastBoardWidth = -1;
-        private struct MoveRecord
-        {
-            public int tile;
-            public int from;
-            public int to;
-        }
-        private readonly Stack<MoveRecord> moveHistory = new Stack<MoveRecord>();
-        [SerializeField] private Sprite hintOutline;
-        [SerializeField, Min(.1f)] private float hintDuration = 2f;
-        private readonly List<GameObject> hintMarkers = new List<GameObject>();
-        private Coroutine hintRoutine;
+		[SerializeField]
+		private float tileGap = 3f;
 
-        public bool CanInteract => _board != null && !_animating && draggedTile < 0
-            && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused;
-        private Powerup? selectedPowerup;
-        private int firstSwapTile = -1;
-        public bool SelectingPowerup => selectedPowerup.HasValue;
-        public void CancelPowerup() { selectedPowerup = null; firstSwapTile = -1; ClearHint(); }
-        public void SelectPowerup(Powerup type)
-        {
-            bool cancel = selectedPowerup == type;
-            CancelPowerup();
-            if (!cancel) selectedPowerup = type;
-        }
-        public void SelectPowerupTile(int tile)
-        {
-            if (!CanInteract || !selectedPowerup.HasValue) return;
-            var type = selectedPowerup.Value;
-            if (type == Powerup.Swap && firstSwapTile < 0)
-            {
-                firstSwapTile = tile;
-                hintRoutine = StartCoroutine(ShowHint(_tilePos[tile], _tilePos[tile]));
-                return;
-            }
-            int moving = type == Powerup.Swap ? firstSwapTile : tile;
-            int from = _tilePos[moving];
-            int target = type == Powerup.Swap ? _tilePos[tile] : tile;
-            if (from == target) return;
-            if (!SaveManager.Instance.ConsumePowerup(type)) { CancelPowerup(); return; }
-            CancelPowerup();
-            StartCoroutine(AnimateMove(moving, from, target));
-        }
-        public bool CanUndo => CanInteract && moveHistory.Count > 0;
-        public bool CanHint => CanInteract && hintRoutine == null;
+		[Header("Puzzle completion")]
+		[SerializeField]
+		[Min(0.01f)]
+		private float finalTileDuration = 0.45f;
 
-        public bool TryUndo()
-        {
-            CancelPowerup();
-            if (!CanUndo || !SaveManager.Instance.ConsumePowerup(Powerup.Undo)) return false;
-            var last = moveHistory.Pop();
-            StartCoroutine(AnimateMove(last.tile, last.to, last.from, true));
-            return true;
-        }
+		[SerializeField]
+		[Min(0f)]
+		private float completedImageHold = 0.8f;
 
-        public bool TryHint()
-        {
-            if (!CanHint) return false;
-            CancelPowerup();
-            int source = -1;
-            int target = -1;
-            if ((ControlType)SaveManager.Instance.Data.controlType == ControlType.Drag
-                && (ChallengeRuntime.Instance == null || !ChallengeRuntime.Instance.Active))
-            {
-                for (int i = 0; i < _board.Length; i++)
-                    if (_board[i] >= 0 && _board[i] != i)
-                    { source = i; target = _board[i]; break; }
-            }
-            else
-            {
-                int bestGain = int.MinValue;
-                foreach (int position in GetNeighbors(_emptyPos))
-                {
-                    int tile = _board[position];
-                    int oldDistance = Mathf.Abs(position / GridSize - tile / GridSize)
-                        + Mathf.Abs(position % GridSize - tile % GridSize);
-                    int newDistance = Mathf.Abs(_emptyPos / GridSize - tile / GridSize)
-                        + Mathf.Abs(_emptyPos % GridSize - tile % GridSize);
-                    int gain = oldDistance - newDistance;
-                    if (gain > bestGain) { bestGain = gain; source = position; target = _emptyPos; }
-                }
-            }
-            if (source < 0 || !SaveManager.Instance.ConsumePowerup(Powerup.Hint)) return false;
-            hintRoutine = StartCoroutine(ShowHint(source, target));
-            return true;
-        }
+		[SerializeField]
+		private Vector2 finalTileEntryOffset = new Vector2(0f, -0.8f);
 
-        private IEnumerator ShowHint(int source, int target)
-        {
-            float size = CalcTileSize(GridSize);
-            foreach (int position in new[] { source, target })
-            {
-                var marker = new GameObject("Hint", typeof(RectTransform), typeof(Image));
-                var rect = (RectTransform)marker.transform;
-                rect.SetParent(boardContainer, false);
-                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
-                rect.sizeDelta = new Vector2(size, size);
-                rect.anchoredPosition = PosToAnchor(position, GridSize, size);
-                var image = marker.GetComponent<Image>();
-                image.sprite = hintOutline;
-                image.color = hintOutline != null ? Color.white : new Color(1, .85f, .1f, .45f);
-                image.raycastTarget = false;
-                hintMarkers.Add(marker);
-            }
-            yield return new WaitForSecondsRealtime(hintDuration);
-            ClearHint();
-            hintRoutine = null;
-        }
+		private int[] _board;
 
-        private void ClearHint()
-        {
-            foreach (var marker in hintMarkers) if (marker != null) Destroy(marker);
-            hintMarkers.Clear();
-        }
+		private int[] _tilePos;
 
+		private Tile[] _tiles;
 
-        // ── Events ───────────────────────────────────────────────────────────────
-        public event System.Action OnBoardSolved;
+		private int _emptyPos;
 
-        // ─────────────────────────────────────────────────────────────────────────
-        private void Awake()
-        {
-            if (Instance != null) { Destroy(gameObject); return; }
-            Instance = this;
-            var layout = boardContainer.parent.GetComponent<PuzzleBoardLayout>();
-            if (layout == null) layout = boardContainer.parent.gameObject.AddComponent<PuzzleBoardLayout>();
-            layout.Refresh();
-        }
+		private Rect[] _uvRects;
 
-        private void LateUpdate()
-        {
-            var layout = boardContainer.parent.GetComponent<PuzzleBoardLayout>();
-            layout.Refresh();
-            float width = boardContainer.rect.width;
-            if (_tiles == null || _animating || draggedTile >= 0 || Mathf.Approximately(width, lastBoardWidth)) return;
-            lastBoardWidth = width;
-            float size = CalcTileSize(GridSize);
-            for (int i = 0; i < _tiles.Length; i++)
-            {
-                var rect = (RectTransform)_tiles[i].transform;
-                rect.sizeDelta = new Vector2(size, size);
-                rect.anchoredPosition = PosToAnchor(_tilePos[i], GridSize, size);
-            }
-        }
+		private bool _animating;
 
-        // ── Public API ───────────────────────────────────────────────────────────
+		private int draggedTile = -1;
 
-        /// <summary>Call this after the board container has its final size.</summary>
-        public void BuildBoard(int gridSize, Texture2D texture)
-        {
-            draggedTile = -1;
-            StopAllCoroutines();
-            hintRoutine = null;
-            ClearHint();
-            moveHistory.Clear();
-            CancelPowerup();
-            // Clear previous tiles
-            foreach (Transform t in boardContainer) Destroy(t.gameObject);
-            _animating = false;
+		private float lastBoardWidth = -1f;
 
-            GridSize = gridSize;
-            int total = gridSize * gridSize;
+		private readonly Stack<MoveRecord> moveHistory = new Stack<MoveRecord>();
 
-            _board   = new int[total];
-            _tilePos = new int[total];
-            _tiles   = new Tile[total];   // last slot is empty
-            _uvRects = ImageSlicer.GetUVRects(gridSize);
+		[SerializeField]
+		private Sprite hintOutline;
 
-            // Solved state: board[i] = i, empty = last cell
-            for (int i = 0; i < total; i++) _board[i] = i;
-            _board[total - 1] = -1;
-            _emptyPos          = total - 1;
-            for (int i = 0; i < total; i++)
-                if (_board[i] >= 0) _tilePos[_board[i]] = i;
+		[SerializeField]
+		[Min(0.1f)]
+		private float hintDuration = 2f;
 
-            _tilePos[total - 1] = total - 1;
-            float tileSize = CalcTileSize(gridSize);
+		private readonly List<GameObject> hintMarkers = new List<GameObject>();
 
-            // Instantiate tiles
-            for (int pos = 0; pos < total; pos++)
-            {
-                int ti = _board[pos];
-                bool finalTile = ti == -1;
-                if (finalTile) ti = total - 1;
+		private Coroutine hintRoutine;
 
-                GameObject go = Instantiate(tilePrefab, boardContainer);
-                RectTransform rt = go.GetComponent<RectTransform>();
-                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1); // top-left anchor
-                rt.sizeDelta       = new Vector2(tileSize, tileSize);
-                rt.anchoredPosition = PosToAnchor(pos, gridSize, tileSize);
+		private Powerup? selectedPowerup;
 
-                Tile tile = go.GetComponent<Tile>();
-                tile.Initialize(ti, texture, _uvRects[ti]);
-                _tiles[ti] = tile;
-                if (finalTile) go.SetActive(false);
-            }
-        }
+		private int firstSwapTile = -1;
 
-        public void ApplyChallengePuzzle(ChallengePuzzle puzzle)
-        {
-            if (!puzzle.Validate(GridSize)) throw new System.InvalidOperationException("Invalid challenge puzzle.");
-            _board = (int[])puzzle.board.Clone();
-            _emptyPos = System.Array.IndexOf(_board, -1);
-            float size = CalcTileSize(GridSize);
-            for (int pos = 0; pos < _board.Length; pos++)
-            {
-                int tile = _board[pos]; if (tile < 0) continue;
-                _tilePos[tile] = pos;
-                ((RectTransform)_tiles[tile].transform).anchoredPosition = PosToAnchor(pos, GridSize, size);
-            }
-        }
-        public void SetHiddenTiles(bool[] hidden)
-        {
-            if (_tiles == null) return;
-            for (int i = 0; i < _tiles.Length - 1; i++)
-            {
-                var image = _tiles[i].GetComponent<RawImage>();
-                image.texture = hidden != null && hidden[i] ? null : _tiles[i].GetTexture();
-                image.color = hidden != null && hidden[i] ? new Color(.32f,.19f,.07f,1) : Color.white;
-            }
-        }
+		public static BoardManager Instance { get; private set; }
 
-        /// <summary>Shuffles from solved state using N valid random moves.</summary>
-        public void ShuffleBoard(int depth)
-        {
-            int lastEmptyPos = -1;
-            float tileSize   = CalcTileSize(GridSize);
+		public int GridSize { get; private set; }
 
-            for (int i = 0; i < depth; i++)
-            {
-                var neighbors = GetNeighbors(_emptyPos);
-                if (lastEmptyPos >= 0) neighbors.Remove(lastEmptyPos);
-                int picked = neighbors[Random.Range(0, neighbors.Count)];
-                lastEmptyPos = _emptyPos;
-                SwapInstant(picked, _emptyPos);
-            }
+		public bool CanInteract
+		{
+			get
+			{
+				if (_board != null && !_animating && draggedTile < 0 && GameManager.Instance.IsPlaying)
+				{
+					return !GameManager.Instance.IsPaused;
+				}
+				return false;
+			}
+		}
 
-            // Snap all tiles to their new positions
-            for (int pos = 0; pos < _board.Length; pos++)
-            {
-                int ti = _board[pos];
-                if (ti < 0) continue;
-                _tiles[ti].GetComponent<RectTransform>().anchoredPosition =
-                    PosToAnchor(pos, GridSize, tileSize);
-            }
-        }
+		public bool SelectingPowerup => selectedPowerup.HasValue;
 
-        /// <summary>Called by a Tile when the player swipes on it.</summary>
-        public void TryMoveTile(int tileIndex, Vector2 swipeDir)
-        {
-            if (_animating || draggedTile >= 0 || Time.timeScale == 0 || !GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused) return;
+		public bool CanUndo
+		{
+			get
+			{
+				if (CanInteract)
+				{
+					return moveHistory.Count > 0;
+				}
+				return false;
+			}
+		}
 
-            int tilePos   = _tilePos[tileIndex];
-            int targetPos = GetNeighborInDir(tilePos, swipeDir);
+		public bool CanHint
+		{
+			get
+			{
+				if (CanInteract)
+				{
+					return hintRoutine == null;
+				}
+				return false;
+			}
+		}
 
-            if (targetPos != _emptyPos)
-            {
-                AudioManager.Instance.PlayError();
-                return;
-            }
+		public event Action OnBoardSolved;
 
-            StartCoroutine(AnimateMove(tileIndex, tilePos, targetPos));
-        }
+		public void CancelPowerup()
+		{
+			selectedPowerup = null;
+			firstSwapTile = -1;
+			ClearHint();
+		}
 
-        public void TryTapTile(int tileIndex)
-        {
-            if (_animating || draggedTile >= 0 || Time.timeScale == 0 || !GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused) return;
-            int position = _tilePos[tileIndex];
-            if (!GetNeighbors(_emptyPos).Contains(position))
-            {
-                AudioManager.Instance.PlayError();
-                return;
-            }
-            StartCoroutine(AnimateMove(tileIndex, position, _emptyPos));
-        }
+		public void SelectPowerup(Powerup type)
+		{
+			bool num = selectedPowerup == type;
+			CancelPowerup();
+			if (!num)
+			{
+				selectedPowerup = type;
+			}
+		}
 
-        public bool BeginTileDrag(int tileIndex, out Vector2 origin)
-        {
-            origin = Vector2.zero;
-            if (_animating || draggedTile >= 0 || Time.timeScale == 0 ||
-                !GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused) return false;
-            origin = PosToAnchor(_tilePos[tileIndex], GridSize, CalcTileSize(GridSize));
-            draggedTile = tileIndex;
-            _tiles[tileIndex].transform.SetAsLastSibling();
-            return true;
-        }
+		public void SelectPowerupTile(int tile)
+		{
+			if (!CanInteract || !selectedPowerup.HasValue)
+			{
+				return;
+			}
+			Powerup value = selectedPowerup.Value;
+			if (value == Powerup.Swap && firstSwapTile < 0)
+			{
+				firstSwapTile = tile;
+				hintRoutine = StartCoroutine(ShowHint(_tilePos[tile], _tilePos[tile]));
+				return;
+			}
+			int num = ((value == Powerup.Swap) ? firstSwapTile : tile);
+			int num2 = _tilePos[num];
+			int num3 = ((value == Powerup.Swap) ? _tilePos[tile] : tile);
+			if (num2 != num3)
+			{
+				if (!SaveManager.Instance.ConsumePowerup(value))
+				{
+					CancelPowerup();
+					return;
+				}
+				CancelPowerup();
+				StartCoroutine(AnimateMove(num, num2, num3));
+			}
+		}
 
-        public void EndTileDrag(int tileIndex, Vector2 localDropPoint, bool cancel = false)
-        {
-            if (draggedTile != tileIndex) return;
-            draggedTile = -1;
-            int from = _tilePos[tileIndex];
-            Rect bounds = boardContainer.rect;
-            int target = -1;
-            if (!cancel && bounds.Contains(localDropPoint))
-            {
-                float stride = CalcTileSize(GridSize) + tileGap;
-                int column = Mathf.Clamp(Mathf.FloorToInt((localDropPoint.x - bounds.xMin) / stride), 0, GridSize - 1);
-                int row = Mathf.Clamp(Mathf.FloorToInt((bounds.yMax - localDropPoint.y) / stride), 0, GridSize - 1);
-                target = row * GridSize + column;
-            }
-            if (target >= 0 && target != from && GameManager.Instance.IsPlaying &&
-                !GameManager.Instance.IsPaused && Time.timeScale > 0)
-                StartCoroutine(AnimateMove(tileIndex, from, target));
-            else
-                _tiles[tileIndex].GetComponent<RectTransform>().anchoredPosition =
-                    PosToAnchor(from, GridSize, CalcTileSize(GridSize));
-        }
+		public bool TryUndo()
+		{
+			CancelPowerup();
+			if (!CanUndo || !SaveManager.Instance.ConsumePowerup(Powerup.Undo))
+			{
+				return false;
+			}
+			StartCoroutine(AnimateBoard(moveHistory.Pop().board, 1, undo: true));
+			return true;
+		}
 
-        // ── Helpers ──────────────────────────────────────────────────────────────
+		public bool TryHint()
+		{
+			if (!CanHint)
+			{
+				return false;
+			}
+			CancelPowerup();
+			int num = -1;
+			int target = -1;
+			if (SaveManager.Instance.Data.controlType == 2 && (ChallengeRuntime.Instance == null || !ChallengeRuntime.Instance.Active))
+			{
+				for (int i = 0; i < _board.Length; i++)
+				{
+					if (_board[i] >= 0 && _board[i] != i)
+					{
+						num = i;
+						target = _board[i];
+						break;
+					}
+				}
+			}
+			else
+			{
+				int num2 = int.MinValue;
+				foreach (int neighbor in GetNeighbors(_emptyPos))
+				{
+					int num3 = _board[neighbor];
+					int num4 = Mathf.Abs(neighbor / GridSize - num3 / GridSize) + Mathf.Abs(neighbor % GridSize - num3 % GridSize);
+					int num5 = Mathf.Abs(_emptyPos / GridSize - num3 / GridSize) + Mathf.Abs(_emptyPos % GridSize - num3 % GridSize);
+					int num6 = num4 - num5;
+					if (num6 > num2)
+					{
+						num2 = num6;
+						num = neighbor;
+						target = _emptyPos;
+					}
+				}
+			}
+			if (num < 0 || !SaveManager.Instance.ConsumePowerup(Powerup.Hint))
+			{
+				return false;
+			}
+			hintRoutine = StartCoroutine(ShowHint(num, target));
+			return true;
+		}
 
-        private float CalcTileSize(int gridSize)
-        {
-            float board = boardContainer.rect.width;
-            return (board - tileGap * (gridSize - 1)) / gridSize;
-        }
+		private IEnumerator ShowHint(int source, int target)
+		{
+			float num = CalcTileSize(GridSize);
+			int[] array = new int[2] { source, target };
+			foreach (int pos in array)
+			{
+				GameObject gameObject = new GameObject("Hint", typeof(RectTransform), typeof(Image));
+				RectTransform obj = (RectTransform)gameObject.transform;
+				obj.SetParent(boardContainer, worldPositionStays: false);
+				Vector2 vector = (obj.pivot = new Vector2(0f, 1f));
+				Vector2 anchorMin = (obj.anchorMax = vector);
+				obj.anchorMin = anchorMin;
+				obj.sizeDelta = new Vector2(num, num);
+				obj.anchoredPosition = PosToAnchor(pos, GridSize, num);
+				Image component = gameObject.GetComponent<Image>();
+				component.sprite = hintOutline;
+				component.color = ((hintOutline != null) ? Color.white : new Color(1f, 0.85f, 0.1f, 0.45f));
+				component.raycastTarget = false;
+				hintMarkers.Add(gameObject);
+			}
+			yield return new WaitForSecondsRealtime(hintDuration);
+			ClearHint();
+			hintRoutine = null;
+		}
 
-        private Vector2 PosToAnchor(int pos, int gridSize, float tileSize)
-        {
-            int row = pos / gridSize;
-            int col = pos % gridSize;
-            float x = col * (tileSize + tileGap);
-            float y = -(row * (tileSize + tileGap));
-            return new Vector2(x, y);
-        }
+		private void ClearHint()
+		{
+			foreach (GameObject hintMarker in hintMarkers)
+			{
+				if (hintMarker != null)
+				{
+					UnityEngine.Object.Destroy(hintMarker);
+				}
+			}
+			hintMarkers.Clear();
+		}
 
-        private void SwapInstant(int from, int to)
-        {
-            int ti      = _board[from];
-            _board[to]  = ti;
-            _board[from] = -1;
-            if (ti >= 0) _tilePos[ti] = to;
-            _emptyPos   = from;
-        }
+		private void Awake()
+		{
+			if (Instance != null)
+			{
+				UnityEngine.Object.Destroy(base.gameObject);
+				return;
+			}
+			Instance = this;
+			PuzzleBoardLayout puzzleBoardLayout = boardContainer.parent.GetComponent<PuzzleBoardLayout>();
+			if (puzzleBoardLayout == null)
+			{
+				puzzleBoardLayout = boardContainer.parent.gameObject.AddComponent<PuzzleBoardLayout>();
+			}
+			puzzleBoardLayout.Refresh();
+		}
 
-        private IEnumerator AnimateMove(int tileIndex, int fromPos, int toPos, bool undo = false)
-        {
-            _animating = true;
-            if (hintRoutine != null) StopCoroutine(hintRoutine);
-            hintRoutine = null;
-            ClearHint();
-            if (!undo) moveHistory.Push(new MoveRecord { tile = tileIndex, from = fromPos, to = toPos });
-            // Undo keeps the move counter as total actions for star scoring.
-            GameManager.Instance.RegisterMove();
-            AudioManager.Instance.PlayTileSlide();
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (SaveManager.Instance.Data.vibrationEnabled)
-            {
-                try
-                {
-                    using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-                    using (var activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
-                    using (var vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator"))
-                    {
-                        if (vibrator != null) vibrator.Call("vibrate", 12L);
-                    }
-                }
-                catch { }
-            }
-#endif
+		private void LateUpdate()
+		{
+			boardContainer.parent.GetComponent<PuzzleBoardLayout>().Refresh();
+			float width = boardContainer.rect.width;
+			if (_tiles != null && !_animating && draggedTile < 0 && !Mathf.Approximately(width, lastBoardWidth))
+			{
+				lastBoardWidth = width;
+				float num = CalcTileSize(GridSize);
+				for (int i = 0; i < _tiles.Length; i++)
+				{
+					RectTransform obj = (RectTransform)_tiles[i].transform;
+					obj.sizeDelta = new Vector2(num, num);
+					obj.anchoredPosition = PosToAnchor(_tilePos[i], GridSize, num);
+				}
+			}
+		}
 
-            float    tileSize = CalcTileSize(GridSize);
-            Vector2  startA   = _tiles[tileIndex].GetComponent<RectTransform>().anchoredPosition;
-            Vector2  endA     = PosToAnchor(toPos,   GridSize, tileSize);
-            RectTransform rt  = _tiles[tileIndex].GetComponent<RectTransform>();
+		public void BuildBoard(int gridSize, Texture2D texture)
+		{
+			draggedTile = -1;
+			StopAllCoroutines();
+			hintRoutine = null;
+			ClearHint();
+			moveHistory.Clear();
+			CancelPowerup();
+			foreach (Transform item in boardContainer)
+			{
+				UnityEngine.Object.Destroy(item.gameObject);
+			}
+			_animating = false;
+			GridSize = gridSize;
+			int num = gridSize * gridSize;
+			_board = new int[num];
+			_tilePos = new int[num];
+			_tiles = new Tile[num];
+			_uvRects = ImageSlicer.GetUVRects(gridSize);
+			for (int i = 0; i < num; i++)
+			{
+				_board[i] = i;
+			}
+			_board[num - 1] = -1;
+			_emptyPos = num - 1;
+			for (int j = 0; j < num; j++)
+			{
+				if (_board[j] >= 0)
+				{
+					_tilePos[_board[j]] = j;
+				}
+			}
+			_tilePos[num - 1] = num - 1;
+			float num2 = CalcTileSize(gridSize);
+			for (int k = 0; k < num; k++)
+			{
+				int num3 = _board[k];
+				bool num4 = num3 == -1;
+				if (num4)
+				{
+					num3 = num - 1;
+				}
+				GameObject gameObject = UnityEngine.Object.Instantiate(tilePrefab, boardContainer);
+				RectTransform component = gameObject.GetComponent<RectTransform>();
+				Vector2 vector = (component.pivot = new Vector2(0f, 1f));
+				Vector2 anchorMin = (component.anchorMax = vector);
+				component.anchorMin = anchorMin;
+				component.sizeDelta = new Vector2(num2, num2);
+				component.anchoredPosition = PosToAnchor(k, gridSize, num2);
+				Tile component2 = gameObject.GetComponent<Tile>();
+				component2.Initialize(num3, texture, _uvRects[num3]);
+				_tiles[num3] = component2;
+				if (num4)
+				{
+					gameObject.SetActive(value: false);
+				}
+			}
+		}
 
-            int other = _board[toPos];
-            RectTransform otherRect = other >= 0 ? (RectTransform)_tiles[other].transform : null;
-            Vector2 otherStart = otherRect != null ? otherRect.anchoredPosition : Vector2.zero;
-            Vector2 otherEnd = PosToAnchor(fromPos, GridSize, tileSize);
+		public void ApplyChallengePuzzle(ChallengePuzzle puzzle)
+		{
+			if (!puzzle.Validate(GridSize))
+			{
+				throw new InvalidOperationException("Invalid challenge puzzle.");
+			}
+			_board = (int[])puzzle.board.Clone();
+			_emptyPos = Array.IndexOf(_board, -1);
+			float tileSize = CalcTileSize(GridSize);
+			for (int i = 0; i < _board.Length; i++)
+			{
+				int num = _board[i];
+				if (num >= 0)
+				{
+					_tilePos[num] = i;
+					((RectTransform)_tiles[num].transform).anchoredPosition = PosToAnchor(i, GridSize, tileSize);
+				}
+			}
+		}
 
-            // Update both sides of the swap together.
-            _board[toPos]   = tileIndex;
-            _board[fromPos] = other;
-            _tilePos[tileIndex] = toPos;
-            if (other >= 0) _tilePos[other] = fromPos;
-            else _emptyPos = fromPos;
+		public void SetHiddenTiles(bool[] hidden)
+		{
+			if (_tiles != null)
+			{
+				for (int i = 0; i < _tiles.Length - 1; i++)
+				{
+					RawImage component = _tiles[i].GetComponent<RawImage>();
+					component.texture = ((hidden != null && hidden[i]) ? null : _tiles[i].GetTexture());
+					component.color = ((hidden != null && hidden[i]) ? new Color(0.32f, 0.19f, 0.07f, 1f) : Color.white);
+				}
+			}
+		}
 
-            if (ChallengeRuntime.Instance != null) ChallengeRuntime.Instance.OnBoardMove(CheckWin());
-            float elapsed = 0f;
-            while (elapsed < animDuration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / animDuration));
-                rt.anchoredPosition = Vector2.Lerp(startA, endA, t);
-                if (otherRect != null) otherRect.anchoredPosition = Vector2.Lerp(otherStart, otherEnd, t);
-                yield return null;
-            }
-            rt.anchoredPosition = endA;
-            if (otherRect != null) otherRect.anchoredPosition = otherEnd;
+		public void ShuffleBoard(int depth)
+		{
+			int num = -1;
+			float tileSize = CalcTileSize(GridSize);
+			for (int i = 0; i < depth; i++)
+			{
+				List<int> neighbors = GetNeighbors(_emptyPos);
+				if (num >= 0)
+				{
+					neighbors.Remove(num);
+				}
+				int num2 = neighbors[UnityEngine.Random.Range(0, neighbors.Count)];
+				num = _emptyPos;
+				SwapInstant(num2, _emptyPos);
+			}
+			for (int j = 0; j < _board.Length; j++)
+			{
+				int num3 = _board[j];
+				if (num3 >= 0)
+				{
+					_tiles[num3].GetComponent<RectTransform>().anchoredPosition = PosToAnchor(j, GridSize, tileSize);
+				}
+			}
+		}
 
-            if (CheckWin() && GameManager.Instance.IsPlaying)
-                yield return CompleteImage();
-            _animating = false;
-        }
+		public void TryMoveTile(int tileIndex, Vector2 swipeDir)
+		{
+			if (!_animating && draggedTile < 0 && Time.timeScale != 0f && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && _tiles != null && tileIndex >= 0 && tileIndex < _tiles.Length - 1)
+			{
+				int num = _tilePos[tileIndex];
+				int neighborInDir = GetNeighborInDir(num, swipeDir);
+				int movedTiles = 0;
+				int[] array = ((neighborInDir < 0) ? null : TileLineSlide.TryCreateDirectional(_board, GridSize, num, neighborInDir / GridSize - num / GridSize, neighborInDir % GridSize - num % GridSize, out movedTiles));
+				if (array == null)
+				{
+					AudioManager.Instance.PlayError();
+				}
+				else
+				{
+					StartCoroutine(AnimateBoard(array, movedTiles));
+				}
+			}
+		}
 
-        private IEnumerator CompleteImage()
-        {
-            SetHiddenTiles(null);
-            // Freeze the result while the final piece settles into place.
-            GameManager.Instance.PauseGame();
-            var finalTile = _tiles[_tiles.Length - 1];
-            var rect = (RectTransform)finalTile.transform;
-            var image = finalTile.GetComponent<RawImage>();
-            Color color = image.color;
-            image.raycastTarget = false;
-            finalTile.gameObject.SetActive(true);
-            float elapsed = 0;
-            while (elapsed < finalTileDuration)
-            {
-                float size = CalcTileSize(GridSize);
-                Vector2 target = PosToAnchor(_board.Length - 1, GridSize, size);
-                float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / finalTileDuration));
-                rect.sizeDelta = new Vector2(size, size);
-                rect.anchoredPosition = target + finalTileEntryOffset * size * (1 - t);
-                image.color = new Color(color.r, color.g, color.b, color.a * t);
-                elapsed += Time.unscaledDeltaTime;
-                yield return null;
-            }
-            image.color = color;
-            rect.anchoredPosition = PosToAnchor(_board.Length - 1, GridSize, CalcTileSize(GridSize));
-            yield return new WaitForSecondsRealtime(completedImageHold);
-            OnBoardSolved?.Invoke();
-            GameManager.Instance.OnPuzzleSolved();
-        }
+		public void TryTapTile(int tileIndex)
+		{
+			if (!_animating && draggedTile < 0 && Time.timeScale != 0f && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && _tiles != null && tileIndex >= 0 && tileIndex < _tiles.Length - 1)
+			{
+				int tappedPosition = _tilePos[tileIndex];
+				int movedTiles;
+				int[] array = TileLineSlide.TryCreate(_board, GridSize, tappedPosition, out movedTiles);
+				if (array == null)
+				{
+					AudioManager.Instance.PlayError();
+				}
+				else
+				{
+					StartCoroutine(AnimateBoard(array, movedTiles));
+				}
+			}
+		}
 
-        private bool CheckWin()
-        {
-            int last = _board.Length - 1;
-            if (_board[last] != -1) return false;
-            for (int i = 0; i < last; i++)
-                if (_board[i] != i) return false;
-            return true;
-        }
+		public bool BeginTileDrag(int tileIndex, out Vector2 origin)
+		{
+			origin = Vector2.zero;
+			if (_animating || draggedTile >= 0 || Time.timeScale == 0f || !GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused)
+			{
+				return false;
+			}
+			origin = PosToAnchor(_tilePos[tileIndex], GridSize, CalcTileSize(GridSize));
+			draggedTile = tileIndex;
+			_tiles[tileIndex].transform.SetAsLastSibling();
+			return true;
+		}
 
-        private List<int> GetNeighbors(int pos)
-        {
-            var list = new List<int>(4);
-            int row = pos / GridSize, col = pos % GridSize;
-            if (row > 0)             list.Add(pos - GridSize);
-            if (row < GridSize - 1)  list.Add(pos + GridSize);
-            if (col > 0)             list.Add(pos - 1);
-            if (col < GridSize - 1)  list.Add(pos + 1);
-            return list;
-        }
+		public void EndTileDrag(int tileIndex, Vector2 localDropPoint, bool cancel = false)
+		{
+			if (draggedTile == tileIndex)
+			{
+				draggedTile = -1;
+				int num = _tilePos[tileIndex];
+				Rect rect = boardContainer.rect;
+				int num2 = -1;
+				if (!cancel && rect.Contains(localDropPoint))
+				{
+					float num3 = CalcTileSize(GridSize) + tileGap;
+					int num4 = Mathf.Clamp(Mathf.FloorToInt((localDropPoint.x - rect.xMin) / num3), 0, GridSize - 1);
+					num2 = Mathf.Clamp(Mathf.FloorToInt((rect.yMax - localDropPoint.y) / num3), 0, GridSize - 1) * GridSize + num4;
+				}
+				if (num2 >= 0 && num2 != num && GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && Time.timeScale > 0f)
+				{
+					StartCoroutine(AnimateMove(tileIndex, num, num2));
+				}
+				else
+				{
+					_tiles[tileIndex].GetComponent<RectTransform>().anchoredPosition = PosToAnchor(num, GridSize, CalcTileSize(GridSize));
+				}
+			}
+		}
 
-        private int GetNeighborInDir(int pos, Vector2 dir)
-        {
-            int row = pos / GridSize, col = pos % GridSize;
-            int r = row, c = col;
+		private float CalcTileSize(int gridSize)
+		{
+			return (boardContainer.rect.width - tileGap * (float)(gridSize - 1)) / (float)gridSize;
+		}
 
-            if      (dir.y >  0.5f) r--;   // swipe up   → move tile up
-            else if (dir.y < -0.5f) r++;   // swipe down → move tile down
-            else if (dir.x < -0.5f) c--;   // swipe left → move tile left
-            else if (dir.x >  0.5f) c++;   // swipe right→ move tile right
-            else return -1;
+		private Vector2 PosToAnchor(int pos, int gridSize, float tileSize)
+		{
+			int num = pos / gridSize;
+			float x = (float)(pos % gridSize) * (tileSize + tileGap);
+			float y = 0f - (float)num * (tileSize + tileGap);
+			return new Vector2(x, y);
+		}
 
-            if (r < 0 || r >= GridSize || c < 0 || c >= GridSize) return -1;
-            return r * GridSize + c;
-        }
+		private void SwapInstant(int from, int to)
+		{
+			int num = _board[from];
+			_board[to] = num;
+			_board[from] = -1;
+			if (num >= 0)
+			{
+				_tilePos[num] = to;
+			}
+			_emptyPos = from;
+		}
 
-        public Texture2D GetCurrentTexture()
-        {
-            // Return texture from first tile
-            if (_tiles != null && _tiles.Length > 0 && _tiles[0] != null)
-                return _tiles[0].GetTexture();
-            return null;
-        }
-    }
+		private IEnumerator AnimateMove(int tileIndex, int fromPos, int toPos, bool undo = false)
+		{
+			int[] array = (int[])_board.Clone();
+			array[fromPos] = array[toPos];
+			array[toPos] = tileIndex;
+			return AnimateBoard(array, 1, undo);
+		}
+
+		private IEnumerator AnimateBoard(int[] next, int moveCount, bool undo = false)
+		{
+			_animating = true;
+			if (hintRoutine != null)
+			{
+				StopCoroutine(hintRoutine);
+			}
+			hintRoutine = null;
+			ClearHint();
+			if (!undo)
+			{
+				moveHistory.Push(new MoveRecord
+				{
+					board = (int[])_board.Clone()
+				});
+			}
+			for (int i = 0; i < moveCount; i++)
+			{
+				GameManager.Instance.RegisterMove();
+			}
+			AudioManager.Instance.PlayTileSlide();
+			if (SaveManager.Instance.Data.vibrationEnabled)
+			{
+				try
+				{
+					using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+					using AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
+					using AndroidJavaObject androidJavaObject2 = androidJavaObject.Call<AndroidJavaObject>("getSystemService", new object[1] { "vibrator" });
+					androidJavaObject2?.Call("vibrate", 12L);
+				}
+				catch
+				{
+				}
+			}
+			float tileSize = CalcTileSize(GridSize);
+			List<RectTransform> moving = new List<RectTransform>();
+			List<Vector2> starts = new List<Vector2>();
+			List<Vector2> ends = new List<Vector2>();
+			for (int j = 0; j < next.Length; j++)
+			{
+				int num = next[j];
+				if (num < 0)
+				{
+					_emptyPos = j;
+					continue;
+				}
+				if (_tilePos[num] != j)
+				{
+					RectTransform rectTransform = (RectTransform)_tiles[num].transform;
+					moving.Add(rectTransform);
+					starts.Add(rectTransform.anchoredPosition);
+					ends.Add(PosToAnchor(j, GridSize, tileSize));
+				}
+				_tilePos[num] = j;
+			}
+			_board = next;
+			if (ChallengeRuntime.Instance != null)
+			{
+				ChallengeRuntime.Instance.OnBoardMove(CheckWin());
+			}
+			float elapsed = 0f;
+			while (elapsed < animDuration)
+			{
+				elapsed += Time.deltaTime;
+				float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / animDuration));
+				for (int k = 0; k < moving.Count; k++)
+				{
+					moving[k].anchoredPosition = Vector2.Lerp(starts[k], ends[k], t);
+				}
+				yield return null;
+			}
+			for (int l = 0; l < moving.Count; l++)
+			{
+				moving[l].anchoredPosition = ends[l];
+			}
+			if (CheckWin() && GameManager.Instance.IsPlaying)
+			{
+				yield return CompleteImage();
+			}
+			_animating = false;
+		}
+
+		private IEnumerator CompleteImage()
+		{
+			SetHiddenTiles(null);
+			GameManager.Instance.PauseGame();
+			Tile tile = _tiles[_tiles.Length - 1];
+			RectTransform rect = (RectTransform)tile.transform;
+			RawImage image = tile.GetComponent<RawImage>();
+			Color color = image.color;
+			image.raycastTarget = false;
+			tile.gameObject.SetActive(value: true);
+			float elapsed = 0f;
+			while (elapsed < finalTileDuration)
+			{
+				float num = CalcTileSize(GridSize);
+				Vector2 vector = PosToAnchor(_board.Length - 1, GridSize, num);
+				float num2 = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / finalTileDuration));
+				rect.sizeDelta = new Vector2(num, num);
+				rect.anchoredPosition = vector + finalTileEntryOffset * num * (1f - num2);
+				image.color = new Color(color.r, color.g, color.b, color.a * num2);
+				elapsed += Time.unscaledDeltaTime;
+				yield return null;
+			}
+			image.color = color;
+			rect.anchoredPosition = PosToAnchor(_board.Length - 1, GridSize, CalcTileSize(GridSize));
+			yield return new WaitForSecondsRealtime(completedImageHold);
+			this.OnBoardSolved?.Invoke();
+			GameManager.Instance.OnPuzzleSolved();
+		}
+
+		private bool CheckWin()
+		{
+			int num = _board.Length - 1;
+			if (_board[num] != -1)
+			{
+				return false;
+			}
+			for (int i = 0; i < num; i++)
+			{
+				if (_board[i] != i)
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		private List<int> GetNeighbors(int pos)
+		{
+			List<int> list = new List<int>(4);
+			int num = pos / GridSize;
+			int num2 = pos % GridSize;
+			if (num > 0)
+			{
+				list.Add(pos - GridSize);
+			}
+			if (num < GridSize - 1)
+			{
+				list.Add(pos + GridSize);
+			}
+			if (num2 > 0)
+			{
+				list.Add(pos - 1);
+			}
+			if (num2 < GridSize - 1)
+			{
+				list.Add(pos + 1);
+			}
+			return list;
+		}
+
+		private int GetNeighborInDir(int pos, Vector2 dir)
+		{
+			int num = pos / GridSize;
+			int num2 = pos % GridSize;
+			int num3 = num;
+			int num4 = num2;
+			if (dir.y > 0.5f)
+			{
+				num3--;
+			}
+			else if (dir.y < -0.5f)
+			{
+				num3++;
+			}
+			else if (dir.x < -0.5f)
+			{
+				num4--;
+			}
+			else
+			{
+				if (!(dir.x > 0.5f))
+				{
+					return -1;
+				}
+				num4++;
+			}
+			if (num3 < 0 || num3 >= GridSize || num4 < 0 || num4 >= GridSize)
+			{
+				return -1;
+			}
+			return num3 * GridSize + num4;
+		}
+
+		public Texture2D GetCurrentTexture()
+		{
+			if (_tiles != null && _tiles.Length != 0 && _tiles[0] != null)
+			{
+				return _tiles[0].GetTexture();
+			}
+			return null;
+		}
+	}
 }

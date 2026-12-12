@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Data/PlayGamesProgress.cs" />
+    <Compile Include="../../Assets/Scripts/Data/CollectionProgress.cs" />
+    <Compile Include="../../Assets/Scripts/Data/GameData.cs" />
+    <Compile Include="../../Assets/Scripts/Data/EconomyRules.cs" />
+    <Compile Include="../../Assets/Scripts/Data/ChallengeData.cs" />
+  </ItemGroup>
+</Project>

@@ -1,275 +1,460 @@
 using System;
 using System.Collections.Generic;
+namespace Slidoo
+{
+	public enum CoinReward
+	{
+		DailyChallenge,
+		TimeRush,
+		MoveMaster,
+		MemoryMaster,
+		Marathon,
+		RewardedAd
+	}
+}
+
 
 namespace Slidoo
 {
-    public enum Powerup { Undo, Preview, Hint, Swap, Fix }
-    public enum CoinReward { DailyChallenge, TimeRush, MoveMaster, MemoryMaster, Marathon, RewardedAd }
+	[Serializable]
+	public class EconomyConfig
+	{
+		public int welcomeCoins = 100;
 
-    [Serializable]
-    public class EconomyConfig
-    {
-        public int welcomeCoins = 100;
-        public int dailyLoginCoins = 10;
-        public int dailyFreeUndo = 2;
-        public int dailyFreePreview = 2;
-        public int undoPrice = 15;
-        public int previewPrice = 20;
-        public int hintPrice = 30;
-        public int swapPrice = 40;
-        public int fixPrice = 50;
-        public int replayCoins = 5;
-        public int dailyRewardedReplays = 5;
-        public int milestoneCoins = 250;
-        public int[] easyRewards = { 20, 35, 50 };
-        public int[] mediumRewards = { 30, 50, 80 };
-        public int[] hardRewards = { 40, 60, 90 };
-        public int[] masterRewards = { 50, 70, 100 };
-        // Clockwise: 100 coins, 2 Undo, 3 Preview, 1 Hint, one of each.
-        public int[] wheelWeights = { 1, 1, 1, 1, 1 };
-        public int[] framePrices = { 5000, 10000, 15000 };
-        public int[] backgroundPrices = { 7500, 15000 };
+		public int dailyLoginCoins = 10;
 
-        public int Price(Powerup type)
-        {
-            switch (type)
-            {
-                case Powerup.Undo: return undoPrice;
-                case Powerup.Preview: return previewPrice;
-                case Powerup.Hint: return hintPrice;
-                case Powerup.Swap: return swapPrice;
-                case Powerup.Fix: return fixPrice;
-                default: throw new ArgumentOutOfRangeException(nameof(type));
-            }
-        }
+		public int dailyFreeUndo = 2;
 
-        public int LevelReward(int mode, int stars)
-        {
-            if (stars <= 0) return 0;
-            int[][] rewards = { easyRewards, mediumRewards, hardRewards, masterRewards };
-            return rewards[mode][Math.Min(stars, 3) - 1];
-        }
-    }
+		public int dailyFreePreview = 2;
 
-    [Serializable]
-    public class EconomyState
-    {
-        public int version;
-        public bool welcomeClaimed;
-        public string day = "";
-        public bool loginClaimed;
-        public bool spinClaimed;
-        public int freeUndoUsed;
-        public int freePreviewUsed;
-        public int rewardedReplays;
-        public int rewardedAds;
-        public int undoStock;
-        public int previewStock;
-        public int hintStock;
-        public int swapStock;
-        public int fixStock;
-        public int paidMilestones;
-        public int lastSpin = -1;
-        public List<string> claimedRewards = new List<string>();
-        public bool[] ownedFrames = new bool[3];
-        public bool[] ownedBackgrounds = new bool[2];
-        public int equippedFrame = -1;
-        public int equippedBackground = -1;
-    }
+		public int undoPrice = 15;
 
-    // Pure rules: callers persist the complete changed save in one transaction.
-    public static class EconomyRules
-    {
-        public static void Initialize(GameSaveData save, EconomyConfig config, string today)
-        {
-            if (save.economy == null) save.economy = new EconomyState();
-            var state = save.economy;
-            if (state.claimedRewards == null) state.claimedRewards = new List<string>();
-            if (state.ownedFrames == null) state.ownedFrames = new bool[3];
-            if (state.ownedBackgrounds == null) state.ownedBackgrounds = new bool[2];
-            if (state.ownedFrames.Length < config.framePrices.Length) Array.Resize(ref state.ownedFrames, config.framePrices.Length);
-            if (state.ownedBackgrounds.Length < config.backgroundPrices.Length) Array.Resize(ref state.ownedBackgrounds, config.backgroundPrices.Length);
-            if (state.version == 0)
-            {
-                // Existing completed levels keep their records without retroactive grants.
-                for (int mode = 0; mode < save.modes.Length; mode++)
-                    foreach (var level in save.modes[mode].levels)
-                        level.coinsAwarded = config.LevelReward(mode, level.stars);
-                state.paidMilestones = Completed(save) / 10;
-                state.version = 1;
-            }
-            RefreshDay(state, today);
-            if (!state.welcomeClaimed)
-            {
-                save.coins += config.welcomeCoins;
-                state.welcomeClaimed = true;
-            }
-            if (!state.loginClaimed)
-            {
-                save.coins += config.dailyLoginCoins;
-                state.loginClaimed = true;
-            }
-        }
+		public int previewPrice = 20;
 
-        public static void RefreshDay(EconomyState state, string today)
-        {
-            // A backwards clock/date does not reset allowances.
-            if (string.CompareOrdinal(today, state.day) <= 0) return;
-            state.day = today;
-            state.loginClaimed = false;
-            state.spinClaimed = false;
-            state.freeUndoUsed = state.freePreviewUsed = state.rewardedReplays = state.rewardedAds = 0;
-        }
+		public int hintPrice = 30;
 
-        public static int Completed(GameSaveData save)
-        {
-            int count = 0;
-            foreach (var mode in save.modes) count += mode.CompletedCount();
-            return count;
-        }
+		public int swapPrice = 40;
 
-        public static int AwardLevel(GameSaveData save, EconomyConfig config, int mode, int levelIndex, int stars)
-        {
-            var level = save.modes[mode].levels[levelIndex];
-            int entitlement = config.LevelReward(mode, stars);
-            int reward = Math.Max(0, entitlement - level.coinsAwarded);
-            if (reward > 0) level.coinsAwarded = entitlement;
-            else if (save.economy.rewardedReplays < config.dailyRewardedReplays)
-            {
-                reward = config.replayCoins;
-                save.economy.rewardedReplays++;
-            }
-            int milestones = Completed(save) / 10;
-            if (milestones > save.economy.paidMilestones)
-            {
-                reward += (milestones - save.economy.paidMilestones) * config.milestoneCoins;
-                save.economy.paidMilestones = milestones;
-            }
-            save.coins += reward;
-            return reward;
-        }
+		public int fixPrice = 50;
 
-        public static int Available(GameSaveData save, EconomyConfig config, Powerup type)
-        {
-            var state = save.economy;
-            switch (type)
-            {
-                case Powerup.Undo: return Math.Max(0, config.dailyFreeUndo - state.freeUndoUsed) + state.undoStock;
-                case Powerup.Preview: return Math.Max(0, config.dailyFreePreview - state.freePreviewUsed) + state.previewStock;
-                case Powerup.Hint: return state.hintStock;
-                case Powerup.Swap: return state.swapStock;
-                case Powerup.Fix: return state.fixStock;
-                default: return 0;
-            }
-        }
+		public int replayCoins = 5;
 
-        public static bool Consume(GameSaveData save, EconomyConfig config, Powerup type)
-        {
-            if (Available(save, config, type) <= 0) return false;
-            var state = save.economy;
-            switch (type)
-            {
-                case Powerup.Undo:
-                    if (state.freeUndoUsed < config.dailyFreeUndo) state.freeUndoUsed++;
-                    else state.undoStock--;
-                    break;
-                case Powerup.Preview:
-                    if (state.freePreviewUsed < config.dailyFreePreview) state.freePreviewUsed++;
-                    else state.previewStock--;
-                    break;
-                case Powerup.Hint: state.hintStock--; break;
-                case Powerup.Swap: state.swapStock--; break;
-                case Powerup.Fix: state.fixStock--; break;
-            }
-            return true;
-        }
+		public int dailyRewardedReplays = 5;
 
-        public static bool BuyPowerup(GameSaveData save, EconomyConfig config, Powerup type)
-        {
-            int price = config.Price(type);
-            if (price <= 0 || save.coins < price) return false;
-            save.coins -= price;
-            switch (type)
-            {
-                case Powerup.Undo: save.economy.undoStock++; break;
-                case Powerup.Preview: save.economy.previewStock++; break;
-                case Powerup.Hint: save.economy.hintStock++; break;
-                case Powerup.Swap: save.economy.swapStock++; break;
-                case Powerup.Fix: save.economy.fixStock++; break;
-            }
-            return true;
-        }
+		public int milestoneCoins = 250;
 
-        public static int ChooseSpin(EconomyConfig config, int ticket)
-        {
-            if (ticket < 0) return -1;
-            if (config.wheelWeights == null || config.wheelWeights.Length != 5) return -1;
-            for (int i = 0; i < 5; i++)
-            {
-                ticket -= Math.Max(0, config.wheelWeights[i]);
-                if (ticket < 0) return i;
-            }
-            return -1;
-        }
+		public int[] easyRewards = new int[3] { 20, 35, 50 };
 
-        public static bool Spin(GameSaveData save, int reward)
-        {
-            var state = save.economy;
-            if (state.spinClaimed || reward < 0 || reward >= 5) return false;
-            state.spinClaimed = true;
-            state.lastSpin = reward;
-            switch (reward)
-            {
-                case 0: save.coins += 100; break;
-                case 1: state.undoStock += 2; break;
-                case 2: state.previewStock += 3; break;
-                case 3: state.hintStock++; break;
-                case 4: state.undoStock++; state.previewStock++; state.hintStock++; break;
-            }
-            return true;
-        }
+		public int[] mediumRewards = new int[3] { 30, 50, 80 };
 
-        public static bool BuyOrEquip(GameSaveData save, EconomyConfig config, bool frame, int index)
-        {
-            var owned = frame ? save.economy.ownedFrames : save.economy.ownedBackgrounds;
-            var prices = frame ? config.framePrices : config.backgroundPrices;
-            if (index < -1 || index >= owned.Length || index >= prices.Length) return false;
-            if (index >= 0 && !owned[index])
-            {
-                if (prices[index] <= 0 || save.coins < prices[index]) return false;
-                save.coins -= prices[index];
-                owned[index] = true;
-                return true; // Purchase first; a subsequent tap equips the owned cosmetic.
-            }
-            if (frame) save.economy.equippedFrame = index;
-            else save.economy.equippedBackground = index;
-            return true;
-        }
+		public int[] hardRewards = new int[3] { 40, 60, 90 };
 
-        // Called only after the owning challenge/ad integration verifies completion.
-        public static bool ClaimReward(GameSaveData save, CoinReward type, string completionId)
-        {
-            if (string.IsNullOrWhiteSpace(completionId)) return false;
-            string key = type + ":" + completionId;
-            if (save.economy.claimedRewards.Contains(key)) return false;
-            int amount;
-            switch (type)
-            {
-                case CoinReward.DailyChallenge: return false; // Missions now use ChallengeRules.
-                case CoinReward.TimeRush: return false;
-                case CoinReward.MoveMaster: return false;
-                case CoinReward.MemoryMaster: return false;
-                case CoinReward.Marathon: return false;
-                case CoinReward.RewardedAd:
-                    if (save.economy.rewardedAds >= 3) return false;
-                    amount = 50;
-                    save.economy.rewardedAds++;
-                    break;
-                default: return false;
-            }
-            save.economy.claimedRewards.Add(key);
-            save.coins += amount;
-            return true;
-        }
-    }
+		public int[] masterRewards = new int[3] { 50, 70, 100 };
+
+		public int[] wheelWeights = new int[5] { 1, 1, 1, 1, 1 };
+
+		public int[] framePrices = new int[3] { 5000, 10000, 15000 };
+
+		public int[] backgroundPrices = new int[2] { 7500, 15000 };
+
+		public int Price(Powerup type)
+		{
+			return type switch
+			{
+				Powerup.Undo => undoPrice, 
+				Powerup.Preview => previewPrice, 
+				Powerup.Hint => hintPrice, 
+				Powerup.Swap => swapPrice, 
+				Powerup.Fix => fixPrice, 
+				_ => throw new ArgumentOutOfRangeException("type"), 
+			};
+		}
+
+		public int LevelReward(int mode, int stars)
+		{
+			if (stars <= 0)
+			{
+				return 0;
+			}
+			return (new int[4][] { easyRewards, mediumRewards, hardRewards, masterRewards })[mode][Math.Min(stars, 3) - 1];
+		}
+	}
+}
+
+
+namespace Slidoo
+{
+	public static class EconomyRules
+	{
+		public static void Initialize(GameSaveData save, EconomyConfig config, string today, bool verifiedDay = true)
+		{
+			if (save.economy == null)
+			{
+				save.economy = new EconomyState();
+			}
+			EconomyState economy = save.economy;
+			if (economy.claimedRewards == null)
+			{
+				economy.claimedRewards = new List<string>();
+			}
+			if (economy.ownedFrames == null)
+			{
+				economy.ownedFrames = new bool[3];
+			}
+			if (economy.ownedBackgrounds == null)
+			{
+				economy.ownedBackgrounds = new bool[2];
+			}
+			if (economy.ownedFrames.Length < config.framePrices.Length)
+			{
+				Array.Resize(ref economy.ownedFrames, config.framePrices.Length);
+			}
+			if (economy.ownedBackgrounds.Length < config.backgroundPrices.Length)
+			{
+				Array.Resize(ref economy.ownedBackgrounds, config.backgroundPrices.Length);
+			}
+			if (economy.version == 0)
+			{
+				for (int i = 0; i < save.modes.Length; i++)
+				{
+					LevelSave[] levels = save.modes[i].levels;
+					foreach (LevelSave levelSave in levels)
+					{
+						levelSave.coinsAwarded = config.LevelReward(i, levelSave.stars);
+					}
+				}
+				economy.paidMilestones = Completed(save) / 10;
+				economy.version = 1;
+			}
+			if (verifiedDay)
+			{
+				RefreshDay(economy, today);
+			}
+			if (!economy.welcomeClaimed)
+			{
+				save.coins += config.welcomeCoins;
+				economy.welcomeClaimed = true;
+			}
+			if (verifiedDay && !economy.loginClaimed)
+			{
+				save.coins += config.dailyLoginCoins;
+				economy.loginClaimed = true;
+			}
+		}
+
+		public static void RefreshDay(EconomyState state, string today)
+		{
+			if (string.CompareOrdinal(today, state.day) > 0)
+			{
+				state.day = today;
+				state.loginClaimed = false;
+				state.spinClaimed = false;
+				state.freeUndoUsed = (state.freePreviewUsed = (state.rewardedReplays = (state.rewardedAds = 0)));
+			}
+		}
+
+		public static int Completed(GameSaveData save)
+		{
+			int num = 0;
+			ModeSave[] modes = save.modes;
+			foreach (ModeSave modeSave in modes)
+			{
+				num += modeSave.CompletedCount();
+			}
+			return num;
+		}
+
+		public static int AwardLevel(GameSaveData save, EconomyConfig config, int mode, int levelIndex, int stars)
+		{
+			LevelSave levelSave = save.modes[mode].levels[levelIndex];
+			int num = config.LevelReward(mode, stars);
+			int num2 = Math.Max(0, num - levelSave.coinsAwarded);
+			if (num2 > 0)
+			{
+				levelSave.coinsAwarded = num;
+			}
+			else if (save.economy.rewardedReplays < config.dailyRewardedReplays)
+			{
+				num2 = config.replayCoins;
+				save.economy.rewardedReplays++;
+			}
+			int num3 = Completed(save) / 10;
+			if (num3 > save.economy.paidMilestones)
+			{
+				num2 += (num3 - save.economy.paidMilestones) * config.milestoneCoins;
+				save.economy.paidMilestones = num3;
+			}
+			save.coins += num2;
+			return num2;
+		}
+
+		public static int Available(GameSaveData save, EconomyConfig config, Powerup type)
+		{
+			EconomyState economy = save.economy;
+			return type switch
+			{
+				Powerup.Undo => Math.Max(0, config.dailyFreeUndo - economy.freeUndoUsed) + economy.undoStock, 
+				Powerup.Preview => Math.Max(0, config.dailyFreePreview - economy.freePreviewUsed) + economy.previewStock, 
+				Powerup.Hint => economy.hintStock, 
+				Powerup.Swap => economy.swapStock, 
+				Powerup.Fix => economy.fixStock, 
+				_ => 0, 
+			};
+		}
+
+		public static bool Consume(GameSaveData save, EconomyConfig config, Powerup type)
+		{
+			if (Available(save, config, type) <= 0)
+			{
+				return false;
+			}
+			EconomyState economy = save.economy;
+			switch (type)
+			{
+			case Powerup.Undo:
+				if (economy.freeUndoUsed < config.dailyFreeUndo)
+				{
+					economy.freeUndoUsed++;
+				}
+				else
+				{
+					economy.undoStock--;
+				}
+				break;
+			case Powerup.Preview:
+				if (economy.freePreviewUsed < config.dailyFreePreview)
+				{
+					economy.freePreviewUsed++;
+				}
+				else
+				{
+					economy.previewStock--;
+				}
+				break;
+			case Powerup.Hint:
+				economy.hintStock--;
+				break;
+			case Powerup.Swap:
+				economy.swapStock--;
+				break;
+			case Powerup.Fix:
+				economy.fixStock--;
+				break;
+			}
+			return true;
+		}
+
+		public static bool BuyPowerup(GameSaveData save, EconomyConfig config, Powerup type)
+		{
+			int num = config.Price(type);
+			if (num <= 0 || save.coins < num)
+			{
+				return false;
+			}
+			save.coins -= num;
+			switch (type)
+			{
+			case Powerup.Undo:
+				save.economy.undoStock++;
+				break;
+			case Powerup.Preview:
+				save.economy.previewStock++;
+				break;
+			case Powerup.Hint:
+				save.economy.hintStock++;
+				break;
+			case Powerup.Swap:
+				save.economy.swapStock++;
+				break;
+			case Powerup.Fix:
+				save.economy.fixStock++;
+				break;
+			}
+			return true;
+		}
+
+		public static int ChooseSpin(EconomyConfig config, int ticket)
+		{
+			if (ticket < 0)
+			{
+				return -1;
+			}
+			if (config.wheelWeights == null || config.wheelWeights.Length != 5)
+			{
+				return -1;
+			}
+			for (int i = 0; i < 5; i++)
+			{
+				ticket -= Math.Max(0, config.wheelWeights[i]);
+				if (ticket < 0)
+				{
+					return i;
+				}
+			}
+			return -1;
+		}
+
+		public static bool Spin(GameSaveData save, int reward)
+		{
+			EconomyState economy = save.economy;
+			if (economy.spinClaimed || reward < 0 || reward >= 5)
+			{
+				return false;
+			}
+			economy.spinClaimed = true;
+			economy.lastSpin = reward;
+			switch (reward)
+			{
+			case 0:
+				save.coins += 100;
+				break;
+			case 1:
+				economy.undoStock += 2;
+				break;
+			case 2:
+				economy.previewStock += 3;
+				break;
+			case 3:
+				economy.hintStock++;
+				break;
+			case 4:
+				economy.undoStock++;
+				economy.previewStock++;
+				economy.hintStock++;
+				break;
+			}
+			return true;
+		}
+
+		public static bool BuyOrEquip(GameSaveData save, EconomyConfig config, bool frame, int index)
+		{
+			bool[] array = (frame ? save.economy.ownedFrames : save.economy.ownedBackgrounds);
+			int[] array2 = (frame ? config.framePrices : config.backgroundPrices);
+			if (index < -1 || index >= array.Length || index >= array2.Length)
+			{
+				return false;
+			}
+			if (index >= 0 && !array[index])
+			{
+				if (array2[index] <= 0 || save.coins < array2[index])
+				{
+					return false;
+				}
+				save.coins -= array2[index];
+				array[index] = true;
+				return true;
+			}
+			if (frame)
+			{
+				save.economy.equippedFrame = index;
+			}
+			else
+			{
+				save.economy.equippedBackground = index;
+			}
+			return true;
+		}
+
+		public static bool ClaimReward(GameSaveData save, CoinReward type, string completionId)
+		{
+			if (string.IsNullOrWhiteSpace(completionId))
+			{
+				return false;
+			}
+			string item = type.ToString() + ":" + completionId;
+			if (save.economy.claimedRewards.Contains(item))
+			{
+				return false;
+			}
+			switch (type)
+			{
+			case CoinReward.DailyChallenge:
+				return false;
+			case CoinReward.TimeRush:
+				return false;
+			case CoinReward.MoveMaster:
+				return false;
+			case CoinReward.MemoryMaster:
+				return false;
+			case CoinReward.Marathon:
+				return false;
+			case CoinReward.RewardedAd:
+			{
+				if (save.economy.rewardedAds >= 3)
+				{
+					return false;
+				}
+				int num = 50;
+				save.economy.rewardedAds++;
+				save.economy.claimedRewards.Add(item);
+				save.coins += num;
+				return true;
+			}
+			default:
+				return false;
+			}
+		}
+	}
+}
+
+
+namespace Slidoo
+{
+	[Serializable]
+	public class EconomyState
+	{
+		public int version;
+
+		public bool welcomeClaimed;
+
+		public string day = "";
+
+		public bool loginClaimed;
+
+		public bool spinClaimed;
+
+		public int freeUndoUsed;
+
+		public int freePreviewUsed;
+
+		public int rewardedReplays;
+
+		public int rewardedAds;
+
+		public int undoStock;
+
+		public int previewStock;
+
+		public int hintStock;
+
+		public int swapStock;
+
+		public int fixStock;
+
+		public int paidMilestones;
+
+		public int lastSpin = -1;
+
+		public List<string> claimedRewards = new List<string>();
+
+		public bool[] ownedFrames = new bool[3];
+
+		public bool[] ownedBackgrounds = new bool[2];
+
+		public int equippedFrame = -1;
+
+		public int equippedBackground = -1;
+	}
+}
+
+namespace Slidoo
+{
+	public enum Powerup
+	{
+		Undo,
+		Preview,
+		Hint,
+		Swap,
+		Fix
+	}
 }

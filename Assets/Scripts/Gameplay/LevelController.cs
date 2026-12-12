@@ -1,101 +1,112 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Orchestrates starting and restarting levels.
-    /// Connects: GameManager → ShuffleBag → BoardManager → UIManager.
-    /// Call LoadLevel(mode, levelIndex) to begin a level.
-    /// </summary>
-    public class LevelController : MonoBehaviour
-    {
-        public static LevelController Instance { get; private set; }
+	public class LevelController : MonoBehaviour
+	{
+		[SerializeField]
+		private GameplayUI gameplayUI;
 
-        [SerializeField] private GameplayUI gameplayUI;
+		[Header("Normal level progression (Easy, Medium, Hard, Master)")]
+		[SerializeField]
+		private NormalPuzzleDifficulty normalDifficulty = new NormalPuzzleDifficulty();
 
-        private Texture2D _currentTexture;
+		private ChallengePuzzle currentPuzzle;
 
-        private void Awake()
-        {
-            if (Instance != null) { Destroy(gameObject); return; }
-            Instance = this;
-        }
+		private Texture2D _currentTexture;
 
-        private void OnEnable()
-        {
-            if (BoardManager.Instance != null)
-                BoardManager.Instance.OnBoardSolved += HandleBoardSolved;
-        }
+		public static LevelController Instance { get; private set; }
 
-        private void OnDisable()
-        {
-            if (BoardManager.Instance != null)
-                BoardManager.Instance.OnBoardSolved -= HandleBoardSolved;
-        }
+		private void Awake()
+		{
+			if (Instance != null)
+			{
+				Object.Destroy(base.gameObject);
+			}
+			else
+			{
+				Instance = this;
+			}
+		}
 
-        // ── Public API ───────────────────────────────────────────────────────────
+		private void OnEnable()
+		{
+			if (BoardManager.Instance != null)
+			{
+				BoardManager.Instance.OnBoardSolved += HandleBoardSolved;
+			}
+		}
 
-        public void LoadLevel(GameMode mode, int levelIndex)
-        {
-            if (ChallengeRuntime.Instance != null) ChallengeRuntime.Instance.Exit();
-            var texture = Resources.Load<Texture2D>(CollectionProgress.ImagePath(levelIndex));
-            if (texture == null)
-            {
-                Debug.LogError($"Missing fixed image for level {levelIndex + 1}.");
-                return;
-            }
-            StopAllCoroutines();
-            _currentTexture = texture;
-            GameManager.Instance.StartLevel(mode, levelIndex);
-            UIManager.Instance.ShowScreen(UIScreen.Gameplay);
-            gameplayUI.ResetUI();
+		private void OnDisable()
+		{
+			if (BoardManager.Instance != null)
+			{
+				BoardManager.Instance.OnBoardSolved -= HandleBoardSolved;
+			}
+		}
 
+		public void LoadLevel(GameMode mode, int levelIndex)
+		{
+			if (ChallengeRuntime.Instance != null)
+			{
+				ChallengeRuntime.Instance.Exit();
+			}
+			Texture2D texture2D = Resources.Load<Texture2D>(CollectionProgress.ImagePath(levelIndex));
+			if (texture2D == null)
+			{
+				Debug.LogError($"Missing fixed image for level {levelIndex + 1}.");
+				return;
+			}
+			StopAllCoroutines();
+			_currentTexture = texture2D;
+			currentPuzzle = normalDifficulty.Generate(mode, levelIndex, Random.Range(0, int.MaxValue));
+			GameManager.Instance.StartLevel(mode, levelIndex);
+			UIManager.Instance.ShowScreen(UIScreen.Gameplay);
+			gameplayUI.ResetUI();
+			StartCoroutine(BuildAfterLayout(mode, levelIndex));
+		}
 
-            // Wait one frame so the Canvas/LayoutGroups have finished resizing
-            StartCoroutine(BuildAfterLayout(mode, levelIndex));
-        }
+		public void RestartCurrentLevel()
+		{
+			if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active)
+			{
+				ChallengeRuntime.Instance.Restart();
+				return;
+			}
+			GameManager.Instance.RestartLevel();
+			int gridSize = ModeConfig.GetGridSize(GameManager.Instance.CurrentMode);
+			StopAllCoroutines();
+			BoardManager.Instance.BuildBoard(gridSize, _currentTexture);
+			StartCoroutine(ShuffleAfterFrame());
+			gameplayUI.ResetUI();
+		}
 
-        public void RestartCurrentLevel()
-        {
-            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Active)
-            { ChallengeRuntime.Instance.Restart(); return; }
-            GameManager.Instance.RestartLevel();
-            int   gridSize    = ModeConfig.GetGridSize(GameManager.Instance.CurrentMode);
-            int   shuffleDepth= GameManager.Instance.CurrentShuffleDepth;
-            BoardManager.Instance.BuildBoard(gridSize, _currentTexture);
-            StartCoroutine(ShuffleAfterFrame(shuffleDepth));
-            gameplayUI.ResetUI();
-        }
+		private IEnumerator BuildAfterLayout(GameMode mode, int levelIndex)
+		{
+			yield return null;
+			int gridSize = ModeConfig.GetGridSize(mode);
+			BoardManager.Instance.BuildBoard(gridSize, _currentTexture);
+			yield return null;
+			ApplyNormalPuzzle();
+			gameplayUI.SetPreviewTexture(_currentTexture);
+			gameplayUI.ResetUI();
+		}
 
-        // ── Internals ────────────────────────────────────────────────────────────
+		private IEnumerator ShuffleAfterFrame()
+		{
+			yield return null;
+			ApplyNormalPuzzle();
+		}
 
-        private IEnumerator BuildAfterLayout(GameMode mode, int levelIndex)
-        {
-            yield return null;   // wait one frame
+		private void ApplyNormalPuzzle()
+		{
+			BoardManager.Instance.ApplyChallengePuzzle(currentPuzzle);
+			GameManager.Instance.SetNormalPuzzleBudgets(currentPuzzle.minimumMoves, NormalPuzzleDifficulty.MinimumSwaps(currentPuzzle.board));
+		}
 
-            int gridSize     = ModeConfig.GetGridSize(mode);
-            int shuffleDepth = ModeConfig.GetShuffleDepth(mode, levelIndex);
-
-            BoardManager.Instance.BuildBoard(gridSize, _currentTexture);
-
-            yield return null;   // let tiles spawn
-
-            BoardManager.Instance.ShuffleBoard(shuffleDepth);
-            gameplayUI.SetPreviewTexture(_currentTexture);
-            gameplayUI.ResetUI();
-        }
-
-        private IEnumerator ShuffleAfterFrame(int depth)
-        {
-            yield return null;
-            BoardManager.Instance.ShuffleBoard(depth);
-        }
-
-        private void HandleBoardSolved()
-        {
-            // GameManager already fires OnLevelWon → WinPopupUI listens there
-        }
-    }
+		private void HandleBoardSolved()
+		{
+		}
+	}
 }

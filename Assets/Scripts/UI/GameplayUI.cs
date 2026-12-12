@@ -1,312 +1,496 @@
+using System;
+using System.Collections;
+using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using TMPro;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// In-game HUD: move counter, timer, pause button, preview hold-button.
-    /// </summary>
-    public class GameplayUI : MonoBehaviour
-    {
-        [Header("Additional HUD")]
-        [SerializeField] private TMP_Text levelNumberText;
-        [SerializeField] private TMP_Text coinsCountText;
-        [SerializeField] private Button settingsButton;
-        [SerializeField] private string levelNumberFormat = "Level {0}";
-        [SerializeField, HideInInspector] private bool levelLabelConfigured;
+	public class GameplayUI : MonoBehaviour
+	{
+		[Header("Additional HUD")]
+		[SerializeField]
+		private TMP_Text levelNumberText;
 
-        public void BindAdditionalHud()
-        {
-            foreach (var child in GetComponentsInChildren<Transform>(true))
-            {
-                if (coinsCountText == null && child.name == "coins_count")
-                    coinsCountText = child.GetComponent<TMP_Text>();
-                if (levelNumberText == null && child.name == "level_no")
-                    levelNumberText = child.GetComponentInChildren<TMP_Text>(true);
-                if (settingsButton == null && child.name.Equals("setting", System.StringComparison.OrdinalIgnoreCase))
-                {
-                    settingsButton = child.GetComponent<Button>();
-                    if (settingsButton == null) settingsButton = child.gameObject.AddComponent<Button>();
-                    var image = child.GetComponent<Image>();
-                    if (image != null)
-                    {
-                        image.raycastTarget = true;
-                        settingsButton.targetGraphic = image;
-                    }
-                }
-            }
-        }
+		[SerializeField]
+		private TMP_Text coinsCountText;
 
-        private void RefreshAdditionalHud()
-        {
-            RefreshPowerupCounts();
-            if (levelNumberText != null && GameManager.Instance != null)
-            {
-                string format = string.IsNullOrWhiteSpace(levelNumberFormat) || !levelNumberFormat.Contains("{0}")
-                    || levelNumberFormat == "{0}" ? "Level {0}" : levelNumberFormat;
-                levelNumberText.text = format.Replace("{0}", (GameManager.Instance.CurrentLevelIndex + 1).ToString());
-            }
-            if (coinsCountText != null && SaveManager.Instance != null)
-                coinsCountText.text = HudNumber.Format(SaveManager.Instance.Data.coins);
-        }
+		[SerializeField]
+		private Button settingsButton;
 
-        [Header("Powerups")]
-        [SerializeField] private Button undoButton;
-        [SerializeField] private Button hintButton;
-        [SerializeField] private TMP_Text powerupStatus;
-        [SerializeField] private TMP_Text undoCountText;
-        [SerializeField] private TMP_Text previewCountText;
-        [SerializeField] private TMP_Text hintCountText;
+		[SerializeField]
+		private string levelNumberFormat = "Level {0}";
 
-        [SerializeField] private Button swapButton;
-        [SerializeField] private Button fixButton;
-        [SerializeField] private TMP_Text swapCountText;
-        [SerializeField] private TMP_Text fixCountText;
+		[SerializeField]
+		[HideInInspector]
+		private bool levelLabelConfigured;
 
-        private void RefreshPowerupCounts()
-        {
-            var save = SaveManager.Instance;
-            if (save == null) return;
-            if (undoCountText != null) undoCountText.text = save.PowerupCount(Powerup.Undo).ToString();
-            if (previewCountText != null) previewCountText.text = save.PowerupCount(Powerup.Preview).ToString();
-            if (swapCountText != null) swapCountText.text = save.PowerupCount(Powerup.Swap).ToString();
-            if (fixCountText != null) fixCountText.text = save.PowerupCount(Powerup.Fix).ToString();
-            if (hintCountText != null) hintCountText.text = save.PowerupCount(Powerup.Hint).ToString();
-        }
+		[Header("Powerups")]
+		[SerializeField]
+		private Button undoButton;
 
-        private void UseUndo()
-        {
-            if (!PowerupAllowed(Powerup.Undo)) return;
-            if (!BoardManager.Instance.CanUndo)
-            { SetPowerupStatus("Make a move before using Undo."); return; }
-            if (!BoardManager.Instance.TryUndo()) OpenPowerupShop(Powerup.Undo);
-            else SetPowerupStatus("Move undone.");
-        }
+		[SerializeField]
+		private Button hintButton;
 
-        private void UseHint()
-        {
-            if (!PowerupAllowed(Powerup.Hint)) return;
-            if (!BoardManager.Instance.CanHint) return;
-            if (!BoardManager.Instance.TryHint()) OpenPowerupShop(Powerup.Hint);
-            else SetPowerupStatus("Highlighted tile and destination.");
-        }
+		[SerializeField]
+		private TMP_Text powerupStatus;
 
-        private void SelectPowerup(Powerup type)
-        {
-            if (!PowerupAllowed(type)) return;
-            if (!BoardManager.Instance.CanInteract) return;
-            if (SaveManager.Instance.PowerupCount(type) <= 0) { OpenPowerupShop(type); return; }
-            BoardManager.Instance.SelectPowerup(type);
-            SetPowerupStatus(type == Powerup.Swap ? "Tap two tiles to swap. Tap Swap again to cancel."
-                : "Tap a misplaced tile to put it in place. Tap Fix again to cancel.");
-        }
+		[SerializeField]
+		private TMP_Text undoCountText;
 
-        [SerializeField, Min(.1f)] private float minimumPreviewSeconds = 2f;
-        private float previewShownAt;
-        private Coroutine previewCloseRoutine;
+		[SerializeField]
+		private TMP_Text previewCountText;
 
-        private void BindPreview()
-        {
-            if (previewButton == null)
-            {
-                foreach (var child in GetComponentsInChildren<Transform>(true))
-                    if (child.name.Equals("Btn_Preview", System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        previewButton = child.GetComponent<PreviewHoldButton>();
-                        if (previewButton == null) previewButton = child.gameObject.AddComponent<PreviewHoldButton>();
-                        break;
-                    }
-            }
-            if (previewImage != null)
-            {
-                // Support both Panel > Image and the manually edited Image > Frame layout.
-                if (previewPanel == null || previewPanel.transform.IsChildOf(previewImage.transform))
-                    previewPanel = previewImage.gameObject;
-                foreach (var graphic in previewPanel.GetComponentsInChildren<Graphic>(true))
-                    graphic.raycastTarget = false;
-            }
-            if (previewButton != null)
-            {
-                previewButton.OnHoldStart -= BeginPreview;
-                previewButton.OnHoldEnd -= EndPreview;
-                previewButton.OnHoldStart += BeginPreview;
-                previewButton.OnHoldEnd += EndPreview;
-            }
-            HidePreview();
-        }
+		[SerializeField]
+		private TMP_Text hintCountText;
 
-        private void HidePreview()
-        {
-            if (previewCloseRoutine != null) StopCoroutine(previewCloseRoutine);
-            previewCloseRoutine = null;
-            if (previewPanel != null) previewPanel.SetActive(false);
-        }
+		[SerializeField]
+		private Button swapButton;
 
-        private void EndPreview()
-        {
-            if (previewPanel == null || !previewPanel.activeSelf) return;
-            if (previewCloseRoutine != null) StopCoroutine(previewCloseRoutine);
-            previewCloseRoutine = StartCoroutine(ClosePreviewAfterMinimum());
-        }
+		[SerializeField]
+		private Button fixButton;
 
-        private System.Collections.IEnumerator ClosePreviewAfterMinimum()
-        {
-            float remaining = minimumPreviewSeconds - (Time.unscaledTime - previewShownAt);
-            if (remaining > 0) yield return new WaitForSecondsRealtime(remaining);
-            previewCloseRoutine = null;
-            if (previewPanel != null) previewPanel.SetActive(false);
-        }
+		[SerializeField]
+		private TMP_Text swapCountText;
 
-        private void BeginPreview()
-        {
-            if (!PowerupAllowed(Powerup.Preview)) return;
-            if (!BoardManager.Instance.CanInteract || previewPanel == null || previewImage == null) return;
-            if (previewImage.texture == null) { SetPowerupStatus("Preview image is still loading."); return; }
-            if (previewPanel.activeSelf)
-            {
-                if (previewCloseRoutine != null) StopCoroutine(previewCloseRoutine);
-                previewCloseRoutine = null;
-                return;
-            }
-            if (!SaveManager.Instance.ConsumePowerup(Powerup.Preview))
-            { OpenPowerupShop(Powerup.Preview); return; }
-            BoardManager.Instance.CancelPowerup();
-            previewShownAt = Time.unscaledTime;
-            previewImage.gameObject.SetActive(true);
-            previewPanel.SetActive(true);
-            SetPowerupStatus("");
-        }
+		[SerializeField]
+		private TMP_Text fixCountText;
 
-        private void OpenPowerupShop(Powerup type)
-        {
-            HidePreview();
-            BoardManager.Instance.CancelPowerup();
-            UIManager.Instance.ShowEconomy("No " + type + " uses left. Buy a use below.");
-        }
+		[SerializeField]
+		[Min(0.1f)]
+		private float minimumPreviewSeconds = 2f;
 
-        private void SetPowerupStatus(string value)
-        {
-            if (powerupStatus != null) powerupStatus.text = value;
-        }
+		private float previewShownAt;
 
-        [Header("HUD")]
-        [SerializeField] private TMP_Text  moveCountText;
-        [SerializeField] private TMP_Text  timerText;
-        [SerializeField] private Button    pauseButton;
+		private Coroutine previewCloseRoutine;
 
-        [Tooltip("Optional text format, for example Moves    {0}. Leave empty to preserve the scene text and replace its last number.")]
-        [SerializeField] private string moveCountFormat = "";
-        private string resolvedMoveFormat;
+		[Header("HUD")]
+		[SerializeField]
+		private TMP_Text moveCountText;
 
-        private void Awake()
-        {
-            BindAdditionalHud();
-            BindPreview();
-            resolvedMoveFormat = moveCountFormat;
-            if (!string.IsNullOrEmpty(resolvedMoveFormat)) return;
-            string sceneText = moveCountText.text;
-            var numbers = System.Text.RegularExpressions.Regex.Matches(sceneText, @"\d+");
-            if (numbers.Count > 0)
-            {
-                var number = numbers[numbers.Count - 1];
-                resolvedMoveFormat = sceneText.Substring(0, number.Index) + "{0}"
-                    + sceneText.Substring(number.Index + number.Length);
-            }
-            else resolvedMoveFormat = sceneText + " {0}";
-        }
+		[SerializeField]
+		private TMP_Text timerText;
 
-        [Header("Preview")]
-        [SerializeField] private PreviewHoldButton previewButton;   // custom hold-button
-        [SerializeField] private RawImage          previewImage;
-        [SerializeField] private GameObject        previewPanel;
+		[SerializeField]
+		private Button pauseButton;
 
-        // ─────────────────────────────────────────────────────────────────────────
-        private void OnEnable()
-        {
-            if (SaveManager.Instance != null) SaveManager.Instance.OnDataSaved += RefreshAdditionalHud;
-            RefreshAdditionalHud();
-            if (GameManager.Instance == null) return;
-            GameManager.Instance.OnMoveCountChanged += RefreshMoves;
-            GameManager.Instance.OnTimeChanged      += RefreshTimer;
-            GameManager.Instance.OnLevelWon         += OnWin;
-        }
+		[Tooltip("Optional text format, for example Moves    {0}. Leave empty to preserve the scene text and replace its last number.")]
+		[SerializeField]
+		private string moveCountFormat = "";
 
-        private void OnDisable()
-        {
-            HidePreview();
-            if (SaveManager.Instance != null) SaveManager.Instance.OnDataSaved -= RefreshAdditionalHud;
-            if (GameManager.Instance == null) return;
-            GameManager.Instance.OnMoveCountChanged -= RefreshMoves;
-            GameManager.Instance.OnTimeChanged      -= RefreshTimer;
-            GameManager.Instance.OnLevelWon         -= OnWin;
-        }
+		private string resolvedMoveFormat;
 
-        private void Start()
-        {
-            pauseButton.onClick.AddListener(OnPause);
-            if (settingsButton != null) settingsButton.onClick.AddListener(() => UIManager.Instance.ShowGameplaySettings());
-            HidePreview();
-            if (swapButton != null) swapButton.onClick.AddListener(() => SelectPowerup(Powerup.Swap));
-            if (fixButton != null) fixButton.onClick.AddListener(() => SelectPowerup(Powerup.Fix));
-            if (undoButton != null) undoButton.onClick.AddListener(UseUndo);
-            if (hintButton != null) hintButton.onClick.AddListener(UseHint);
+		[Header("Preview")]
+		[SerializeField]
+		private PreviewHoldButton previewButton;
 
+		[SerializeField]
+		private RawImage previewImage;
 
-        }
+		[SerializeField]
+		private GameObject previewPanel;
 
-        // ── Public ───────────────────────────────────────────────────────────────
+		public void BindAdditionalHud()
+		{
+			Transform[] componentsInChildren = GetComponentsInChildren<Transform>(includeInactive: true);
+			foreach (Transform transform in componentsInChildren)
+			{
+				if (coinsCountText == null && transform.name == "coins_count")
+				{
+					coinsCountText = transform.GetComponent<TMP_Text>();
+				}
+				if (levelNumberText == null && transform.name == "level_no")
+				{
+					levelNumberText = transform.GetComponentInChildren<TMP_Text>(includeInactive: true);
+				}
+				if (settingsButton == null && transform.name.Equals("setting", StringComparison.OrdinalIgnoreCase))
+				{
+					settingsButton = transform.GetComponent<Button>();
+					if (settingsButton == null)
+					{
+						settingsButton = transform.gameObject.AddComponent<Button>();
+					}
+					Image component = transform.GetComponent<Image>();
+					if (component != null)
+					{
+						component.raycastTarget = true;
+						settingsButton.targetGraphic = component;
+					}
+				}
+			}
+		}
 
-        private bool PowerupAllowed(Powerup type)
-        {
-            if (ChallengeRuntime.Instance == null || ChallengeRuntime.Instance.AllowsPowerup(type)) return true;
-            SetPowerupStatus(type + " is disabled for this challenge.");
-            return false;
-        }
-        public void ShowChallengeReference(bool show)
-        {
-            HidePreview();
-            if (show && previewPanel != null) { previewImage.gameObject.SetActive(true); previewPanel.SetActive(true); }
-        }
-        public void ShowChallengeHud(string title,float seconds)
-        {
-            if (levelNumberText != null) levelNumberText.text = title;
-            RefreshTimer(seconds);
-        }
-        public void SetPreviewTexture(Texture2D tex) => previewImage.texture = tex;
+		private void RefreshAdditionalHud()
+		{
+			RefreshPowerupCounts();
+			if (levelNumberText != null && GameManager.Instance != null)
+			{
+				string text = ((string.IsNullOrWhiteSpace(levelNumberFormat) || !levelNumberFormat.Contains("{0}") || levelNumberFormat == "{0}") ? "Level {0}" : levelNumberFormat);
+				levelNumberText.text = text.Replace("{0}", (GameManager.Instance.CurrentLevelIndex + 1).ToString());
+			}
+			if (coinsCountText != null && SaveManager.Instance != null)
+			{
+				coinsCountText.text = HudNumber.Format(SaveManager.Instance.Data.coins);
+			}
+		}
 
-        public void ResetUI()
-        {
-            RefreshAdditionalHud();
-            SetPowerupStatus("");
-            RefreshMoves(0);
-            RefreshTimer(0f);
-            HidePreview();
-        }
+		private void RefreshPowerupCounts()
+		{
+			SaveManager instance = SaveManager.Instance;
+			if (!(instance == null))
+			{
+				if (undoCountText != null)
+				{
+					undoCountText.text = instance.PowerupCount(Powerup.Undo).ToString();
+				}
+				if (previewCountText != null)
+				{
+					previewCountText.text = instance.PowerupCount(Powerup.Preview).ToString();
+				}
+				if (swapCountText != null)
+				{
+					swapCountText.text = instance.PowerupCount(Powerup.Swap).ToString();
+				}
+				if (fixCountText != null)
+				{
+					fixCountText.text = instance.PowerupCount(Powerup.Fix).ToString();
+				}
+				if (hintCountText != null)
+				{
+					hintCountText.text = instance.PowerupCount(Powerup.Hint).ToString();
+				}
+			}
+		}
 
-        // ── Callbacks ────────────────────────────────────────────────────────────
+		private void UseUndo()
+		{
+			if (PowerupAllowed(Powerup.Undo))
+			{
+				if (!BoardManager.Instance.CanUndo)
+				{
+					SetPowerupStatus("Make a move before using Undo.");
+				}
+				else if (!BoardManager.Instance.TryUndo())
+				{
+					OpenPowerupShop(Powerup.Undo);
+				}
+				else
+				{
+					SetPowerupStatus("Move undone.");
+				}
+			}
+		}
 
-        private void RefreshMoves(int moves) =>
-            moveCountText.text = resolvedMoveFormat.Replace("{0}", HudNumber.Format(moves));
+		private void UseHint()
+		{
+			if (PowerupAllowed(Powerup.Hint) && BoardManager.Instance.CanHint)
+			{
+				if (!BoardManager.Instance.TryHint())
+				{
+					OpenPowerupShop(Powerup.Hint);
+				}
+				else
+				{
+					SetPowerupStatus("Highlighted tile and destination.");
+				}
+			}
+		}
 
-        private void RefreshTimer(float time)
-        {
-            int m = (int)(time / 60), s = (int)(time % 60);
-            timerText.text = $"{m:D2}:{s:D2}";
-        }
+		private void SelectPowerup(Powerup type)
+		{
+			if (PowerupAllowed(type) && BoardManager.Instance.CanInteract)
+			{
+				if (SaveManager.Instance.PowerupCount(type) <= 0)
+				{
+					OpenPowerupShop(type);
+					return;
+				}
+				BoardManager.Instance.SelectPowerup(type);
+				SetPowerupStatus((type == Powerup.Swap) ? "Tap two tiles to swap. Tap Swap again to cancel." : "Tap a misplaced tile to put it in place. Tap Fix again to cancel.");
+			}
+		}
 
-        private void OnPause()
-        {
-            if (ChallengeRuntime.Instance != null && ChallengeRuntime.Instance.Preparing) return;
-            AudioManager.Instance.PlayButtonClick();
-            GameManager.Instance.PauseGame();
-            UIManager.Instance.ShowPausePopup();
-        }
+		private void BindPreview()
+		{
+			if (previewButton == null)
+			{
+				Transform[] componentsInChildren = GetComponentsInChildren<Transform>(includeInactive: true);
+				foreach (Transform transform in componentsInChildren)
+				{
+					if (transform.name.Equals("Btn_Preview", StringComparison.OrdinalIgnoreCase))
+					{
+						previewButton = transform.GetComponent<PreviewHoldButton>();
+						if (previewButton == null)
+						{
+							previewButton = transform.gameObject.AddComponent<PreviewHoldButton>();
+						}
+						break;
+					}
+				}
+			}
+			if (previewImage != null)
+			{
+				if (previewPanel == null || previewPanel.transform.IsChildOf(previewImage.transform))
+				{
+					previewPanel = previewImage.gameObject;
+				}
+				Graphic[] componentsInChildren2 = previewPanel.GetComponentsInChildren<Graphic>(includeInactive: true);
+				for (int i = 0; i < componentsInChildren2.Length; i++)
+				{
+					componentsInChildren2[i].raycastTarget = false;
+				}
+			}
+			if (previewButton != null)
+			{
+				previewButton.OnHoldStart -= BeginPreview;
+				previewButton.OnHoldEnd -= EndPreview;
+				previewButton.OnHoldStart += BeginPreview;
+				previewButton.OnHoldEnd += EndPreview;
+			}
+			HidePreview();
+		}
 
-        private void OnWin(int stars, int moves, float time, bool newMode) =>
-            UIManager.Instance.ShowWinPopup(stars, moves, time, newMode);
-    }
+		private void HidePreview()
+		{
+			if (previewCloseRoutine != null)
+			{
+				StopCoroutine(previewCloseRoutine);
+			}
+			previewCloseRoutine = null;
+			if (previewPanel != null)
+			{
+				previewPanel.SetActive(value: false);
+			}
+		}
 
-    // ─────────────────────────────────────────────────────────────────────────────
+		private void EndPreview()
+		{
+			if (!(previewPanel == null) && previewPanel.activeSelf)
+			{
+				if (previewCloseRoutine != null)
+				{
+					StopCoroutine(previewCloseRoutine);
+				}
+				previewCloseRoutine = StartCoroutine(ClosePreviewAfterMinimum());
+			}
+		}
+
+		private IEnumerator ClosePreviewAfterMinimum()
+		{
+			float num = minimumPreviewSeconds - (Time.unscaledTime - previewShownAt);
+			if (num > 0f)
+			{
+				yield return new WaitForSecondsRealtime(num);
+			}
+			previewCloseRoutine = null;
+			if (previewPanel != null)
+			{
+				previewPanel.SetActive(value: false);
+			}
+		}
+
+		private void BeginPreview()
+		{
+			if (!PowerupAllowed(Powerup.Preview) || !BoardManager.Instance.CanInteract || previewPanel == null || previewImage == null)
+			{
+				return;
+			}
+			if (previewImage.texture == null)
+			{
+				SetPowerupStatus("Preview image is still loading.");
+			}
+			else if (previewPanel.activeSelf)
+			{
+				if (previewCloseRoutine != null)
+				{
+					StopCoroutine(previewCloseRoutine);
+				}
+				previewCloseRoutine = null;
+			}
+			else if (!SaveManager.Instance.ConsumePowerup(Powerup.Preview))
+			{
+				OpenPowerupShop(Powerup.Preview);
+			}
+			else
+			{
+				BoardManager.Instance.CancelPowerup();
+				previewShownAt = Time.unscaledTime;
+				previewImage.gameObject.SetActive(value: true);
+				previewPanel.SetActive(value: true);
+				SetPowerupStatus("");
+			}
+		}
+
+		private void OpenPowerupShop(Powerup type)
+		{
+			HidePreview();
+			BoardManager.Instance.CancelPowerup();
+			UIManager.Instance.ShowEconomy("No " + type.ToString() + " uses left. Buy a use below.");
+		}
+
+		private void SetPowerupStatus(string value)
+		{
+			if (powerupStatus != null)
+			{
+				powerupStatus.text = value;
+			}
+		}
+
+		private void Awake()
+		{
+			BindAdditionalHud();
+			BindPreview();
+			resolvedMoveFormat = moveCountFormat;
+			if (string.IsNullOrEmpty(resolvedMoveFormat))
+			{
+				string text = moveCountText.text;
+				MatchCollection matchCollection = Regex.Matches(text, "\\d+");
+				if (matchCollection.Count > 0)
+				{
+					Match match = matchCollection[matchCollection.Count - 1];
+					resolvedMoveFormat = text.Substring(0, match.Index) + "{0}" + text.Substring(match.Index + match.Length);
+				}
+				else
+				{
+					resolvedMoveFormat = text + " {0}";
+				}
+			}
+		}
+
+		private void OnEnable()
+		{
+			if (SaveManager.Instance != null)
+			{
+				SaveManager.Instance.OnDataSaved += RefreshAdditionalHud;
+			}
+			RefreshAdditionalHud();
+			if (!(GameManager.Instance == null))
+			{
+				GameManager.Instance.OnMoveCountChanged += RefreshMoves;
+				GameManager.Instance.OnTimeChanged += RefreshTimer;
+				GameManager.Instance.OnLevelWon += OnWin;
+			}
+		}
+
+		private void OnDisable()
+		{
+			HidePreview();
+			if (SaveManager.Instance != null)
+			{
+				SaveManager.Instance.OnDataSaved -= RefreshAdditionalHud;
+			}
+			if (!(GameManager.Instance == null))
+			{
+				GameManager.Instance.OnMoveCountChanged -= RefreshMoves;
+				GameManager.Instance.OnTimeChanged -= RefreshTimer;
+				GameManager.Instance.OnLevelWon -= OnWin;
+			}
+		}
+
+		private void Start()
+		{
+			pauseButton.onClick.AddListener(OnPause);
+			if (settingsButton != null)
+			{
+				settingsButton.onClick.AddListener(delegate
+				{
+					UIManager.Instance.ShowGameplaySettings();
+				});
+			}
+			HidePreview();
+			if (swapButton != null)
+			{
+				swapButton.onClick.AddListener(delegate
+				{
+					SelectPowerup(Powerup.Swap);
+				});
+			}
+			if (fixButton != null)
+			{
+				fixButton.onClick.AddListener(delegate
+				{
+					SelectPowerup(Powerup.Fix);
+				});
+			}
+			if (undoButton != null)
+			{
+				undoButton.onClick.AddListener(UseUndo);
+			}
+			if (hintButton != null)
+			{
+				hintButton.onClick.AddListener(UseHint);
+			}
+		}
+
+		private bool PowerupAllowed(Powerup type)
+		{
+			if (ChallengeRuntime.Instance == null || ChallengeRuntime.Instance.AllowsPowerup(type))
+			{
+				return true;
+			}
+			SetPowerupStatus(type.ToString() + " is disabled for this challenge.");
+			return false;
+		}
+
+		public void ShowChallengeReference(bool show)
+		{
+			HidePreview();
+			if (show && previewPanel != null)
+			{
+				previewImage.gameObject.SetActive(value: true);
+				previewPanel.SetActive(value: true);
+			}
+		}
+
+		public void ShowChallengeHud(string title, float seconds)
+		{
+			if (levelNumberText != null)
+			{
+				levelNumberText.text = title;
+			}
+			RefreshTimer(seconds);
+		}
+
+		public void SetPreviewTexture(Texture2D tex)
+		{
+			previewImage.texture = tex;
+		}
+
+		public void ResetUI()
+		{
+			RefreshAdditionalHud();
+			SetPowerupStatus("");
+			RefreshMoves(0);
+			RefreshTimer(0f);
+			HidePreview();
+		}
+
+		private void RefreshMoves(int moves)
+		{
+			moveCountText.text = resolvedMoveFormat.Replace("{0}", HudNumber.Format(moves));
+		}
+
+		private void RefreshTimer(float time)
+		{
+			int num = (int)(time / 60f);
+			int num2 = (int)(time % 60f);
+			timerText.text = $"{num:D2}:{num2:D2}";
+		}
+
+		private void OnPause()
+		{
+			if (!(ChallengeRuntime.Instance != null) || !ChallengeRuntime.Instance.Preparing)
+			{
+				AudioManager.Instance.PlayButtonClick();
+				GameManager.Instance.PauseGame();
+				UIManager.Instance.ShowPausePopup();
+			}
+		}
+
+		private void OnWin(int stars, int moves, float time, bool newMode)
+		{
+			UIManager.Instance.ShowWinPopup(stars, moves, time, newMode);
+		}
+	}
 }

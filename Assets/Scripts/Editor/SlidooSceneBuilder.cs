@@ -1,864 +1,860 @@
-// ============================================================
-//  SlidooSceneBuilder.cs  –  EDITOR ONLY
-//  Menu: Slidoo ▶ Build Scene  (Ctrl+Shift+B)
-//
-//  Generates the COMPLETE scene hierarchy from scratch.
-//  All RectTransforms use clean explicit parameters – no NaN.
-// ============================================================
-#if UNITY_EDITOR
+using System;
 using System.IO;
-using UnityEditor;
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using System.Reflection;
 using Slidoo;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public static class SlidooSceneBuilder
 {
-    // ── Colours ──────────────────────────────────────────────────────────
-    static readonly Color C_DARK   = new Color(0.10f, 0.07f, 0.05f, 0.95f);
-    static readonly Color C_POPUP  = new Color(0.15f, 0.10f, 0.06f, 0.97f);
-    static readonly Color C_GREEN  = new Color(0.22f, 0.70f, 0.30f, 1f);
-    static readonly Color C_RED    = new Color(0.80f, 0.22f, 0.22f, 1f);
-    static readonly Color C_YELLOW = new Color(0.95f, 0.78f, 0.10f, 1f);
-    static readonly Color C_BLUE   = new Color(0.18f, 0.46f, 0.80f, 1f);
-    static readonly Color C_GREY   = new Color(0.45f, 0.45f, 0.45f, 1f);
-    static readonly Color C_GOLD   = new Color(1.00f, 0.84f, 0.00f, 1f);
-    static readonly Color C_EMPTY  = new Color(0.30f, 0.30f, 0.30f, 1f);
-    static readonly Color C_BORDER = new Color(0.90f, 0.75f, 0.40f, 1f);
-    static readonly Color C_CLEAR  = new Color(0, 0, 0, 0);
-    static readonly Color C_DIMMER = new Color(0, 0, 0, 0.60f);
-    static readonly Color C_HUD    = new Color(0, 0, 0, 0.35f);
-
-    // ════════════════════════════════════════════════════════════════════
-    [MenuItem("Slidoo/Build Scene %#b")]
-    public static void BuildScene()
-    {
-        // ── Auto-fix sprite import types first ───────────────────────────
-        FixSpriteImportTypes();
-
-        // ── Clear previous objects ───────────────────────────────────────
-        foreach (var go in GameObject.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
-            if (go.transform.parent == null && go.name != "Main Camera")
-                Object.DestroyImmediate(go);
-
-        // ── MANAGERS (each on its own child GO) ──────────────────────────
-        var managers = Create("[ MANAGERS ]");
-        Child("SaveManager",       managers).AddComponent<SaveManager>();
-        BuildAudioManager(managers);
-        Child("ShuffleBag",        managers).AddComponent<ShuffleBag>();
-        Child("GameManager",       managers).AddComponent<GameManager>();
-
-        var uiMgr   = Child("UIManager",        managers).AddComponent<UIManager>();
-        var lvlCtrl = Child("LevelController",   managers).AddComponent<LevelController>();
-        var boardMgr= Child("BoardManager",      managers).AddComponent<BoardManager>();
-        var backBtn = Child("BackButtonHandler",  managers).AddComponent<BackButtonHandler>();
-
-        // ── CANVAS ──────────────────────────────────────────────────────
-        var canvas = BuildCanvas();
-
-        // Always-visible background
-        ImgStretch("[ Background ]", canvas, Sp("Common/bg"), C_DARK);
-
-        // ── SCREENS ─────────────────────────────────────────────────────
-        var screenRoot = PanelStretch("[ SCREENS ]", canvas);
-        var splashGO   = BuildSplashScreen  (screenRoot);
-        var menuGO     = BuildMainMenuScreen (screenRoot);
-        var modeGO     = BuildModeSelectScreen(screenRoot);
-
-        LevelSelectUI lvlUI;  LevelButtonUI[] lvlBtns;
-        var lvlSelGO   = BuildLevelSelectScreen(screenRoot, out lvlUI, out lvlBtns);
-
-        GameplayUI gpUI;  RectTransform boardContainer;
-        var gpGO       = BuildGameplayScreen(screenRoot, out gpUI, out boardContainer);
-
-        // ── POPUPS ──────────────────────────────────────────────────────
-        var popRoot = PanelStretch("[ POPUPS ]", canvas);
-        WinPopupUI winUI;
-        var winGO   = BuildWinPopup           (popRoot, out winUI);
-        var pauseGO = BuildPausePopup         (popRoot);
-        var settGO  = BuildSettingsPopup      (popRoot);
-        var ctrlGO  = BuildControlSettingsPopup(popRoot);
-        var quitGO  = BuildQuitPopup          (popRoot);
-
-        // Hide all except splash
-        menuGO.SetActive(false); modeGO.SetActive(false);
-        lvlSelGO.SetActive(false); gpGO.SetActive(false);
-        winGO.SetActive(false); pauseGO.SetActive(false);
-        settGO.SetActive(false); ctrlGO.SetActive(false);
-        quitGO.SetActive(false);
-
-        // ── Wire UIManager ───────────────────────────────────────────────
-        Set(uiMgr, "splashScreen",           splashGO);
-        Set(uiMgr, "mainMenuScreen",         menuGO);
-        Set(uiMgr, "modeSelectScreen",       modeGO);
-        Set(uiMgr, "levelSelectScreen",      lvlSelGO);
-        Set(uiMgr, "gameplayScreen",         gpGO);
-        Set(uiMgr, "winPopup",               winGO);
-        Set(uiMgr, "pausePopup",             pauseGO);
-        Set(uiMgr, "settingsPopup",          settGO);
-        Set(uiMgr, "controlSettingsPopup",   ctrlGO);
-        Set(uiMgr, "quitPopup",              quitGO);
-
-        // ── Wire LevelController ─────────────────────────────────────────
-        Set(lvlCtrl, "gameplayUI", gpUI);
-
-        // ── Wire BoardManager ────────────────────────────────────────────
-        var tilePrefab = GetOrCreateTilePrefab();
-        Set(boardMgr, "boardContainer", boardContainer);
-        Set(boardMgr, "tilePrefab",     tilePrefab);
-
-        // ── Wire BackButtonHandler ───────────────────────────────────────
-        var quitUI = quitGO.GetComponent<QuitPopupUI>();
-        Set(backBtn, "quitPopup", quitUI);
-
-        SlidooInteractionSetup.SetupGameplaySettings();
-        EconomySceneSetup.Setup();
-        UnityEditor.SceneManagement.EditorSceneManager.MarkAllScenesDirty();
-        Debug.Log("<color=lime>[SlidooSceneBuilder] ✅ Done! Ctrl+S to save. Assign audio clips in AudioManager.</color>");
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  SCREEN BUILDERS
-    // ════════════════════════════════════════════════════════════════════
-
-    static GameObject BuildSplashScreen(GameObject parent)
-    {
-        // Full-screen background + logo
-        var root = PanelStretch("[ Screen_Splash ]", parent, Sp("Splash/splash_bg"), C_DARK);
-        root.AddComponent<SplashScreenUI>().EnsureLoadingBar();
-        ImgRect("Logo", root, 0.5f, 0.6f, 700, 240, 0, 0, Sp("Splash/logo"), Color.white);
-        return root;
-    }
-
-    static GameObject BuildMainMenuScreen(GameObject parent)
-    {
-        var root = PanelStretch("[ Screen_MainMenu ]", parent, Sp("Home/home_bg"), C_DARK);
-
-        //  ax    ay    w    h    ox   oy
-        var settBtn  = Btn("Btn_Settings",    root, 1f,   1f,  110, 110,  -70, -70, Sp("Home/btn_settings", "btn_settings_1"), Color.white, "");
-        var playBtn  = Btn("Btn_Play",        root, 0.5f, 0.35f,520,170,    0,   0, Sp("Home/btn_play", "btn_play_1"),     Color.white, "");
-        var soundBtn = Btn("Btn_Sound",       root, 0f,   0f,  110, 110,   70,  70, Sp("Home/icon_sound", "icon_sound_1"),   Color.white, "");
-        var debugBtn = Btn("Btn_DEBUG_Unlock",root, 1f,   0f,  160,  50,  -90,  35, null, C_RED, "UNLOCK ALL");
-        debugBtn.SetActive(false);   // remove to test; re-hide before shipping
-
-        var ui = root.AddComponent<MainMenuUI>();
-        Set(ui, "playButton",        playBtn .GetComponent<Button>());
-        Set(ui, "settingsButton",    settBtn .GetComponent<Button>());
-        Set(ui, "debugUnlockButton", debugBtn.GetComponent<Button>());
-        return root;
-    }
-
-    static GameObject BuildModeSelectScreen(GameObject parent)
-    {
-        var root = PanelStretch("[ Screen_ModeSelect ]", parent);
-        ImgStretch("Bg", root, Sp("Common/bg"), C_DARK);
-
-        ImgRect("Header", root, 0.5f, 1f, 700, 130, 0, -80, Sp("ModeSelect/mode_header"), Color.white);
-        var backBtn = Btn("Btn_Back", root, 0f, 1f, 110, 110, 70, -70, Sp("ModeSelect/btn_back"), Color.white, "");
-
-        // 4 mode cards stacked vertically
-        string[] unlSp  = { "ModeSelect/mode_easy_unlocked","ModeSelect/mode_medium_unlocked",
-                             "ModeSelect/mode_hard_unlocked","ModeSelect/mode_master_unlocked" };
-        string[] lckSp  = { null,"ModeSelect/mode_medium_locked",
-                             "ModeSelect/mode_hard_locked","ModeSelect/mode_master_locked" };
-        string[] labels = { "Easy  3×3","Medium  4×4","Hard  5×5","Master  6×6" };
-        float[]  cardY  = { -260f,-450f,-640f,-830f };
-
-        var modeUIs = new ModeButtonUI[4];
-        for (int i = 0; i < 4; i++)
-        {
-            // Card panel – fixed size
-            var card = PanelRect($"ModeCard_{i}", root, 0.5f, 1f, 940, 170, 0, cardY[i]);
-
-            // ── Unlocked group ───────────────────────────────────────────
-            var uGrp = PanelStretch("Unlocked", card);
-            ImgStretch("Bg", uGrp, Sp(unlSp[i]), Color.white);
-
-            var nameT = TMPRect("Text_Name",  uGrp, 0f,   0.5f, 400, 55, 60, 20, labels[i], 26, TextAlignmentOptions.Left);
-            var progT = TMPRect("Text_Prog",  uGrp, 1f,   0.5f, 180, 46,-55, 20, "0 / 30",  22, TextAlignmentOptions.Right);
-            var starT = TMPRect("Text_Stars", uGrp, 1f,   0.5f, 180, 40,-55,-22, "0 / 90",  18, TextAlignmentOptions.Right);
-            nameT.color = new Color(0.1f,0.05f,0,1); progT.color = nameT.color; starT.color = C_GOLD;
-
-            // ── Locked group ─────────────────────────────────────────────
-            var lGrp = PanelStretch("Locked", card);
-            if (lckSp[i] != null) ImgStretch("Bg", lGrp, Sp(lckSp[i]), Color.white);
-            else                   ImgStretch("Bg", lGrp, null, C_GREY);
-            ImgRect("Icon_Lock", lGrp, 0.5f, 0.5f, 60, 60, -160, 0, Sp("LevelSelect/icon_lock"), Color.white);
-            var hintT = TMPRect("Text_Hint", lGrp, 0.5f, 0.5f, 500, 55, 40, 0,
-                i == 0 ? "" : $"Complete 15 {ModeConfig.ModeNames[i-1]} levels to unlock",
-                16, TextAlignmentOptions.Left);
-            hintT.color = Color.white;
-
-            // Invisible button covering whole card
-            var btn = card.AddComponent<Button>();
-            StyleBtn(btn);
-
-            card.AddComponent<ButtonPressFeedback>();
-            var mUI = card.AddComponent<ModeButtonUI>();
-            Set(mUI,"unlockedGroup",uGrp); Set(mUI,"lockedGroup",lGrp);
-            Set(mUI,"modeNameText", nameT); Set(mUI,"progressText",progT);
-            Set(mUI,"starsText",    starT); Set(mUI,"lockHintText", hintT);
-            Set(mUI,"button",       btn);
-            modeUIs[i] = mUI;
-
-            uGrp.SetActive(i == 0);
-            lGrp.SetActive(i != 0);
-        }
-
-        var ui = root.AddComponent<ModeSelectUI>();
-        Set(ui,"modeButtons", modeUIs);
-        Set(ui,"backButton",  backBtn.GetComponent<Button>());
-        return root;
-    }
-
-    static GameObject BuildLevelSelectScreen(GameObject parent,
-        out LevelSelectUI lvlUI, out LevelButtonUI[] lvlBtns)
-    {
-        var root = PanelStretch("[ Screen_LevelSelect ]", parent);
-        ImgStretch("Bg", root, Sp("Common/bg"), C_DARK);
-
-        var backBtn = Btn("Btn_Back",     root, 0f,1f, 110,110,  70,-70, Sp("ModeSelect/btn_back"), Color.white, "");
-        var ctrlBtn = Btn("Btn_Controls", root, 1f,1f, 200, 60, -115,-70, null, C_BLUE, "Controls");
-
-        // ── Scroll view — starts below banner ───────────────────────────
-        // top padding = 170 to clear HUD + count text
-        var scrollGO = PanelStretchPad("LevelGrid_Scroll", root, 18,18,175,18);
-        scrollGO.AddComponent<RectMask2D>();
-
-        var grid = PanelStretch("LevelGrid_Content", scrollGO);
-        var glg  = grid.AddComponent<GridLayoutGroup>();
-        // 3 columns, bigger cells so they breathe on 1080px canvas
-        glg.cellSize        = new Vector2(285, 285);
-        glg.spacing         = new Vector2(22, 22);
-        glg.startCorner     = GridLayoutGroup.Corner.UpperLeft;
-        glg.startAxis       = GridLayoutGroup.Axis.Horizontal;
-        glg.childAlignment  = TextAnchor.UpperCenter;
-        glg.constraint      = GridLayoutGroup.Constraint.FixedColumnCount;
-        glg.constraintCount = 3;   // ← 3 per row
-        glg.padding         = new RectOffset(10,10,10,10);
-        var csf = grid.AddComponent<ContentSizeFitter>();
-        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        var sr = scrollGO.AddComponent<ScrollRect>();
-        sr.content      = grid.GetComponent<RectTransform>();
-        sr.viewport     = scrollGO.GetComponent<RectTransform>();
-        sr.horizontal   = false; sr.vertical = true;
-        sr.movementType = ScrollRect.MovementType.Elastic;
-
-        // ── 30 level buttons ─────────────────────────────────────────────
-        // Cell is 285×285. Layout (top→bottom):
-        //   Number text: center-ish at y=+30
-        //   3 stars:     bottom strip at y=+30 from bottom edge  → anchorY=0, oy=+45
-        lvlBtns = new LevelButtonUI[30];
-        for (int i = 0; i < 30; i++)
-        {
-            var cell = new GameObject($"LevelBtn_{i+1:D2}");
-            cell.transform.SetParent(grid.transform, false);
-            cell.AddComponent<RectTransform>();
-
-            var bgU = ImgStretch("Bg_Unlocked", cell, Sp("LevelSelect/tile_unlocked"), Color.white);
-            var bgL = ImgStretch("Bg_Locked",   cell, Sp("LevelSelect/tile_locked"),   Color.white);
-            bgL.SetActive(false);
-
-            // Level number — slightly above center
-            var numT = TMPRect("Text_Num", cell, 0.5f,0.5f, 220,80, 0,25, (i+1).ToString(), 48, TextAlignmentOptions.Center);
-            numT.color = new Color(0.1f,0.05f,0,1);
-            numT.fontStyle = FontStyles.Bold;
-
-            // 3 stars — anchored to bottom, raised 45px above bottom edge
-            var stars = new Image[3];
-            float starSize = 44f;
-            float starGap  = 50f;
-            for (int s = 0; s < 3; s++)
-            {
-                float xOff = (s - 1) * starGap;   // -50, 0, +50
-                var sg = ImgRect($"Star_{s}", cell, 0.5f, 0f, starSize, starSize, xOff, 45f,
-                                 Sp("LevelSelect/icon_star"), C_EMPTY);
-                stars[s] = sg.GetComponent<Image>();
-            }
-
-            // Lock icon — centered
-            var lockIcon = ImgRect("Icon_Lock", cell, 0.5f,0.5f, 80,80, 0,0,
-                                   Sp("LevelSelect/icon_lock"), Color.white);
-            lockIcon.SetActive(false);
-
-            var btn = cell.AddComponent<Button>();
-            StyleBtn(btn);
-
-            cell.AddComponent<ButtonPressFeedback>();
-            var lb = cell.AddComponent<LevelButtonUI>();
-            Set(lb,"button",          btn);
-            Set(lb,"levelNumberText", numT);
-            Set(lb,"starImages",      stars);
-            Set(lb,"lockIcon",        lockIcon.GetComponent<Image>());
-            Set(lb,"buttonBg",        bgU.GetComponent<Image>());
-            lvlBtns[i] = lb;
-        }
-
-        // ── Wire LevelSelectUI ───────────────────────────────────────────
-        lvlUI = root.AddComponent<LevelSelectUI>();
-        ConfigureLevelSelect(lvlUI);
-        Set(lvlUI,"levelButtons",   lvlBtns);
-        Set(lvlUI,"backButton",     backBtn.GetComponent<Button>());
-        Set(lvlUI,"controlsButton", ctrlBtn.GetComponent<Button>());
-        return root;
-    }
-
-    [InitializeOnLoadMethod]
-    static void UpdateOpenLegacyLevelSelect()
-    {
-        EditorApplication.delayCall += () =>
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            var ui = Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
-            if (ui != null && ui.gameObject.scene.path == "Assets/Scenes/SampleScene.unity"
-                && ui.transform.Find("LevelCountBadge") == null)
-                UpdateLevelSelect();
-        };
-    }
-
-    [MenuItem("Slidoo/Update Level Select")]
-    static void UpdateLevelSelect()
-    {
-        var ui = Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
-        if (ui == null) return;
-        Undo.RegisterFullObjectHierarchyUndo(ui.gameObject, "Update Level Select");
-        ConfigureLevelSelect(ui);
-        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(ui.gameObject.scene);
-    }
-
-    static void ConfigureLevelSelect(LevelSelectUI ui)
-    {
-        var images = new Image[4];
-        var root = ui.gameObject;
-        for (int i = 0; i < images.Length; i++)
-        {
-            string mode = ModeConfig.ModeNames[i];
-            string tab = "tab_" + mode.ToLowerInvariant();
-            var sprite = Sp("LevelSelect/" + tab, tab + "_0");
-            var image = System.Array.Find(ui.GetComponentsInChildren<Image>(true),
-                candidate => candidate.sprite != null && sprite != null && candidate.sprite.texture == sprite.texture);
-            if (image == null)
-            {
-                var obj = ImgRect("Hud_" + mode, root, .5f,1f, 940,305, 0,-420, sprite, Color.white);
-                Undo.RegisterCreatedObjectUndo(obj, "Add mode HUD");
-                image = obj.GetComponent<Image>();
-                if (i > 0)
-                {
-                    var source = images[0].rectTransform;
-                    var rect = image.rectTransform;
-                    rect.SetParent(source.parent, false);
-                    rect.anchorMin = source.anchorMin;
-                    rect.anchorMax = source.anchorMax;
-                    rect.pivot = source.pivot;
-                    rect.sizeDelta = source.sizeDelta;
-                    rect.anchoredPosition3D = source.anchoredPosition3D;
-                    rect.localScale = source.localScale;
-                    rect.localRotation = source.localRotation;
-                }
-            }
-            images[i] = image;
-            image.sprite = sprite;
-            image.preserveAspect = true;
-            image.gameObject.SetActive(i == 0);
-        }
-        foreach (string oldName in new[] { "Text_Title", "Banner" })
-        {
-            var old = ui.transform.Find(oldName);
-            if (old != null && old != images[0].transform && !images[0].transform.IsChildOf(old))
-                old.gameObject.SetActive(false);
-        }
-        var viewport = (RectTransform)ui.transform.Find("LevelGrid_Scroll");
-        var grid = viewport.GetComponentInChildren<GridLayoutGroup>(true);
-        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        grid.constraintCount = 3;
-        grid.cellSize = new Vector2(285, 285);
-        grid.spacing = new Vector2(22, 22);
-        var content = (RectTransform)grid.transform;
-        content.anchorMin = new Vector2(0, 1);
-        content.anchorMax = Vector2.one;
-        content.pivot = new Vector2(.5f, 1);
-        content.anchoredPosition = Vector2.zero;
-
-        var corners = new Vector3[4];
-        images[0].rectTransform.GetWorldCorners(corners);
-        var parent = (RectTransform)ui.transform;
-        float bottom = parent.InverseTransformPoint(corners[0]).y - parent.rect.yMax;
-        var badge = ui.transform.Find("LevelCountBadge");
-        if (badge == null)
-        {
-            var obj = ImgRect("LevelCountBadge", root, .5f,1f, 300,85, 0,0,
-                Sp("LevelSelect/level_banner", "level_banner_29"), Color.white);
-            Undo.RegisterCreatedObjectUndo(obj, "Add level counter badge");
-            badge = obj.transform;
-        }
-        ((RectTransform)badge).anchoredPosition = new Vector2(0, bottom - 17);
-        var count = badge.Find("Text_LevelCount")?.GetComponent<TextMeshProUGUI>();
-        if (count == null)
-        {
-            count = ui.transform.Find("Text_LevelCount")?.GetComponent<TextMeshProUGUI>();
-            if (count != null) count.transform.SetParent(badge, false);
-            else count = TMPRect("Text_LevelCount", badge.gameObject, .5f,.5f, 245,54, 0,0,
-                "Level 1 / 30", 34, TextAlignmentOptions.Center);
-        }
-        RTRect(count.rectTransform, .5f,.5f, 245,54);
-        count.text = "Level 1 / 30";
-        count.fontSize = 34;
-        count.fontStyle = FontStyles.Bold;
-        viewport.offsetMax = new Vector2(viewport.offsetMax.x, bottom - 68);
-        foreach (var tile in content.GetComponentsInChildren<LevelButtonUI>(true))
-            tile.ApplyTileStyle();
-
-        Set(ui, "modeHudImages", images);
-        Set(ui, "modeTitleText", null);
-        Set(ui, "levelCountText", count);
-    }
-
-    static GameObject BuildGameplayScreen(GameObject parent,
-        out GameplayUI gpUI, out RectTransform boardContainer)
-    {
-        const float HUD = 130f, BOT = 130f;
-
-        var root = PanelStretch("[ Screen_Gameplay ]", parent);
-        ImgStretch("Bg", root, Sp("Common/bg"), C_DARK);
-
-        // ── Top HUD bar ──────────────────────────────────────────────────
-        var hud = TopBar("HUD", root, HUD, C_HUD);
-        var pauseBtn = Btn("Btn_Pause", hud, 0f,0.5f, 90,90, 55,0, null, C_CLEAR, "⏸");
-        var moveT = TMPRect("Text_Moves",hud,0.5f,0.5f,240,55,-100,0,"Moves: 0",24,TextAlignmentOptions.Center);
-        var tmrT  = TMPRect("Text_Timer",hud,0.5f,0.5f,180,55, 110,0,"00:00",   24,TextAlignmentOptions.Center);
-        moveT.color = Color.white; moveT.fontStyle = FontStyles.Bold;
-        tmrT .color = Color.white; tmrT .fontStyle = FontStyles.Bold;
-
-        // ── Board area (between HUD and bottom bar) ───────────────────────
-        var boardArea = PanelStretchPad("BoardArea", root, 0,0,(int)HUD,(int)BOT);
-        ImgStretch("BoardFrame", boardArea, Sp("Gameplay/board_frame"), Color.white);
-        var boardGO = PanelRect("BoardContainer", boardArea, 0.5f,0.5f, 940,940, 0,0);
-        boardContainer = boardGO.GetComponent<RectTransform>();
-        boardArea.AddComponent<PuzzleBoardLayout>().Refresh();
-
-        // ── Bottom bar ───────────────────────────────────────────────────
-        var botBar = BotBar("BottomBar", root, BOT, C_HUD);
-
-        // Preview hold-button
-        var pvGO = new GameObject("Btn_Preview");
-        pvGO.transform.SetParent(botBar.transform, false);
-        var pvRT = pvGO.AddComponent<RectTransform>();
-        pvRT.anchorMin = pvRT.anchorMax = new Vector2(0.5f,0.5f);
-        pvRT.pivot = new Vector2(0.5f,0.5f);
-        pvRT.sizeDelta = new Vector2(300,90);
-        pvRT.anchoredPosition = Vector2.zero;
-        pvGO.AddComponent<Image>().color = C_YELLOW;
-        var pvHold = pvGO.AddComponent<PreviewHoldButton>();
-        var pvLbl  = TMPRect("Label",pvGO,0.5f,0.5f,260,70,0,0,"👁  Preview",24,TextAlignmentOptions.Center);
-        pvLbl.color = new Color(0.1f,0.05f,0,1);
-
-        // ── Preview overlay ──────────────────────────────────────────────
-        var pvPanel = PanelStretch("PreviewPanel", root, null, new Color(0,0,0,0.78f));
-        var pvImgGO = new GameObject("PreviewImage");
-        pvImgGO.transform.SetParent(pvPanel.transform,false);
-        var pvImgRT = pvImgGO.AddComponent<RectTransform>();
-        pvImgRT.anchorMin = pvImgRT.anchorMax = new Vector2(0.5f,0.5f);
-        pvImgRT.pivot = new Vector2(0.5f,0.5f);
-        pvImgRT.sizeDelta = new Vector2(940,940);
-        pvImgRT.anchoredPosition = Vector2.zero;
-        var rawImg = pvImgGO.AddComponent<RawImage>();
-        rawImg.color = Color.white;
-        pvPanel.SetActive(false);
-
-        gpUI = root.AddComponent<GameplayUI>();
-        Set(gpUI,"moveCountText", moveT);
-        Set(gpUI,"timerText",     tmrT);
-        Set(gpUI,"pauseButton",   pauseBtn.GetComponent<Button>());
-        Set(gpUI,"previewButton", pvHold);
-        Set(gpUI,"previewImage",  rawImg);
-        Set(gpUI,"previewPanel",  pvPanel);
-        return root;
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  POPUP BUILDERS
-    // ════════════════════════════════════════════════════════════════════
-
-    static GameObject BuildWinPopup(GameObject parent, out WinPopupUI winUI)
-    {
-        var dim   = Dimmer("[ Popup_Win ]", parent);
-        var panel = PanelRect("Panel",dim,0.5f,0.5f,720,870,0,0,Sp("Win/win_panel"),C_POPUP);
-
-        // 3 Stars at top of panel
-        var stars = new Image[3];
-        float[] sx = { -105f, 0f, 105f };
-        for (int i=0; i<3; i++)
-        {
-            var sg = ImgRect($"Star_{i}",panel,0.5f,1f,100,100,sx[i],-120,Sp("LevelSelect/icon_star"),C_GOLD);
-            stars[i] = sg.GetComponent<Image>();
-        }
-
-        var movesT    = TMPRect("Text_Moves",    panel,0.5f,0.5f,450,60, 0, 180,"0 Moves",    30,TextAlignmentOptions.Center);
-        var timeT     = TMPRect("Text_Time",     panel,0.5f,0.5f,450,50, 0, 110,"00:00",      24,TextAlignmentOptions.Center);
-        var bestMoveT = TMPRect("Text_BestMoves",panel,0.5f,0.5f,350,42, 0,  50,"Best: -",    20,TextAlignmentOptions.Center);
-        var bestTimeT = TMPRect("Text_BestTime", panel,0.5f,0.5f,350,42, 0,   5,"Best: --:--",20,TextAlignmentOptions.Center);
-        movesT.color = Color.white;
-        timeT .color = new Color(0.9f,0.9f,0.9f,1);
-        bestMoveT.color = bestTimeT.color = new Color(0.75f,0.75f,0.75f,1);
-
-        var unlockBanner = PanelRect("UnlockBanner",panel,0.5f,0.5f,560,55,0,-55,null,new Color(0.1f,0.6f,0.1f,0.9f));
-        var unlockTxt    = TMPStretch("Text_Unlock",unlockBanner,"🎉 New Mode Unlocked!",20,TextAlignmentOptions.Center);
-        unlockTxt.color  = Color.white;
-        unlockBanner.SetActive(false);
-
-        var nextBtn   = Btn("Btn_Next",  panel,0.5f,0f,220,80, 115,110,Sp("Win/btn_next"),  Color.white,"");
-        var replayBtn = Btn("Btn_Replay",panel,0.5f,0f,220,80,-115,110,Sp("Win/btn_replay"),Color.white,"");
-        var menuBtn   = Btn("Btn_Menu",  panel,0.5f,0f,160,60,   0, 20,null,C_GREY,"Menu");
-
-        winUI = dim.AddComponent<WinPopupUI>();
-        Set(winUI,"starImages",     stars);
-        Set(winUI,"movesText",      movesT);    Set(winUI,"timeText",      timeT);
-        Set(winUI,"bestMovesText",  bestMoveT); Set(winUI,"bestTimeText",  bestTimeT);
-        Set(winUI,"unlockBanner",   unlockBanner); Set(winUI,"unlockBannerText",unlockTxt);
-        Set(winUI,"nextButton",     nextBtn  .GetComponent<Button>());
-        Set(winUI,"replayButton",   replayBtn.GetComponent<Button>());
-        Set(winUI,"menuButton",     menuBtn  .GetComponent<Button>());
-        return dim;
-    }
-
-    static GameObject BuildPausePopup(GameObject parent)
-    {
-        var dim   = Dimmer("[ Popup_Pause ]", parent);
-        var panel = PanelRect("Panel",dim,0.5f,0.5f,620,650,0,0,Sp("Pause/pause_panel"),C_POPUP);
-
-        var titleT = TMPRect("Text_Title",panel,0.5f,1f,460,70,0,-65,"PAUSED",38,TextAlignmentOptions.Center);
-        titleT.color = Color.white;
-
-        var r = Btn("Btn_Resume", panel,0.5f,0.5f,460,100,0, 110,Sp("Pause/btn_resume"), Color.white,"");
-        var s = Btn("Btn_Restart",panel,0.5f,0.5f,460,100,0,   0,Sp("Pause/btn_restart"),Color.white,"");
-        var m = Btn("Btn_Menu",   panel,0.5f,0.5f,460,100,0,-110,Sp("Pause/btn_menu"),   Color.white,"");
-
-        var ui = dim.AddComponent<PausePopupUI>();
-        Set(ui,"resumeButton", r.GetComponent<Button>());
-        Set(ui,"restartButton",s.GetComponent<Button>());
-        Set(ui,"menuButton",   m.GetComponent<Button>());
-        return dim;
-    }
-
-    static GameObject BuildSettingsPopup(GameObject parent)
-    {
-        var dim   = Dimmer("[ Popup_Settings ]", parent);
-        var panel = PanelRect("Panel",dim,0.5f,0.5f,620,540,0,0,Sp("Settings/settings_panel"),C_POPUP);
-
-        var titleT = TMPRect("Text_Title",panel,0.5f,1f,480,65,0,-60,"SETTINGS",34,TextAlignmentOptions.Center);
-        titleT.color = Color.white;
-
-        TMPRect("Lbl_Sound",panel,0.5f,0.5f,220,50,-120, 70,"Sound",26,TextAlignmentOptions.Left).color = Color.white;
-        var sndToggle = BuildToggle("Toggle_Sound",panel,0.5f,0.5f,110,55, 100, 70);
-
-        TMPRect("Lbl_Music",panel,0.5f,0.5f,220,50,-120,-10,"Music",26,TextAlignmentOptions.Left).color = Color.white;
-        var musToggle = BuildToggle("Toggle_Music",panel,0.5f,0.5f,110,55, 100,-10);
-
-        var closeBtn = Btn("Btn_Close",panel,1f,1f,65,65,-40,-40,Sp("Settings/btn_close"),Color.white,"");
-
-        var ui = dim.AddComponent<SettingsPopupUI>();
-        Set(ui,"soundToggle",sndToggle); Set(ui,"musicToggle",musToggle);
-        ui.ConfigureInputs();
-        Set(ui,"closeButton",closeBtn.GetComponent<Button>());
-        return dim;
-    }
-
-    static GameObject BuildControlSettingsPopup(GameObject parent)
-    {
-        var dim   = Dimmer("[ Popup_ControlSettings ]", parent);
-        var panel = PanelRect("Panel",dim,0.5f,0.5f,660,600,0,0,Sp("ControlSettings/controls_panel"),C_POPUP);
-
-        TMPRect("Text_Title",panel,0.5f,1f,560,65,0,-60,"CONTROL SETTINGS",28,TextAlignmentOptions.Center).color=Color.white;
-
-        var sw = Btn("Btn_Swipe",panel,0.5f,0.5f,520,90,0, 120,null,C_GREEN,"👆  Swipe  (default)");
-        var tp = Btn("Btn_Tap",  panel,0.5f,0.5f,520,90,0,  10,null,C_BLUE, "👇  Tap");
-        var dr = Btn("Btn_Drag", panel,0.5f,0.5f,520,90,0,-100,null,C_GREY, "✋  Drag");
-        var cl = Btn("Btn_Close",panel,1f,1f,65,65,-40,-40,Sp("Settings/btn_close"),Color.white,"");
-
-        var ui = dim.AddComponent<ControlSettingsPopupUI>();
-        Set(ui,"swipeButton",sw.GetComponent<Button>()); Set(ui,"tapButton",tp.GetComponent<Button>());
-        Set(ui,"dragButton", dr.GetComponent<Button>()); Set(ui,"closeButton",cl.GetComponent<Button>());
-        ui.EnsureIndicators();
-        return dim;
-    }
-
-    static GameObject BuildQuitPopup(GameObject parent)
-    {
-        var dim   = Dimmer("[ Popup_Quit ]", parent);
-        var panel = PanelRect("Panel",dim,0.5f,0.5f,640,480,0,0,Sp("Quit/quit_panel"),C_POPUP);
-
-        TMPRect("Text_Title",panel,0.5f,1f,540,65,0,-70,"QUIT GAME?",34,TextAlignmentOptions.Center).color=Color.white;
-        TMPRect("Text_Sub",  panel,0.5f,0.5f,480,50,0,50,"Are you sure you want to quit?",20,TextAlignmentOptions.Center)
-            .color = new Color(0.85f,0.85f,0.85f,1);
-
-        var q = Btn("Btn_Quit",  panel,0.5f,0f,230,90, 125,80,Sp("Quit/btn_quit"),  Color.white,"");
-        var c = Btn("Btn_Cancel",panel,0.5f,0f,230,90,-125,80,Sp("Quit/btn_cancel"),Color.white,"");
-
-        var ui = dim.AddComponent<QuitPopupUI>();
-        Set(ui,"quitButton",  q.GetComponent<Button>());
-        Set(ui,"cancelButton",c.GetComponent<Button>());
-        return dim;
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  AUDIO MANAGER  (child GOs for SFX + Music sources)
-    // ════════════════════════════════════════════════════════════════════
-
-    static void BuildAudioManager(GameObject parent)
-    {
-        var go  = Child("AudioManager", parent);
-        var am  = go.AddComponent<AudioManager>();
-        var sfx = Child("SFX_Source",   go).AddComponent<AudioSource>();
-        var mus = Child("Music_Source", go).AddComponent<AudioSource>();
-        sfx.playOnAwake = false;
-        mus.playOnAwake = false; mus.loop = true;
-        Set(am,"sfxSource",  sfx);
-        Set(am,"musicSource",mus);
-        var bgClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Background/BG_Music.mp3");
-        if (bgClip != null) Set(am, "backgroundMusic", bgClip);
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  CANVAS
-    // ════════════════════════════════════════════════════════════════════
-
-    static GameObject BuildCanvas()
-    {
-        var go = new GameObject("[ CANVAS ]");
-        var cv = go.AddComponent<Canvas>();
-        cv.renderMode  = RenderMode.ScreenSpaceOverlay;
-        cv.sortingOrder = 0;
-
-        var sc = go.AddComponent<CanvasScaler>();
-        sc.uiScaleMode         = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        sc.referenceResolution = new Vector2(1080,1920);
-        sc.matchWidthOrHeight  = 0.5f;
-        go.AddComponent<GraphicRaycaster>();
-
-        if (Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
-        {
-            var es = new GameObject("EventSystem");
-            es.AddComponent<UnityEngine.EventSystems.EventSystem>();
-            es.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
-        }
-        return go;
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  TILE PREFAB
-    // ════════════════════════════════════════════════════════════════════
-
-    static GameObject GetOrCreateTilePrefab()
-    {
-        const string PATH = "Assets/Prefabs/Tile.prefab";
-        var ex = AssetDatabase.LoadAssetAtPath<GameObject>(PATH);
-        if (ex != null) return ex;
-
-        var go = new GameObject("Tile");
-        var rt = go.AddComponent<RectTransform>();
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0,1);
-        var ri = go.AddComponent<RawImage>();
-        ri.color = Color.white; ri.raycastTarget = true;
-        var ol = go.AddComponent<Outline>();
-        ol.effectColor = C_BORDER; ol.effectDistance = new Vector2(2,2);
-        go.AddComponent<Tile>();
-
-        Directory.CreateDirectory("Assets/Prefabs");
-        var pf = PrefabUtility.SaveAsPrefabAsset(go, PATH);
-        Object.DestroyImmediate(go);
-        AssetDatabase.Refresh();
-        return pf;
-    }
-
-    // ════════════════════════════════════════════════════════════════════
-    //  UI PRIMITIVE HELPERS  –  NO Vector4 encoding, NO NaN positions
-    // ════════════════════════════════════════════════════════════════════
-
-    // ── RectTransform setup ───────────────────────────────────────────────
-
-    /// Fill parent (optional padding).
-    static void RTStretch(RectTransform rt, float l=0,float r=0,float t=0,float b=0)
-    {
-        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
-        rt.offsetMin = new Vector2(l,b); rt.offsetMax = new Vector2(-r,-t);
-    }
-
-    /// Fixed size, pivot centered, anchor at (ax,ay), offset by (ox,oy).
-    static void RTRect(RectTransform rt, float ax,float ay,float w,float h,float ox=0,float oy=0)
-    {
-        rt.anchorMin = rt.anchorMax = new Vector2(ax,ay);
-        rt.pivot     = new Vector2(0.5f,0.5f);
-        rt.sizeDelta        = new Vector2(w,h);
-        rt.anchoredPosition = new Vector2(ox,oy);
-    }
-
-    // ── Factories ─────────────────────────────────────────────────────────
-
-    static GameObject Create(string name)                   { return new GameObject(name); }
-    static GameObject Child(string name, GameObject parent) { var g=Create(name); g.transform.SetParent(parent.transform,false); return g; }
-
-    static GameObject PanelStretch(string name, GameObject parent, Sprite sp=null, Color? col=null)
-    {
-        var g = Child(name,parent); RTStretch(g.AddComponent<RectTransform>());
-        if (sp!=null||col.HasValue){ var i=g.AddComponent<Image>(); if(sp!=null){i.sprite=sp;i.type=Image.Type.Simple;} i.color=col??Color.white; i.raycastTarget=false; }
-        return g;
-    }
-
-    static GameObject PanelStretchPad(string name,GameObject parent,int l,int r,int t,int b)
-    {
-        var g=Child(name,parent); RTStretch(g.AddComponent<RectTransform>(),l,r,t,b); return g;
-    }
-
-    static GameObject PanelRect(string name,GameObject parent,float ax,float ay,float w,float h,float ox=0,float oy=0,Sprite sp=null,Color? col=null)
-    {
-        var g=Child(name,parent); RTRect(g.AddComponent<RectTransform>(),ax,ay,w,h,ox,oy);
-        if(sp!=null||col.HasValue){ var i=g.AddComponent<Image>(); if(sp!=null){i.sprite=sp;i.type=Image.Type.Simple;} i.color=col??Color.white; }
-        return g;
-    }
-
-    static GameObject ImgStretch(string name,GameObject parent,Sprite sp,Color col)
-    {
-        var g=Child(name,parent); RTStretch(g.AddComponent<RectTransform>());
-        var i=g.AddComponent<Image>(); i.sprite=sp; i.color=col; i.raycastTarget=false;
-        if(sp!=null) i.type=Image.Type.Simple; return g;
-    }
-
-    static GameObject ImgRect(string name,GameObject parent,float ax,float ay,float w,float h,float ox,float oy,Sprite sp,Color col)
-    {
-        var g=Child(name,parent); RTRect(g.AddComponent<RectTransform>(),ax,ay,w,h,ox,oy);
-        var i=g.AddComponent<Image>(); i.sprite=sp; i.color=col; i.raycastTarget=false;
-        if(sp!=null) i.type=Image.Type.Simple; return g;
-    }
-
-    static GameObject Btn(string name,GameObject parent,float ax,float ay,float w,float h,float ox,float oy,Sprite sp,Color bg,string label)
-    {
-        var g=Child(name,parent); RTRect(g.AddComponent<RectTransform>(),ax,ay,w,h,ox,oy);
-        var i=g.AddComponent<Image>();
-        i.sprite=sp;
-        // If sprite loaded, use Color.white so sprite shows at full brightness.
-        // If sprite is null, use bg color so button is still visible as a colored rect.
-        i.color = (sp!=null) ? Color.white : bg;
-        if(sp!=null) i.type=Image.Type.Simple;
-        var b=g.AddComponent<Button>(); StyleBtn(b);
-        // Label — white text on sprite buttons, dark text on colored buttons
-        if(!string.IsNullOrEmpty(label))
-        {
-            var lt=TMPStretch("Label",g,label,22,TextAlignmentOptions.Center);
-            lt.color = (sp!=null) ? Color.white : new Color(0.1f,0.05f,0,1f);
-        }
-        return g;
-    }
-
-    static TextMeshProUGUI TMPStretch(string name,GameObject parent,string text,float size,TextAlignmentOptions align)
-    {
-        var g=Child(name,parent); RTStretch(g.AddComponent<RectTransform>());
-        var t=g.AddComponent<TextMeshProUGUI>(); t.text=text; t.fontSize=size; t.alignment=align; t.enableWordWrapping=false; return t;
-    }
-
-    static TextMeshProUGUI TMPRect(string name,GameObject parent,float ax,float ay,float w,float h,float ox,float oy,string text,float size,TextAlignmentOptions align)
-    {
-        var g=Child(name,parent); RTRect(g.AddComponent<RectTransform>(),ax,ay,w,h,ox,oy);
-        var t=g.AddComponent<TextMeshProUGUI>(); t.text=text; t.fontSize=size; t.alignment=align; t.enableWordWrapping=false; t.overflowMode=TextOverflowModes.Ellipsis; return t;
-    }
-
-    static GameObject Dimmer(string name,GameObject parent)
-    {
-        var g=Child(name,parent); RTStretch(g.AddComponent<RectTransform>());
-        var i=g.AddComponent<Image>(); i.color=C_DIMMER; i.raycastTarget=true; return g;
-    }
-
-    static GameObject TopBar(string name,GameObject parent,float h,Color col)
-    {
-        var g=Child(name,parent); var rt=g.AddComponent<RectTransform>();
-        rt.anchorMin=new Vector2(0,1); rt.anchorMax=new Vector2(1,1);
-        rt.pivot=new Vector2(0.5f,1f); rt.sizeDelta=new Vector2(0,h); rt.anchoredPosition=Vector2.zero;
-        g.AddComponent<Image>().color=col; return g;
-    }
-
-    static GameObject BotBar(string name,GameObject parent,float h,Color col)
-    {
-        var g=Child(name,parent); var rt=g.AddComponent<RectTransform>();
-        rt.anchorMin=new Vector2(0,0); rt.anchorMax=new Vector2(1,0);
-        rt.pivot=new Vector2(0.5f,0f); rt.sizeDelta=new Vector2(0,h); rt.anchoredPosition=Vector2.zero;
-        g.AddComponent<Image>().color=col; return g;
-    }
-
-    static Toggle BuildToggle(string name,GameObject parent,float ax,float ay,float w,float h,float ox,float oy)
-    {
-        var g=Child(name,parent); RTRect(g.AddComponent<RectTransform>(),ax,ay,w,h,ox,oy);
-        var bg    = ImgStretch("Background",g, null, new Color(0.2f,0.2f,0.2f,1f));
-        var check = ImgStretch("Checkmark", bg,Sp("Settings/toggle_on"),Color.white);
-        var t=g.AddComponent<Toggle>();
-        t.targetGraphic=bg.GetComponent<Image>(); t.graphic=check.GetComponent<Image>(); t.isOn=true; return t;
-    }
-
-    static void StyleBtn(Button b)
-    {
-        var c = ColorBlock.defaultColorBlock;
-        c.normalColor      = Color.white;
-        c.highlightedColor = new Color(0.85f,0.85f,0.85f,1f);
-        c.pressedColor     = new Color(0.70f,0.70f,0.70f,1f);
-        c.selectedColor    = Color.white;
-        c.disabledColor    = new Color(0.5f,0.5f,0.5f,0.5f);
-        c.colorMultiplier  = 1f;
-        c.fadeDuration     = 0.1f;
-        b.colors    = c;
-        b.transition= Selectable.Transition.ColorTint;
-    }
-
-    // ── Force all UI sprites to Sprite (2D and UI) import type ───────────
-    [MenuItem("Slidoo/Fix Sprite Import Types")]
-    public static void FixSpriteImportTypes()
-    {
-        var guids = AssetDatabase.FindAssets("t:Texture2D", new[]{"Assets/UI/Sprites"});
-        int fixed_ = 0;
-        foreach (var guid in guids)
-        {
-            var path = AssetDatabase.GUIDToAssetPath(guid);
-            var imp  = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (imp == null) continue;
-            if (imp.textureType != TextureImporterType.Sprite)
-            {
-                imp.textureType  = TextureImporterType.Sprite;
-                imp.spriteImportMode = SpriteImportMode.Single;
-                imp.SaveAndReimport();
-                fixed_++;
-            }
-        }
-        AssetDatabase.Refresh();
-        Debug.Log($"<color=cyan>[SlidooSceneBuilder] Fixed {fixed_} sprite import types.</color>");
-    }
-
-    static Sprite Sp(string sub, string sliceName = null)
-    {
-        var path = $"Assets/UI/Sprites/{sub}.png";
-        // Auto-fix import type if needed
-        var imp = AssetImporter.GetAtPath(path) as TextureImporter;
-        if (imp != null && imp.textureType != TextureImporterType.Sprite)
-        {
-            imp.textureType = TextureImporterType.Sprite;
-            imp.spriteImportMode = SpriteImportMode.Single;
-            imp.SaveAndReimport();
-        }
-        var sp = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-        if (sliceName != null && imp != null && imp.spriteImportMode == SpriteImportMode.Multiple)
-        {
-            sp = System.Array.Find(AssetDatabase.LoadAllAssetsAtPath(path),
-                asset => asset is Sprite && asset.name == sliceName) as Sprite;
-        }
-        if (sp == null) Debug.LogWarning($"[Builder] Missing sprite: {path}");
-        return sp;
-    }
-
-    // Reflection field setter
-    static void Set(object obj, string field, object value)
-    {
-        var f=obj.GetType().GetField(field,
-            System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
-        if(f!=null) f.SetValue(obj,value);
-        else Debug.LogWarning($"[Builder] Field not found: {obj.GetType().Name}.{field}");
-    }
+	private static readonly Color C_DARK = new Color(0.1f, 0.07f, 0.05f, 0.95f);
+
+	private static readonly Color C_POPUP = new Color(0.15f, 0.1f, 0.06f, 0.97f);
+
+	private static readonly Color C_GREEN = new Color(0.22f, 0.7f, 0.3f, 1f);
+
+	private static readonly Color C_RED = new Color(0.8f, 0.22f, 0.22f, 1f);
+
+	private static readonly Color C_YELLOW = new Color(0.95f, 0.78f, 0.1f, 1f);
+
+	private static readonly Color C_BLUE = new Color(0.18f, 0.46f, 0.8f, 1f);
+
+	private static readonly Color C_GREY = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+	private static readonly Color C_GOLD = new Color(1f, 0.84f, 0f, 1f);
+
+	private static readonly Color C_EMPTY = new Color(0.3f, 0.3f, 0.3f, 1f);
+
+	private static readonly Color C_BORDER = new Color(0.9f, 0.75f, 0.4f, 1f);
+
+	private static readonly Color C_CLEAR = new Color(0f, 0f, 0f, 0f);
+
+	private static readonly Color C_DIMMER = new Color(0f, 0f, 0f, 0.6f);
+
+	private static readonly Color C_HUD = new Color(0f, 0f, 0f, 0.35f);
+
+	[MenuItem("Slidoo/Build Scene %#b")]
+	public static void BuildScene()
+	{
+		FixSpriteImportTypes();
+		GameObject[] array = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None);
+		foreach (GameObject gameObject in array)
+		{
+			if (gameObject.transform.parent == null && gameObject.name != "Main Camera")
+			{
+				UnityEngine.Object.DestroyImmediate(gameObject);
+			}
+		}
+		GameObject parent = Create("[ MANAGERS ]");
+		Child("SaveManager", parent).AddComponent<SaveManager>();
+		BuildAudioManager(parent);
+		Child("ShuffleBag", parent).AddComponent<ShuffleBag>();
+		Child("GameManager", parent).AddComponent<GameManager>();
+		UIManager obj = Child("UIManager", parent).AddComponent<UIManager>();
+		LevelController obj2 = Child("LevelController", parent).AddComponent<LevelController>();
+		BoardManager obj3 = Child("BoardManager", parent).AddComponent<BoardManager>();
+		BackButtonHandler obj4 = Child("BackButtonHandler", parent).AddComponent<BackButtonHandler>();
+		GameObject parent2 = BuildCanvas();
+		ImgStretch("[ Background ]", parent2, Sp("Common/bg"), C_DARK);
+		GameObject parent3 = PanelStretch("[ SCREENS ]", parent2);
+		GameObject value = BuildSplashScreen(parent3);
+		GameObject gameObject2 = BuildMainMenuScreen(parent3);
+		GameObject gameObject3 = BuildModeSelectScreen(parent3);
+		LevelSelectUI lvlUI;
+		LevelButtonUI[] lvlBtns;
+		GameObject gameObject4 = BuildLevelSelectScreen(parent3, out lvlUI, out lvlBtns);
+		GameplayUI gpUI;
+		RectTransform boardContainer;
+		GameObject gameObject5 = BuildGameplayScreen(parent3, out gpUI, out boardContainer);
+		GameObject parent4 = PanelStretch("[ POPUPS ]", parent2);
+		WinPopupUI winUI;
+		GameObject gameObject6 = BuildWinPopup(parent4, out winUI);
+		GameObject gameObject7 = BuildPausePopup(parent4);
+		GameObject gameObject8 = BuildSettingsPopup(parent4);
+		GameObject gameObject9 = BuildControlSettingsPopup(parent4);
+		GameObject gameObject10 = BuildQuitPopup(parent4);
+		gameObject2.SetActive(value: false);
+		gameObject3.SetActive(value: false);
+		gameObject4.SetActive(value: false);
+		gameObject5.SetActive(value: false);
+		gameObject6.SetActive(value: false);
+		gameObject7.SetActive(value: false);
+		gameObject8.SetActive(value: false);
+		gameObject9.SetActive(value: false);
+		gameObject10.SetActive(value: false);
+		Set(obj, "splashScreen", value);
+		Set(obj, "mainMenuScreen", gameObject2);
+		Set(obj, "modeSelectScreen", gameObject3);
+		Set(obj, "levelSelectScreen", gameObject4);
+		Set(obj, "gameplayScreen", gameObject5);
+		Set(obj, "winPopup", gameObject6);
+		Set(obj, "pausePopup", gameObject7);
+		Set(obj, "settingsPopup", gameObject8);
+		Set(obj, "controlSettingsPopup", gameObject9);
+		Set(obj, "quitPopup", gameObject10);
+		Set(obj2, "gameplayUI", gpUI);
+		GameObject orCreateTilePrefab = GetOrCreateTilePrefab();
+		Set(obj3, "boardContainer", boardContainer);
+		Set(obj3, "tilePrefab", orCreateTilePrefab);
+		QuitPopupUI component = gameObject10.GetComponent<QuitPopupUI>();
+		Set(obj4, "quitPopup", component);
+		SlidooInteractionSetup.SetupGameplaySettings();
+		EconomySceneSetup.Setup();
+		EditorSceneManager.MarkAllScenesDirty();
+		Debug.Log("<color=lime>[SlidooSceneBuilder] ✅ Done! Ctrl+S to save. Assign audio clips in AudioManager.</color>");
+	}
+
+	private static GameObject BuildSplashScreen(GameObject parent)
+	{
+		GameObject gameObject = PanelStretch("[ Screen_Splash ]", parent, Sp("Splash/splash_bg"), C_DARK);
+		gameObject.AddComponent<SplashScreenUI>().EnsureLoadingBar();
+		ImgRect("Logo", gameObject, 0.5f, 0.6f, 700f, 240f, 0f, 0f, Sp("Splash/logo"), Color.white);
+		return gameObject;
+	}
+
+	private static GameObject BuildMainMenuScreen(GameObject parent)
+	{
+		GameObject gameObject = PanelStretch("[ Screen_MainMenu ]", parent, Sp("Home/home_bg"), C_DARK);
+		GameObject gameObject2 = Btn("Btn_Settings", gameObject, 1f, 1f, 110f, 110f, -70f, -70f, Sp("Home/btn_settings", "btn_settings_1"), Color.white, "");
+		GameObject gameObject3 = Btn("Btn_Play", gameObject, 0.5f, 0.35f, 520f, 170f, 0f, 0f, Sp("Home/btn_play", "btn_play_1"), Color.white, "");
+		Btn("Btn_Sound", gameObject, 0f, 0f, 110f, 110f, 70f, 70f, Sp("Home/icon_sound", "icon_sound_1"), Color.white, "");
+		GameObject gameObject4 = Btn("Btn_DEBUG_Unlock", gameObject, 1f, 0f, 160f, 50f, -90f, 35f, null, C_RED, "UNLOCK ALL");
+		gameObject4.SetActive(value: false);
+		MainMenuUI obj = gameObject.AddComponent<MainMenuUI>();
+		Set(obj, "playButton", gameObject3.GetComponent<Button>());
+		Set(obj, "settingsButton", gameObject2.GetComponent<Button>());
+		Set(obj, "debugUnlockButton", gameObject4.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static GameObject BuildModeSelectScreen(GameObject parent)
+	{
+		GameObject gameObject = PanelStretch("[ Screen_ModeSelect ]", parent);
+		ImgStretch("Bg", gameObject, Sp("Common/bg"), C_DARK);
+		ImgRect("Header", gameObject, 0.5f, 1f, 700f, 130f, 0f, -80f, Sp("ModeSelect/mode_header"), Color.white);
+		GameObject gameObject2 = Btn("Btn_Back", gameObject, 0f, 1f, 110f, 110f, 70f, -70f, Sp("ModeSelect/btn_back"), Color.white, "");
+		string[] array = new string[4] { "ModeSelect/mode_easy_unlocked", "ModeSelect/mode_medium_unlocked", "ModeSelect/mode_hard_unlocked", "ModeSelect/mode_master_unlocked" };
+		string[] array2 = new string[4] { null, "ModeSelect/mode_medium_locked", "ModeSelect/mode_hard_locked", "ModeSelect/mode_master_locked" };
+		string[] array3 = new string[4] { "Easy  3×3", "Medium  4×4", "Hard  5×5", "Master  6×6" };
+		float[] array4 = new float[4] { -260f, -450f, -640f, -830f };
+		ModeButtonUI[] array5 = new ModeButtonUI[4];
+		for (int i = 0; i < 4; i++)
+		{
+			GameObject gameObject3 = PanelRect($"ModeCard_{i}", gameObject, 0.5f, 1f, 940f, 170f, 0f, array4[i]);
+			GameObject gameObject4 = PanelStretch("Unlocked", gameObject3);
+			ImgStretch("Bg", gameObject4, Sp(array[i]), Color.white);
+			TextMeshProUGUI textMeshProUGUI = TMPRect("Text_Name", gameObject4, 0f, 0.5f, 400f, 55f, 60f, 20f, array3[i], 26f, TextAlignmentOptions.Left);
+			TextMeshProUGUI textMeshProUGUI2 = TMPRect("Text_Prog", gameObject4, 1f, 0.5f, 180f, 46f, -55f, 20f, "0 / 30", 22f, TextAlignmentOptions.Right);
+			TextMeshProUGUI textMeshProUGUI3 = TMPRect("Text_Stars", gameObject4, 1f, 0.5f, 180f, 40f, -55f, -22f, "0 / 90", 18f, TextAlignmentOptions.Right);
+			textMeshProUGUI.color = new Color(0.1f, 0.05f, 0f, 1f);
+			textMeshProUGUI2.color = textMeshProUGUI.color;
+			textMeshProUGUI3.color = C_GOLD;
+			GameObject gameObject5 = PanelStretch("Locked", gameObject3);
+			if (array2[i] != null)
+			{
+				ImgStretch("Bg", gameObject5, Sp(array2[i]), Color.white);
+			}
+			else
+			{
+				ImgStretch("Bg", gameObject5, null, C_GREY);
+			}
+			ImgRect("Icon_Lock", gameObject5, 0.5f, 0.5f, 60f, 60f, -160f, 0f, Sp("LevelSelect/icon_lock"), Color.white);
+			TextMeshProUGUI textMeshProUGUI4 = TMPRect("Text_Hint", gameObject5, 0.5f, 0.5f, 500f, 55f, 40f, 0f, (i == 0) ? "" : ("Complete 15 " + ModeConfig.ModeNames[i - 1] + " levels to unlock"), 16f, TextAlignmentOptions.Left);
+			textMeshProUGUI4.color = Color.white;
+			Button button = gameObject3.AddComponent<Button>();
+			StyleBtn(button);
+			gameObject3.AddComponent<ButtonPressFeedback>();
+			ModeButtonUI modeButtonUI = gameObject3.AddComponent<ModeButtonUI>();
+			Set(modeButtonUI, "unlockedGroup", gameObject4);
+			Set(modeButtonUI, "lockedGroup", gameObject5);
+			Set(modeButtonUI, "modeNameText", textMeshProUGUI);
+			Set(modeButtonUI, "progressText", textMeshProUGUI2);
+			Set(modeButtonUI, "starsText", textMeshProUGUI3);
+			Set(modeButtonUI, "lockHintText", textMeshProUGUI4);
+			Set(modeButtonUI, "button", button);
+			array5[i] = modeButtonUI;
+			gameObject4.SetActive(i == 0);
+			gameObject5.SetActive(i != 0);
+		}
+		ModeSelectUI obj = gameObject.AddComponent<ModeSelectUI>();
+		Set(obj, "modeButtons", array5);
+		Set(obj, "backButton", gameObject2.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static GameObject BuildLevelSelectScreen(GameObject parent, out LevelSelectUI lvlUI, out LevelButtonUI[] lvlBtns)
+	{
+		GameObject gameObject = PanelStretch("[ Screen_LevelSelect ]", parent);
+		ImgStretch("Bg", gameObject, Sp("Common/bg"), C_DARK);
+		GameObject gameObject2 = Btn("Btn_Back", gameObject, 0f, 1f, 110f, 110f, 70f, -70f, Sp("ModeSelect/btn_back"), Color.white, "");
+		GameObject gameObject3 = Btn("Btn_Controls", gameObject, 1f, 1f, 200f, 60f, -115f, -70f, null, C_BLUE, "Controls");
+		GameObject gameObject4 = PanelStretchPad("LevelGrid_Scroll", gameObject, 18, 18, 175, 18);
+		gameObject4.AddComponent<RectMask2D>();
+		GameObject gameObject5 = PanelStretch("LevelGrid_Content", gameObject4);
+		GridLayoutGroup gridLayoutGroup = gameObject5.AddComponent<GridLayoutGroup>();
+		gridLayoutGroup.cellSize = new Vector2(285f, 285f);
+		gridLayoutGroup.spacing = new Vector2(22f, 22f);
+		gridLayoutGroup.startCorner = GridLayoutGroup.Corner.UpperLeft;
+		gridLayoutGroup.startAxis = GridLayoutGroup.Axis.Horizontal;
+		gridLayoutGroup.childAlignment = TextAnchor.UpperCenter;
+		gridLayoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+		gridLayoutGroup.constraintCount = 3;
+		gridLayoutGroup.padding = new RectOffset(10, 10, 10, 10);
+		gameObject5.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+		ScrollRect scrollRect = gameObject4.AddComponent<ScrollRect>();
+		scrollRect.content = gameObject5.GetComponent<RectTransform>();
+		scrollRect.viewport = gameObject4.GetComponent<RectTransform>();
+		scrollRect.horizontal = false;
+		scrollRect.vertical = true;
+		scrollRect.movementType = ScrollRect.MovementType.Elastic;
+		lvlBtns = new LevelButtonUI[30];
+		for (int i = 0; i < 30; i++)
+		{
+			GameObject gameObject6 = new GameObject($"LevelBtn_{i + 1:D2}");
+			gameObject6.transform.SetParent(gameObject5.transform, worldPositionStays: false);
+			gameObject6.AddComponent<RectTransform>();
+			GameObject gameObject7 = ImgStretch("Bg_Unlocked", gameObject6, Sp("LevelSelect/tile_unlocked"), Color.white);
+			ImgStretch("Bg_Locked", gameObject6, Sp("LevelSelect/tile_locked"), Color.white).SetActive(value: false);
+			TextMeshProUGUI textMeshProUGUI = TMPRect("Text_Num", gameObject6, 0.5f, 0.5f, 220f, 80f, 0f, 25f, (i + 1).ToString(), 48f, TextAlignmentOptions.Center);
+			textMeshProUGUI.color = new Color(0.1f, 0.05f, 0f, 1f);
+			textMeshProUGUI.fontStyle = FontStyles.Bold;
+			Image[] array = new Image[3];
+			float num = 44f;
+			float num2 = 50f;
+			for (int j = 0; j < 3; j++)
+			{
+				float ox = (float)(j - 1) * num2;
+				GameObject gameObject8 = ImgRect($"Star_{j}", gameObject6, 0.5f, 0f, num, num, ox, 45f, Sp("LevelSelect/icon_star"), C_EMPTY);
+				array[j] = gameObject8.GetComponent<Image>();
+			}
+			GameObject gameObject9 = ImgRect("Icon_Lock", gameObject6, 0.5f, 0.5f, 80f, 80f, 0f, 0f, Sp("LevelSelect/icon_lock"), Color.white);
+			gameObject9.SetActive(value: false);
+			Button button = gameObject6.AddComponent<Button>();
+			StyleBtn(button);
+			gameObject6.AddComponent<ButtonPressFeedback>();
+			LevelButtonUI levelButtonUI = gameObject6.AddComponent<LevelButtonUI>();
+			Set(levelButtonUI, "button", button);
+			Set(levelButtonUI, "levelNumberText", textMeshProUGUI);
+			Set(levelButtonUI, "starImages", array);
+			Set(levelButtonUI, "lockIcon", gameObject9.GetComponent<Image>());
+			Set(levelButtonUI, "buttonBg", gameObject7.GetComponent<Image>());
+			lvlBtns[i] = levelButtonUI;
+		}
+		lvlUI = gameObject.AddComponent<LevelSelectUI>();
+		ConfigureLevelSelect(lvlUI);
+		Set(lvlUI, "levelButtons", lvlBtns);
+		Set(lvlUI, "backButton", gameObject2.GetComponent<Button>());
+		Set(lvlUI, "controlsButton", gameObject3.GetComponent<Button>());
+		return gameObject;
+	}
+
+	[InitializeOnLoadMethod]
+	private static void UpdateOpenLegacyLevelSelect()
+	{
+		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, (EditorApplication.CallbackFunction)delegate
+		{
+			if (!EditorApplication.isPlayingOrWillChangePlaymode)
+			{
+				LevelSelectUI levelSelectUI = UnityEngine.Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
+				if (levelSelectUI != null && levelSelectUI.gameObject.scene.path == "Assets/Scenes/SampleScene.unity" && levelSelectUI.transform.Find("LevelCountBadge") == null)
+				{
+					UpdateLevelSelect();
+				}
+			}
+		});
+	}
+
+	[MenuItem("Slidoo/Update Level Select")]
+	private static void UpdateLevelSelect()
+	{
+		LevelSelectUI levelSelectUI = UnityEngine.Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
+		if (!(levelSelectUI == null))
+		{
+			Undo.RegisterFullObjectHierarchyUndo(levelSelectUI.gameObject, "Update Level Select");
+			ConfigureLevelSelect(levelSelectUI);
+			EditorSceneManager.MarkSceneDirty(levelSelectUI.gameObject.scene);
+		}
+	}
+
+	private static void ConfigureLevelSelect(LevelSelectUI ui)
+	{
+		Image[] array = new Image[4];
+		GameObject gameObject = ui.gameObject;
+		for (int i = 0; i < array.Length; i++)
+		{
+			string text = ModeConfig.ModeNames[i];
+			string text2 = "tab_" + text.ToLowerInvariant();
+			Sprite sprite = Sp("LevelSelect/" + text2, text2 + "_0");
+			Image image = Array.Find(ui.GetComponentsInChildren<Image>(includeInactive: true), (Image candidate) => candidate.sprite != null && sprite != null && candidate.sprite.texture == sprite.texture);
+			if (image == null)
+			{
+				GameObject gameObject2 = ImgRect("Hud_" + text, gameObject, 0.5f, 1f, 940f, 305f, 0f, -420f, sprite, Color.white);
+				Undo.RegisterCreatedObjectUndo(gameObject2, "Add mode HUD");
+				image = gameObject2.GetComponent<Image>();
+				if (i > 0)
+				{
+					RectTransform rectTransform = array[0].rectTransform;
+					RectTransform rectTransform2 = image.rectTransform;
+					rectTransform2.SetParent(rectTransform.parent, worldPositionStays: false);
+					rectTransform2.anchorMin = rectTransform.anchorMin;
+					rectTransform2.anchorMax = rectTransform.anchorMax;
+					rectTransform2.pivot = rectTransform.pivot;
+					rectTransform2.sizeDelta = rectTransform.sizeDelta;
+					rectTransform2.anchoredPosition3D = rectTransform.anchoredPosition3D;
+					rectTransform2.localScale = rectTransform.localScale;
+					rectTransform2.localRotation = rectTransform.localRotation;
+				}
+			}
+			array[i] = image;
+			image.sprite = sprite;
+			image.preserveAspect = true;
+			image.gameObject.SetActive(i == 0);
+		}
+		string[] array2 = new string[2] { "Text_Title", "Banner" };
+		foreach (string n in array2)
+		{
+			Transform transform = ui.transform.Find(n);
+			if (transform != null && transform != array[0].transform && !array[0].transform.IsChildOf(transform))
+			{
+				transform.gameObject.SetActive(value: false);
+			}
+		}
+		RectTransform rectTransform3 = (RectTransform)ui.transform.Find("LevelGrid_Scroll");
+		GridLayoutGroup componentInChildren = rectTransform3.GetComponentInChildren<GridLayoutGroup>(includeInactive: true);
+		componentInChildren.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+		componentInChildren.constraintCount = 3;
+		componentInChildren.cellSize = new Vector2(285f, 285f);
+		componentInChildren.spacing = new Vector2(22f, 22f);
+		RectTransform obj = (RectTransform)componentInChildren.transform;
+		obj.anchorMin = new Vector2(0f, 1f);
+		obj.anchorMax = Vector2.one;
+		obj.pivot = new Vector2(0.5f, 1f);
+		obj.anchoredPosition = Vector2.zero;
+		Vector3[] array3 = new Vector3[4];
+		array[0].rectTransform.GetWorldCorners(array3);
+		RectTransform rectTransform4 = (RectTransform)ui.transform;
+		float num2 = rectTransform4.InverseTransformPoint(array3[0]).y - rectTransform4.rect.yMax;
+		Transform transform2 = ui.transform.Find("LevelCountBadge");
+		if (transform2 == null)
+		{
+			GameObject gameObject3 = ImgRect("LevelCountBadge", gameObject, 0.5f, 1f, 300f, 85f, 0f, 0f, Sp("LevelSelect/level_banner", "level_banner_29"), Color.white);
+			Undo.RegisterCreatedObjectUndo(gameObject3, "Add level counter badge");
+			transform2 = gameObject3.transform;
+		}
+		((RectTransform)transform2).anchoredPosition = new Vector2(0f, num2 - 17f);
+		TextMeshProUGUI textMeshProUGUI = transform2.Find("Text_LevelCount")?.GetComponent<TextMeshProUGUI>();
+		if (textMeshProUGUI == null)
+		{
+			textMeshProUGUI = ui.transform.Find("Text_LevelCount")?.GetComponent<TextMeshProUGUI>();
+			if (textMeshProUGUI != null)
+			{
+				textMeshProUGUI.transform.SetParent(transform2, worldPositionStays: false);
+			}
+			else
+			{
+				textMeshProUGUI = TMPRect("Text_LevelCount", transform2.gameObject, 0.5f, 0.5f, 245f, 54f, 0f, 0f, "Level 1 / 30", 34f, TextAlignmentOptions.Center);
+			}
+		}
+		RTRect(textMeshProUGUI.rectTransform, 0.5f, 0.5f, 245f, 54f);
+		textMeshProUGUI.text = "Level 1 / 30";
+		textMeshProUGUI.fontSize = 34f;
+		textMeshProUGUI.fontStyle = FontStyles.Bold;
+		rectTransform3.offsetMax = new Vector2(rectTransform3.offsetMax.x, num2 - 68f);
+		LevelButtonUI[] componentsInChildren = obj.GetComponentsInChildren<LevelButtonUI>(includeInactive: true);
+		for (int num = 0; num < componentsInChildren.Length; num++)
+		{
+			componentsInChildren[num].ApplyTileStyle();
+		}
+		Set(ui, "modeHudImages", array);
+		Set(ui, "modeTitleText", null);
+		Set(ui, "levelCountText", textMeshProUGUI);
+	}
+
+	private static GameObject BuildGameplayScreen(GameObject parent, out GameplayUI gpUI, out RectTransform boardContainer)
+	{
+		GameObject gameObject = PanelStretch("[ Screen_Gameplay ]", parent);
+		ImgStretch("Bg", gameObject, Sp("Common/bg"), C_DARK);
+		GameObject parent2 = TopBar("HUD", gameObject, 130f, C_HUD);
+		GameObject gameObject2 = Btn("Btn_Pause", parent2, 0f, 0.5f, 90f, 90f, 55f, 0f, null, C_CLEAR, "⏸");
+		TextMeshProUGUI textMeshProUGUI = TMPRect("Text_Moves", parent2, 0.5f, 0.5f, 240f, 55f, -100f, 0f, "Moves: 0", 24f, TextAlignmentOptions.Center);
+		TextMeshProUGUI textMeshProUGUI2 = TMPRect("Text_Timer", parent2, 0.5f, 0.5f, 180f, 55f, 110f, 0f, "00:00", 24f, TextAlignmentOptions.Center);
+		textMeshProUGUI.color = Color.white;
+		textMeshProUGUI.fontStyle = FontStyles.Bold;
+		textMeshProUGUI2.color = Color.white;
+		textMeshProUGUI2.fontStyle = FontStyles.Bold;
+		GameObject gameObject3 = PanelStretchPad("BoardArea", gameObject, 0, 0, 130, 130);
+		ImgStretch("BoardFrame", gameObject3, Sp("Gameplay/board_frame"), Color.white);
+		GameObject gameObject4 = PanelRect("BoardContainer", gameObject3, 0.5f, 0.5f, 940f, 940f);
+		boardContainer = gameObject4.GetComponent<RectTransform>();
+		gameObject3.AddComponent<PuzzleBoardLayout>().Refresh();
+		GameObject gameObject5 = BotBar("BottomBar", gameObject, 130f, C_HUD);
+		GameObject gameObject6 = new GameObject("Btn_Preview");
+		gameObject6.transform.SetParent(gameObject5.transform, worldPositionStays: false);
+		RectTransform rectTransform = gameObject6.AddComponent<RectTransform>();
+		Vector2 anchorMin = (rectTransform.anchorMax = new Vector2(0.5f, 0.5f));
+		rectTransform.anchorMin = anchorMin;
+		rectTransform.pivot = new Vector2(0.5f, 0.5f);
+		rectTransform.sizeDelta = new Vector2(300f, 90f);
+		rectTransform.anchoredPosition = Vector2.zero;
+		gameObject6.AddComponent<Image>().color = C_YELLOW;
+		PreviewHoldButton value = gameObject6.AddComponent<PreviewHoldButton>();
+		TMPRect("Label", gameObject6, 0.5f, 0.5f, 260f, 70f, 0f, 0f, "\ud83d\udc41  Preview", 24f, TextAlignmentOptions.Center).color = new Color(0.1f, 0.05f, 0f, 1f);
+		GameObject gameObject7 = PanelStretch("PreviewPanel", gameObject, null, new Color(0f, 0f, 0f, 0.78f));
+		GameObject gameObject8 = new GameObject("PreviewImage");
+		gameObject8.transform.SetParent(gameObject7.transform, worldPositionStays: false);
+		RectTransform rectTransform2 = gameObject8.AddComponent<RectTransform>();
+		anchorMin = (rectTransform2.anchorMax = new Vector2(0.5f, 0.5f));
+		rectTransform2.anchorMin = anchorMin;
+		rectTransform2.pivot = new Vector2(0.5f, 0.5f);
+		rectTransform2.sizeDelta = new Vector2(940f, 940f);
+		rectTransform2.anchoredPosition = Vector2.zero;
+		RawImage rawImage = gameObject8.AddComponent<RawImage>();
+		rawImage.color = Color.white;
+		gameObject7.SetActive(value: false);
+		gpUI = gameObject.AddComponent<GameplayUI>();
+		Set(gpUI, "moveCountText", textMeshProUGUI);
+		Set(gpUI, "timerText", textMeshProUGUI2);
+		Set(gpUI, "pauseButton", gameObject2.GetComponent<Button>());
+		Set(gpUI, "previewButton", value);
+		Set(gpUI, "previewImage", rawImage);
+		Set(gpUI, "previewPanel", gameObject7);
+		return gameObject;
+	}
+
+	private static GameObject BuildWinPopup(GameObject parent, out WinPopupUI winUI)
+	{
+		GameObject gameObject = Dimmer("[ Popup_Win ]", parent);
+		GameObject parent2 = PanelRect("Panel", gameObject, 0.5f, 0.5f, 720f, 870f, 0f, 0f, Sp("Win/win_panel"), C_POPUP);
+		Image[] array = new Image[3];
+		float[] array2 = new float[3] { -105f, 0f, 105f };
+		for (int i = 0; i < 3; i++)
+		{
+			GameObject gameObject2 = ImgRect($"Star_{i}", parent2, 0.5f, 1f, 100f, 100f, array2[i], -120f, Sp("LevelSelect/icon_star"), C_GOLD);
+			array[i] = gameObject2.GetComponent<Image>();
+		}
+		TextMeshProUGUI textMeshProUGUI = TMPRect("Text_Moves", parent2, 0.5f, 0.5f, 450f, 60f, 0f, 180f, "0 Moves", 30f, TextAlignmentOptions.Center);
+		TextMeshProUGUI textMeshProUGUI2 = TMPRect("Text_Time", parent2, 0.5f, 0.5f, 450f, 50f, 0f, 110f, "00:00", 24f, TextAlignmentOptions.Center);
+		TextMeshProUGUI textMeshProUGUI3 = TMPRect("Text_BestMoves", parent2, 0.5f, 0.5f, 350f, 42f, 0f, 50f, "Best: -", 20f, TextAlignmentOptions.Center);
+		TextMeshProUGUI textMeshProUGUI4 = TMPRect("Text_BestTime", parent2, 0.5f, 0.5f, 350f, 42f, 0f, 5f, "Best: --:--", 20f, TextAlignmentOptions.Center);
+		textMeshProUGUI.color = Color.white;
+		textMeshProUGUI2.color = new Color(0.9f, 0.9f, 0.9f, 1f);
+		Color color = (textMeshProUGUI4.color = new Color(0.75f, 0.75f, 0.75f, 1f));
+		textMeshProUGUI3.color = color;
+		GameObject gameObject3 = PanelRect("UnlockBanner", parent2, 0.5f, 0.5f, 560f, 55f, 0f, -55f, null, new Color(0.1f, 0.6f, 0.1f, 0.9f));
+		TextMeshProUGUI textMeshProUGUI5 = TMPStretch("Text_Unlock", gameObject3, "\ud83c\udf89 New Mode Unlocked!", 20f, TextAlignmentOptions.Center);
+		textMeshProUGUI5.color = Color.white;
+		gameObject3.SetActive(value: false);
+		GameObject gameObject4 = Btn("Btn_Next", parent2, 0.5f, 0f, 220f, 80f, 115f, 110f, Sp("Win/btn_next"), Color.white, "");
+		GameObject gameObject5 = Btn("Btn_Replay", parent2, 0.5f, 0f, 220f, 80f, -115f, 110f, Sp("Win/btn_replay"), Color.white, "");
+		GameObject gameObject6 = Btn("Btn_Menu", parent2, 0.5f, 0f, 160f, 60f, 0f, 20f, null, C_GREY, "Menu");
+		winUI = gameObject.AddComponent<WinPopupUI>();
+		Set(winUI, "starImages", array);
+		Set(winUI, "movesText", textMeshProUGUI);
+		Set(winUI, "timeText", textMeshProUGUI2);
+		Set(winUI, "bestMovesText", textMeshProUGUI3);
+		Set(winUI, "bestTimeText", textMeshProUGUI4);
+		Set(winUI, "unlockBanner", gameObject3);
+		Set(winUI, "unlockBannerText", textMeshProUGUI5);
+		Set(winUI, "nextButton", gameObject4.GetComponent<Button>());
+		Set(winUI, "replayButton", gameObject5.GetComponent<Button>());
+		Set(winUI, "menuButton", gameObject6.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static GameObject BuildPausePopup(GameObject parent)
+	{
+		GameObject gameObject = Dimmer("[ Popup_Pause ]", parent);
+		GameObject parent2 = PanelRect("Panel", gameObject, 0.5f, 0.5f, 620f, 650f, 0f, 0f, Sp("Pause/pause_panel"), C_POPUP);
+		TMPRect("Text_Title", parent2, 0.5f, 1f, 460f, 70f, 0f, -65f, "PAUSED", 38f, TextAlignmentOptions.Center).color = Color.white;
+		GameObject gameObject2 = Btn("Btn_Resume", parent2, 0.5f, 0.5f, 460f, 100f, 0f, 110f, Sp("Pause/btn_resume"), Color.white, "");
+		GameObject gameObject3 = Btn("Btn_Restart", parent2, 0.5f, 0.5f, 460f, 100f, 0f, 0f, Sp("Pause/btn_restart"), Color.white, "");
+		GameObject gameObject4 = Btn("Btn_Menu", parent2, 0.5f, 0.5f, 460f, 100f, 0f, -110f, Sp("Pause/btn_menu"), Color.white, "");
+		PausePopupUI obj = gameObject.AddComponent<PausePopupUI>();
+		Set(obj, "resumeButton", gameObject2.GetComponent<Button>());
+		Set(obj, "restartButton", gameObject3.GetComponent<Button>());
+		Set(obj, "menuButton", gameObject4.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static GameObject BuildSettingsPopup(GameObject parent)
+	{
+		GameObject gameObject = Dimmer("[ Popup_Settings ]", parent);
+		GameObject parent2 = PanelRect("Panel", gameObject, 0.5f, 0.5f, 620f, 540f, 0f, 0f, Sp("Settings/settings_panel"), C_POPUP);
+		TMPRect("Text_Title", parent2, 0.5f, 1f, 480f, 65f, 0f, -60f, "SETTINGS", 34f, TextAlignmentOptions.Center).color = Color.white;
+		TMPRect("Lbl_Sound", parent2, 0.5f, 0.5f, 220f, 50f, -120f, 70f, "Sound", 26f, TextAlignmentOptions.Left).color = Color.white;
+		Toggle value = BuildToggle("Toggle_Sound", parent2, 0.5f, 0.5f, 110f, 55f, 100f, 70f);
+		TMPRect("Lbl_Music", parent2, 0.5f, 0.5f, 220f, 50f, -120f, -10f, "Music", 26f, TextAlignmentOptions.Left).color = Color.white;
+		Toggle value2 = BuildToggle("Toggle_Music", parent2, 0.5f, 0.5f, 110f, 55f, 100f, -10f);
+		GameObject gameObject2 = Btn("Btn_Close", parent2, 1f, 1f, 65f, 65f, -40f, -40f, Sp("Settings/btn_close"), Color.white, "");
+		SettingsPopupUI settingsPopupUI = gameObject.AddComponent<SettingsPopupUI>();
+		Set(settingsPopupUI, "soundToggle", value);
+		Set(settingsPopupUI, "musicToggle", value2);
+		settingsPopupUI.ConfigureInputs();
+		Set(settingsPopupUI, "closeButton", gameObject2.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static GameObject BuildControlSettingsPopup(GameObject parent)
+	{
+		GameObject gameObject = Dimmer("[ Popup_ControlSettings ]", parent);
+		GameObject parent2 = PanelRect("Panel", gameObject, 0.5f, 0.5f, 660f, 600f, 0f, 0f, Sp("ControlSettings/controls_panel"), C_POPUP);
+		TMPRect("Text_Title", parent2, 0.5f, 1f, 560f, 65f, 0f, -60f, "CONTROL SETTINGS", 28f, TextAlignmentOptions.Center).color = Color.white;
+		GameObject gameObject2 = Btn("Btn_Swipe", parent2, 0.5f, 0.5f, 520f, 90f, 0f, 120f, null, C_GREEN, "\ud83d\udc46  Swipe  (default)");
+		GameObject gameObject3 = Btn("Btn_Tap", parent2, 0.5f, 0.5f, 520f, 90f, 0f, 10f, null, C_BLUE, "\ud83d\udc47  Tap");
+		GameObject gameObject4 = Btn("Btn_Drag", parent2, 0.5f, 0.5f, 520f, 90f, 0f, -100f, null, C_GREY, "✋  Drag");
+		GameObject gameObject5 = Btn("Btn_Close", parent2, 1f, 1f, 65f, 65f, -40f, -40f, Sp("Settings/btn_close"), Color.white, "");
+		ControlSettingsPopupUI controlSettingsPopupUI = gameObject.AddComponent<ControlSettingsPopupUI>();
+		Set(controlSettingsPopupUI, "swipeButton", gameObject2.GetComponent<Button>());
+		Set(controlSettingsPopupUI, "tapButton", gameObject3.GetComponent<Button>());
+		Set(controlSettingsPopupUI, "dragButton", gameObject4.GetComponent<Button>());
+		Set(controlSettingsPopupUI, "closeButton", gameObject5.GetComponent<Button>());
+		controlSettingsPopupUI.EnsureIndicators();
+		return gameObject;
+	}
+
+	private static GameObject BuildQuitPopup(GameObject parent)
+	{
+		GameObject gameObject = Dimmer("[ Popup_Quit ]", parent);
+		GameObject parent2 = PanelRect("Panel", gameObject, 0.5f, 0.5f, 640f, 480f, 0f, 0f, Sp("Quit/quit_panel"), C_POPUP);
+		TMPRect("Text_Title", parent2, 0.5f, 1f, 540f, 65f, 0f, -70f, "QUIT GAME?", 34f, TextAlignmentOptions.Center).color = Color.white;
+		TMPRect("Text_Sub", parent2, 0.5f, 0.5f, 480f, 50f, 0f, 50f, "Are you sure you want to quit?", 20f, TextAlignmentOptions.Center).color = new Color(0.85f, 0.85f, 0.85f, 1f);
+		GameObject gameObject2 = Btn("Btn_Quit", parent2, 0.5f, 0f, 230f, 90f, 125f, 80f, Sp("Quit/btn_quit"), Color.white, "");
+		GameObject gameObject3 = Btn("Btn_Cancel", parent2, 0.5f, 0f, 230f, 90f, -125f, 80f, Sp("Quit/btn_cancel"), Color.white, "");
+		QuitPopupUI obj = gameObject.AddComponent<QuitPopupUI>();
+		Set(obj, "quitButton", gameObject2.GetComponent<Button>());
+		Set(obj, "cancelButton", gameObject3.GetComponent<Button>());
+		return gameObject;
+	}
+
+	private static void BuildAudioManager(GameObject parent)
+	{
+		GameObject gameObject = Child("AudioManager", parent);
+		AudioManager obj = gameObject.AddComponent<AudioManager>();
+		AudioSource audioSource = Child("SFX_Source", gameObject).AddComponent<AudioSource>();
+		AudioSource audioSource2 = Child("Music_Source", gameObject).AddComponent<AudioSource>();
+		audioSource.playOnAwake = false;
+		audioSource2.playOnAwake = false;
+		audioSource2.loop = true;
+		Set(obj, "sfxSource", audioSource);
+		Set(obj, "musicSource", audioSource2);
+		AudioClip audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Background/BG_Music.mp3");
+		if (audioClip != null)
+		{
+			Set(obj, "backgroundMusic", audioClip);
+		}
+	}
+
+	private static GameObject BuildCanvas()
+	{
+		GameObject gameObject = new GameObject("[ CANVAS ]");
+		Canvas canvas = gameObject.AddComponent<Canvas>();
+		canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+		canvas.sortingOrder = 0;
+		CanvasScaler canvasScaler = gameObject.AddComponent<CanvasScaler>();
+		canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+		canvasScaler.referenceResolution = new Vector2(1080f, 1920f);
+		canvasScaler.matchWidthOrHeight = 0.5f;
+		gameObject.AddComponent<GraphicRaycaster>();
+		if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() == null)
+		{
+			GameObject gameObject2 = new GameObject("EventSystem");
+			gameObject2.AddComponent<EventSystem>();
+			gameObject2.AddComponent<StandaloneInputModule>();
+		}
+		return gameObject;
+	}
+
+	private static GameObject GetOrCreateTilePrefab()
+	{
+		GameObject gameObject = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Tile.prefab");
+		if (gameObject != null)
+		{
+			return gameObject;
+		}
+		GameObject gameObject2 = new GameObject("Tile");
+		RectTransform rectTransform = gameObject2.AddComponent<RectTransform>();
+		Vector2 vector = (rectTransform.pivot = new Vector2(0f, 1f));
+		Vector2 anchorMin = (rectTransform.anchorMax = vector);
+		rectTransform.anchorMin = anchorMin;
+		RawImage rawImage = gameObject2.AddComponent<RawImage>();
+		rawImage.color = Color.white;
+		rawImage.raycastTarget = true;
+		Outline outline = gameObject2.AddComponent<Outline>();
+		outline.effectColor = C_BORDER;
+		outline.effectDistance = new Vector2(2f, 2f);
+		gameObject2.AddComponent<Tile>();
+		Directory.CreateDirectory("Assets/Prefabs");
+		GameObject result = PrefabUtility.SaveAsPrefabAsset(gameObject2, "Assets/Prefabs/Tile.prefab");
+		UnityEngine.Object.DestroyImmediate(gameObject2);
+		AssetDatabase.Refresh();
+		return result;
+	}
+
+	private static void RTStretch(RectTransform rt, float l = 0f, float r = 0f, float t = 0f, float b = 0f)
+	{
+		rt.anchorMin = Vector2.zero;
+		rt.anchorMax = Vector2.one;
+		rt.offsetMin = new Vector2(l, b);
+		rt.offsetMax = new Vector2(0f - r, 0f - t);
+	}
+
+	private static void RTRect(RectTransform rt, float ax, float ay, float w, float h, float ox = 0f, float oy = 0f)
+	{
+		Vector2 anchorMin = (rt.anchorMax = new Vector2(ax, ay));
+		rt.anchorMin = anchorMin;
+		rt.pivot = new Vector2(0.5f, 0.5f);
+		rt.sizeDelta = new Vector2(w, h);
+		rt.anchoredPosition = new Vector2(ox, oy);
+	}
+
+	private static GameObject Create(string name)
+	{
+		return new GameObject(name);
+	}
+
+	private static GameObject Child(string name, GameObject parent)
+	{
+		GameObject gameObject = Create(name);
+		gameObject.transform.SetParent(parent.transform, worldPositionStays: false);
+		return gameObject;
+	}
+
+	private static GameObject PanelStretch(string name, GameObject parent, Sprite sp = null, Color? col = null)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTStretch(gameObject.AddComponent<RectTransform>());
+		if (sp != null || col.HasValue)
+		{
+			Image image = gameObject.AddComponent<Image>();
+			if (sp != null)
+			{
+				image.sprite = sp;
+				image.type = Image.Type.Simple;
+			}
+			image.color = col ?? Color.white;
+			image.raycastTarget = false;
+		}
+		return gameObject;
+	}
+
+	private static GameObject PanelStretchPad(string name, GameObject parent, int l, int r, int t, int b)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTStretch(gameObject.AddComponent<RectTransform>(), l, r, t, b);
+		return gameObject;
+	}
+
+	private static GameObject PanelRect(string name, GameObject parent, float ax, float ay, float w, float h, float ox = 0f, float oy = 0f, Sprite sp = null, Color? col = null)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTRect(gameObject.AddComponent<RectTransform>(), ax, ay, w, h, ox, oy);
+		if (sp != null || col.HasValue)
+		{
+			Image image = gameObject.AddComponent<Image>();
+			if (sp != null)
+			{
+				image.sprite = sp;
+				image.type = Image.Type.Simple;
+			}
+			image.color = col ?? Color.white;
+		}
+		return gameObject;
+	}
+
+	private static GameObject ImgStretch(string name, GameObject parent, Sprite sp, Color col)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTStretch(gameObject.AddComponent<RectTransform>());
+		Image image = gameObject.AddComponent<Image>();
+		image.sprite = sp;
+		image.color = col;
+		image.raycastTarget = false;
+		if (sp != null)
+		{
+			image.type = Image.Type.Simple;
+		}
+		return gameObject;
+	}
+
+	private static GameObject ImgRect(string name, GameObject parent, float ax, float ay, float w, float h, float ox, float oy, Sprite sp, Color col)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTRect(gameObject.AddComponent<RectTransform>(), ax, ay, w, h, ox, oy);
+		Image image = gameObject.AddComponent<Image>();
+		image.sprite = sp;
+		image.color = col;
+		image.raycastTarget = false;
+		if (sp != null)
+		{
+			image.type = Image.Type.Simple;
+		}
+		return gameObject;
+	}
+
+	private static GameObject Btn(string name, GameObject parent, float ax, float ay, float w, float h, float ox, float oy, Sprite sp, Color bg, string label)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTRect(gameObject.AddComponent<RectTransform>(), ax, ay, w, h, ox, oy);
+		Image image = gameObject.AddComponent<Image>();
+		image.sprite = sp;
+		image.color = ((sp != null) ? Color.white : bg);
+		if (sp != null)
+		{
+			image.type = Image.Type.Simple;
+		}
+		StyleBtn(gameObject.AddComponent<Button>());
+		if (!string.IsNullOrEmpty(label))
+		{
+			TMPStretch("Label", gameObject, label, 22f, TextAlignmentOptions.Center).color = ((sp != null) ? Color.white : new Color(0.1f, 0.05f, 0f, 1f));
+		}
+		return gameObject;
+	}
+
+	private static TextMeshProUGUI TMPStretch(string name, GameObject parent, string text, float size, TextAlignmentOptions align)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTStretch(gameObject.AddComponent<RectTransform>());
+		TextMeshProUGUI textMeshProUGUI = gameObject.AddComponent<TextMeshProUGUI>();
+		textMeshProUGUI.text = text;
+		textMeshProUGUI.fontSize = size;
+		textMeshProUGUI.alignment = align;
+		textMeshProUGUI.enableWordWrapping = false;
+		return textMeshProUGUI;
+	}
+
+	private static TextMeshProUGUI TMPRect(string name, GameObject parent, float ax, float ay, float w, float h, float ox, float oy, string text, float size, TextAlignmentOptions align)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTRect(gameObject.AddComponent<RectTransform>(), ax, ay, w, h, ox, oy);
+		TextMeshProUGUI textMeshProUGUI = gameObject.AddComponent<TextMeshProUGUI>();
+		textMeshProUGUI.text = text;
+		textMeshProUGUI.fontSize = size;
+		textMeshProUGUI.alignment = align;
+		textMeshProUGUI.enableWordWrapping = false;
+		textMeshProUGUI.overflowMode = TextOverflowModes.Ellipsis;
+		return textMeshProUGUI;
+	}
+
+	private static GameObject Dimmer(string name, GameObject parent)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTStretch(gameObject.AddComponent<RectTransform>());
+		Image image = gameObject.AddComponent<Image>();
+		image.color = C_DIMMER;
+		image.raycastTarget = true;
+		return gameObject;
+	}
+
+	private static GameObject TopBar(string name, GameObject parent, float h, Color col)
+	{
+		GameObject gameObject = Child(name, parent);
+		RectTransform rectTransform = gameObject.AddComponent<RectTransform>();
+		rectTransform.anchorMin = new Vector2(0f, 1f);
+		rectTransform.anchorMax = new Vector2(1f, 1f);
+		rectTransform.pivot = new Vector2(0.5f, 1f);
+		rectTransform.sizeDelta = new Vector2(0f, h);
+		rectTransform.anchoredPosition = Vector2.zero;
+		gameObject.AddComponent<Image>().color = col;
+		return gameObject;
+	}
+
+	private static GameObject BotBar(string name, GameObject parent, float h, Color col)
+	{
+		GameObject gameObject = Child(name, parent);
+		RectTransform rectTransform = gameObject.AddComponent<RectTransform>();
+		rectTransform.anchorMin = new Vector2(0f, 0f);
+		rectTransform.anchorMax = new Vector2(1f, 0f);
+		rectTransform.pivot = new Vector2(0.5f, 0f);
+		rectTransform.sizeDelta = new Vector2(0f, h);
+		rectTransform.anchoredPosition = Vector2.zero;
+		gameObject.AddComponent<Image>().color = col;
+		return gameObject;
+	}
+
+	private static Toggle BuildToggle(string name, GameObject parent, float ax, float ay, float w, float h, float ox, float oy)
+	{
+		GameObject gameObject = Child(name, parent);
+		RTRect(gameObject.AddComponent<RectTransform>(), ax, ay, w, h, ox, oy);
+		GameObject gameObject2 = ImgStretch("Background", gameObject, null, new Color(0.2f, 0.2f, 0.2f, 1f));
+		GameObject gameObject3 = ImgStretch("Checkmark", gameObject2, Sp("Settings/toggle_on"), Color.white);
+		Toggle toggle = gameObject.AddComponent<Toggle>();
+		toggle.targetGraphic = gameObject2.GetComponent<Image>();
+		toggle.graphic = gameObject3.GetComponent<Image>();
+		toggle.isOn = true;
+		return toggle;
+	}
+
+	private static void StyleBtn(Button b)
+	{
+		ColorBlock defaultColorBlock = ColorBlock.defaultColorBlock;
+		defaultColorBlock.normalColor = Color.white;
+		defaultColorBlock.highlightedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+		defaultColorBlock.pressedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
+		defaultColorBlock.selectedColor = Color.white;
+		defaultColorBlock.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+		defaultColorBlock.colorMultiplier = 1f;
+		defaultColorBlock.fadeDuration = 0.1f;
+		b.colors = defaultColorBlock;
+		b.transition = Selectable.Transition.ColorTint;
+	}
+
+	[MenuItem("Slidoo/Fix Sprite Import Types")]
+	public static void FixSpriteImportTypes()
+	{
+		string[] array = AssetDatabase.FindAssets("t:Texture2D", new string[1] { "Assets/UI/Sprites" });
+		int num = 0;
+		string[] array2 = array;
+		for (int i = 0; i < array2.Length; i++)
+		{
+			TextureImporter textureImporter = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(array2[i])) as TextureImporter;
+			if (!(textureImporter == null) && textureImporter.textureType != TextureImporterType.Sprite)
+			{
+				textureImporter.textureType = TextureImporterType.Sprite;
+				textureImporter.spriteImportMode = SpriteImportMode.Single;
+				textureImporter.SaveAndReimport();
+				num++;
+			}
+		}
+		AssetDatabase.Refresh();
+		Debug.Log($"<color=cyan>[SlidooSceneBuilder] Fixed {num} sprite import types.</color>");
+	}
+
+	private static Sprite Sp(string sub, string sliceName = null)
+	{
+		string text = "Assets/UI/Sprites/" + sub + ".png";
+		TextureImporter textureImporter = AssetImporter.GetAtPath(text) as TextureImporter;
+		if (textureImporter != null && textureImporter.textureType != TextureImporterType.Sprite)
+		{
+			textureImporter.textureType = TextureImporterType.Sprite;
+			textureImporter.spriteImportMode = SpriteImportMode.Single;
+			textureImporter.SaveAndReimport();
+		}
+		Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(text);
+		if (sliceName != null && textureImporter != null && textureImporter.spriteImportMode == SpriteImportMode.Multiple)
+		{
+			sprite = Array.Find(AssetDatabase.LoadAllAssetsAtPath(text), (UnityEngine.Object asset) => asset is Sprite && asset.name == sliceName) as Sprite;
+		}
+		if (sprite == null)
+		{
+			Debug.LogWarning("[Builder] Missing sprite: " + text);
+		}
+		return sprite;
+	}
+
+	private static void Set(object obj, string field, object value)
+	{
+		FieldInfo field2 = obj.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic);
+		if (field2 != null)
+		{
+			field2.SetValue(obj, value);
+		}
+		else
+		{
+			Debug.LogWarning("[Builder] Field not found: " + obj.GetType().Name + "." + field);
+		}
+	}
 }
-#endif

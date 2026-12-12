@@ -106,7 +106,7 @@ static class ChallengeChecks
             Check(ChallengeRules.RecordPlay(s,config,day),"First play grants streak");
             Check(!ChallengeRules.RecordPlay(s,config,day),"Duplicate play does not grant streak");
         }
-        Check(s.coins-start==135 && s.gems==1,"Seven-day streak coins and gem");
+        Check(s.coins-start==135,"Seven-day streak coin rewards");
         ChallengeRules.RecordPlay(s,config,"2026-12-05");Check(s.challenges.streakLength==1,"Missed day resets streak");
         Check(!ChallengeRules.RecordPlay(s,config,"2026-12-04"),"Backward clock cannot replay streak");
         s=Fresh();s.challenges.dailyIds=new[]{0,3,7};s.challenges.weeklyIds=new[]{0,5,7,8,9};
@@ -119,9 +119,9 @@ static class ChallengeChecks
         Check(s.coins==coins,"Daily rewards cannot pay twice");
         for(int i=0;i<13;i++)s.challenges.weekly.values[i]=100;
         ChallengeRules.RecordPuzzle(s,config,0,0,0,true);
-        Check(s.challenges.weeklyChest && s.gems==2,"Weekly chest grants gems");
+        Check(s.challenges.weeklyChest,"Weekly chest granted");
         Check(s.economy.undoStock+s.economy.previewStock+s.economy.hintStock+s.economy.swapStock+s.economy.fixStock==3,"Weekly two powerups");
-        int gems=s.gems;ChallengeRules.RecordPuzzle(s,config,0,0,0,true);Check(s.gems==gems,"Weekly chest idempotent");
+        coins=s.coins;ChallengeRules.RecordPuzzle(s,config,0,0,0,true);Check(s.coins==coins,"Weekly chest idempotent");
         ChallengeRules.Refresh(s,"2026-11-30");Check(!s.challenges.weeklyChest && s.challenges.weekly.values.All(x=>x==0),"Monday resets weekly progress");
         return checks;
     }

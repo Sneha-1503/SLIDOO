@@ -3,58 +3,66 @@ using UnityEngine;
 
 namespace Slidoo
 {
-    /// <summary>
-    /// Guarantees every puzzle image appears once before any repeat.
-    /// Uses a Fisher-Yates shuffled list that refills when exhausted.
-    /// Images must live in Resources/Puzzles/ named puzzle_01 … puzzle_30.
-    /// </summary>
-    public class ShuffleBag : MonoBehaviour
-    {
-        public static ShuffleBag Instance { get; private set; }
+	public class ShuffleBag : MonoBehaviour
+	{
+		private readonly List<int> _bag = new List<int>();
 
-        private readonly List<int> _bag = new List<int>();
-        private int _cursor = 0;
+		private int _cursor;
 
-        private void Awake()
-        {
-            if (Instance != null) { Destroy(gameObject); return; }
-            Instance = this;
-            Refill();
-        }
+		public static ShuffleBag Instance { get; private set; }
 
-        // ── Public API ───────────────────────────────────────────────────────────
+		private void Awake()
+		{
+			if (Instance != null)
+			{
+				Object.Destroy(base.gameObject);
+				return;
+			}
+			Instance = this;
+			Refill();
+		}
 
-        /// <summary>Returns the next Texture2D from the bag. Never returns null
-        /// unless the Resources folder is empty.</summary>
-        public Texture2D NextImage()
-        {
-            int idx = NextIndex();
-            string path = $"Puzzles/puzzle_{idx + 1:D2}";
-            Texture2D tex = Resources.Load<Texture2D>(path);
-            if (tex == null)
-                Debug.LogWarning($"[ShuffleBag] Missing image at Resources/{path}");
-            return tex;
-        }
+		public Texture2D NextImage()
+		{
+			int num = NextIndex();
+			string text = $"Puzzles/puzzle_{num + 1:D2}";
+			Texture2D texture2D = Resources.Load<Texture2D>(text);
+			if (texture2D == null)
+			{
+				Debug.LogWarning("[ShuffleBag] Missing image at Resources/" + text);
+			}
+			return texture2D;
+		}
 
-        // ── Internals ────────────────────────────────────────────────────────────
+		private int NextIndex()
+		{
+			if (_cursor >= _bag.Count)
+			{
+				Refill();
+			}
+			return _bag[_cursor++];
+		}
 
-        private int NextIndex()
-        {
-            if (_cursor >= _bag.Count) Refill();
-            return _bag[_cursor++];
-        }
-
-        private void Refill()
-        {
-            _bag.Clear();
-            for (int i = 0; i < ModeConfig.ImagePoolSize; i++) _bag.Add(i);
-            for (int i = _bag.Count - 1; i > 0; i--)
-            {
-                int j = Random.Range(0, i + 1);
-                (_bag[i], _bag[j]) = (_bag[j], _bag[i]);
-            }
-            _cursor = 0;
-        }
-    }
+		private void Refill()
+		{
+			_bag.Clear();
+			for (int i = 0; i < 30; i++)
+			{
+				_bag.Add(i);
+			}
+			for (int num = _bag.Count - 1; num > 0; num--)
+			{
+				int num2 = Random.Range(0, num + 1);
+				List<int> bag = _bag;
+				int index = num;
+				List<int> bag2 = _bag;
+				int index2 = num2;
+				int num3 = _bag[num2];
+				int num4 = _bag[num];
+				int num5 = (bag[index] = num3);
+				num5 = (bag2[index2] = num4);
+			}
+			_cursor = 0;
+		}
+	}
 }
-

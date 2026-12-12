@@ -66,3 +66,9 @@ crashlytics-build.properties
 [Aa]ssets/[Ss]treamingAssets/aa/*
 
 output/SLIDOO-Generated-Assets.zip
+
+/RecoveryEvidence/
+
+!Tests/**/*.csproj
+Tests/**/bin/
+Tests/**/obj/

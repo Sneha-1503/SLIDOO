@@ -78,9 +78,9 @@ class Program
         s = Fresh(); s.coins = 0;
         Check(!EconomyRules.BuyPowerup(s, config, Powerup.Hint) && s.economy.hintStock == 0, "Insufficient balance");
         Check(!EconomyRules.BuyOrEquip(s, config, true, 0), "Unaffordable frame");
-        s.coins = 1000;
-        Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 500, "Buy frame");
-        Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 500, "Owned frame no second charge");
+        s.coins = 10000;
+        Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 5000, "Buy frame");
+        Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 5000, "Owned frame no second charge");
         Check(EconomyRules.BuyOrEquip(s, config, true, -1) && s.economy.equippedFrame == -1, "Restore default");
         Check(!EconomyRules.BuyOrEquip(s, config, false, 2), "Invalid cosmetic index");
         Check(!EconomyRules.ClaimReward(s, CoinReward.DailyChallenge, "2026-11-27"), "Superseded generic challenge reward blocked");

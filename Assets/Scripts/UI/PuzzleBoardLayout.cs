@@ -1,103 +1,211 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace Slidoo
 {
-    [ExecuteAlways]
-    public class PuzzleBoardLayout : MonoBehaviour
-    {
-        [SerializeField] private RectTransform frame;
-        [SerializeField] private RectTransform board;
-        [SerializeField, Range(.5f, .95f)] private float boardFraction = .79f;
-        [SerializeField, Min(0)] private float outerPadding = 12f;
-        [SerializeField] private Vector2 boardOffset;
-        [Header("Available screen area")]
-        [SerializeField, Range(0, .4f)] private float topReservedFraction = .25f;
-        [SerializeField, Range(0, .4f)] private float bottomReservedFraction = .12f;
-        [SerializeField, Range(0, .15f)] private float sideMarginFraction = .025f;
-        [Header("Gameplay HUD spacing")]
-        [SerializeField] private bool reserveHudSpace = true;
-        [SerializeField, Range(.28f, .4f)] private float hudTopReserve = .34f;
-        [SerializeField, Range(.18f, .3f)] private float hudBottomReserve = .23f;
-        [Header("Tablet layout")]
-        [SerializeField] private bool expandBoardOnTablets = true;
-        [SerializeField, Range(.6f, .9f)] private float tabletAspectThreshold = .65f;
-        [SerializeField, Range(.2f, .34f)] private float tabletTopReserve = .265f;
-        [SerializeField, Range(.8f, .91f)] private float tabletLevelHeight = .855f;
-        [SerializeField, Range(.5f, 1f)] private float levelBannerScale = .85f;
-        [SerializeField, Range(0f, .04f)] private float levelBannerRaise = .018f;
+	[ExecuteAlways]
+	public class PuzzleBoardLayout : MonoBehaviour
+	{
+		[SerializeField]
+		private RectTransform frame;
 
-        private void OnEnable() => Refresh();
-        private void LateUpdate() => Refresh();
+		[SerializeField]
+		private RectTransform board;
 
-        public void Refresh()
-        {
-            if (frame == null) frame = transform.Find("BoardFrame") as RectTransform;
-            if (board == null) board = transform.Find("BoardContainer") as RectTransform;
-            if (frame == null || board == null) return;
-            // Reserve a proportion of the screen rather than fixed canvas units.
-            // Fixed offsets left very little board height on shorter devices.
-            var areaRect = (RectTransform)transform;
-            float bottom = reserveHudSpace ? Mathf.Max(bottomReservedFraction, hudBottomReserve) : bottomReservedFraction;
-            float top = reserveHudSpace ? Mathf.Max(topReservedFraction, hudTopReserve) : topReservedFraction;
-            var root = transform.parent as RectTransform;
-            bool tablet = expandBoardOnTablets && root != null && root.rect.height > 0
-                && root.rect.width / root.rect.height >= tabletAspectThreshold;
-            if (tablet && reserveHudSpace) top = Mathf.Max(topReservedFraction, tabletTopReserve);
-            areaRect.anchorMin = new Vector2(sideMarginFraction, bottom);
-            areaRect.anchorMax = new Vector2(1 - sideMarginFraction, 1 - top);
-            areaRect.offsetMin = Vector2.zero;
-            areaRect.offsetMax = Vector2.zero;
-            var area = areaRect.rect;
-            float size = Mathf.Max(0, Mathf.Min(area.width, area.height) - outerPadding * 2);
-            SetSquare(frame, size, Vector2.zero);
-            SetSquare(board, size * boardFraction, boardOffset * size);
-            var image = frame.GetComponent<Image>();
-            if (image != null) image.preserveAspect = true;
-            if (reserveHudSpace) LayoutHud(top, bottom, tablet);
-        }
+		[SerializeField]
+		private RectTransform boardBase;
 
-        private void LayoutHud(float top, float bottom, bool tablet)
-        {
-            var root = transform.parent as RectTransform;
-            if (root == null) return;
-            foreach (var rect in root.GetComponentsInChildren<RectTransform>(true))
-            {
-                float y, height;
-                bool status = false;
-                if (rect.name == "level_no")
-                {
-                    y = (tablet ? tabletLevelHeight : 1 - top + .045f) + levelBannerRaise;
-                    height = .06f;
-                    rect.localScale = Vector3.one * levelBannerScale;
-                }
-                else if (rect.name == "ChallengeStatus") { y = bottom - .035f; height = .055f; status = true; }
-                else if (rect.name == "PowerupStatus") { y = bottom - .095f; height = .05f; status = true; }
-                else continue;
-                // Use gameplay coordinates even when the level banner is nested under HUD.
-                rect.position = root.TransformPoint(new Vector3(root.rect.center.x, root.rect.yMin + root.rect.height * y, 0));
-                if (!status) continue;
-                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, root.rect.width * .86f);
-                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, root.rect.height * height);
-                var text = rect.GetComponent<TMP_Text>();
-                if (text == null) continue;
-                text.alignment = TextAlignmentOptions.Center;
-                text.textWrappingMode = TextWrappingModes.Normal;
-                text.enableAutoSizing = true;
-                text.fontSizeMin = 16;
-                text.fontSizeMax = 30;
-                text.overflowMode = TextOverflowModes.Ellipsis;
-                text.raycastTarget = false;
-            }
-        }
+		[SerializeField]
+		[Range(0.5f, 0.95f)]
+		private float boardFraction = 0.79f;
 
-        private static void SetSquare(RectTransform rect, float size, Vector2 offset)
-        {
-            rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
-            rect.pivot = new Vector2(.5f, .5f);
-            rect.sizeDelta = new Vector2(size, size);
-            rect.anchoredPosition = offset;
-        }
-    }
+		[SerializeField]
+		[Min(0f)]
+		private float outerPadding = 12f;
+
+		[SerializeField]
+		private Vector2 boardOffset;
+
+		[Header("Available screen area")]
+		[SerializeField]
+		[Range(0f, 0.4f)]
+		private float topReservedFraction = 0.25f;
+
+		[SerializeField]
+		[Range(0f, 0.4f)]
+		private float bottomReservedFraction = 0.12f;
+
+		[SerializeField]
+		[Range(0f, 0.15f)]
+		private float sideMarginFraction = 0.025f;
+
+		[Header("Gameplay HUD spacing")]
+		[SerializeField]
+		private bool reserveHudSpace = true;
+
+		[SerializeField]
+		[Range(0.28f, 0.4f)]
+		private float hudTopReserve = 0.34f;
+
+		[SerializeField]
+		[Range(0.18f, 0.3f)]
+		private float hudBottomReserve = 0.23f;
+
+		[Header("Tablet layout")]
+		[SerializeField]
+		private bool expandBoardOnTablets = true;
+
+		[SerializeField]
+		[Range(0.6f, 0.9f)]
+		private float tabletAspectThreshold = 0.65f;
+
+		[SerializeField]
+		[Range(0.2f, 0.34f)]
+		private float tabletTopReserve = 0.265f;
+
+		[SerializeField]
+		[Range(0.8f, 0.91f)]
+		private float tabletLevelHeight = 0.855f;
+
+		[SerializeField]
+		[Range(0.5f, 1f)]
+		private float levelBannerScale = 0.85f;
+
+		[SerializeField]
+		[Range(0f, 0.04f)]
+		private float levelBannerRaise = 0.018f;
+
+		private void OnEnable()
+		{
+			Refresh();
+		}
+
+		private void LateUpdate()
+		{
+			Refresh();
+		}
+
+		public void Refresh()
+		{
+			if (frame == null)
+			{
+				frame = base.transform.Find("BoardFrame") as RectTransform;
+			}
+			if (board == null)
+			{
+				board = base.transform.Find("BoardContainer") as RectTransform;
+			}
+			if (frame == null || board == null)
+			{
+				return;
+			}
+			if (boardBase == null)
+			{
+				boardBase = base.transform.Find("base") as RectTransform;
+			}
+			if (boardBase != null)
+			{
+				if (boardBase.parent == board.parent && boardBase.GetSiblingIndex() > board.GetSiblingIndex())
+				{
+					boardBase.SetSiblingIndex(board.GetSiblingIndex());
+				}
+				Graphic component = boardBase.GetComponent<Graphic>();
+				if (component != null)
+				{
+					component.raycastTarget = false;
+				}
+			}
+			RectTransform obj = (RectTransform)base.transform;
+			float num = (reserveHudSpace ? Mathf.Max(bottomReservedFraction, hudBottomReserve) : bottomReservedFraction);
+			float num2 = (reserveHudSpace ? Mathf.Max(topReservedFraction, hudTopReserve) : topReservedFraction);
+			RectTransform rectTransform = base.transform.parent as RectTransform;
+			bool flag = expandBoardOnTablets && rectTransform != null && rectTransform.rect.height > 0f && rectTransform.rect.width / rectTransform.rect.height >= tabletAspectThreshold;
+			if (flag && reserveHudSpace)
+			{
+				num2 = Mathf.Max(topReservedFraction, tabletTopReserve);
+			}
+			obj.anchorMin = new Vector2(sideMarginFraction, num);
+			obj.anchorMax = new Vector2(1f - sideMarginFraction, 1f - num2);
+			obj.offsetMin = Vector2.zero;
+			obj.offsetMax = Vector2.zero;
+			Rect rect = obj.rect;
+			float num3 = Mathf.Max(0f, Mathf.Min(rect.width, rect.height) - outerPadding * 2f);
+			SetSquare(frame, num3, Vector2.zero);
+			SetSquare(board, num3 * boardFraction, boardOffset * num3);
+			Image component2 = frame.GetComponent<Image>();
+			if (component2 != null)
+			{
+				component2.preserveAspect = true;
+			}
+			if (reserveHudSpace)
+			{
+				LayoutHud(num2, num, flag);
+			}
+		}
+
+		private void LayoutHud(float top, float bottom, bool tablet)
+		{
+			RectTransform rectTransform = base.transform.parent as RectTransform;
+			if (rectTransform == null)
+			{
+				return;
+			}
+			RectTransform[] componentsInChildren = rectTransform.GetComponentsInChildren<RectTransform>(includeInactive: true);
+			foreach (RectTransform rectTransform2 in componentsInChildren)
+			{
+				bool flag = false;
+				float num;
+				float num2;
+				if (rectTransform2.name == "level_no")
+				{
+					num = (tablet ? tabletLevelHeight : (1f - top + 0.045f)) + levelBannerRaise;
+					num2 = 0.06f;
+					rectTransform2.localScale = Vector3.one * levelBannerScale;
+				}
+				else if (rectTransform2.name == "ChallengeStatus")
+				{
+					num = bottom - 0.035f;
+					num2 = 0.055f;
+					flag = true;
+				}
+				else
+				{
+					if (!(rectTransform2.name == "PowerupStatus"))
+					{
+						continue;
+					}
+					num = bottom - 0.095f;
+					num2 = 0.05f;
+					flag = true;
+				}
+				rectTransform2.position = rectTransform.TransformPoint(new Vector3(rectTransform.rect.center.x, rectTransform.rect.yMin + rectTransform.rect.height * num, 0f));
+				if (flag)
+				{
+					rectTransform2.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rectTransform.rect.width * 0.86f);
+					rectTransform2.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, rectTransform.rect.height * num2);
+					TMP_Text component = rectTransform2.GetComponent<TMP_Text>();
+					if (!(component == null))
+					{
+						component.alignment = TextAlignmentOptions.Center;
+						component.textWrappingMode = TextWrappingModes.Normal;
+						component.enableAutoSizing = true;
+						component.fontSizeMin = 16f;
+						component.fontSizeMax = 30f;
+						component.overflowMode = TextOverflowModes.Ellipsis;
+						component.raycastTarget = false;
+					}
+				}
+			}
+		}
+
+		private static void SetSquare(RectTransform rect, float size, Vector2 offset)
+		{
+			Vector2 anchorMin = (rect.anchorMax = new Vector2(0.5f, 0.5f));
+			rect.anchorMin = anchorMin;
+			rect.pivot = new Vector2(0.5f, 0.5f);
+			rect.sizeDelta = new Vector2(size, size);
+			rect.anchoredPosition = offset;
+		}
+	}
 }
