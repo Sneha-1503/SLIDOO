@@ -33,7 +33,8 @@ class Program
         Check(save.IsPristine, "Fresh installation is eligible for cloud restore");
         save.BindAuthenticatedAccount("alice");
         Check(save.IsPristine, "Fresh guest migration remains eligible for restore");
-        save.Transact(s => { s.coins = 777; s.modes[0].levels[0].stars = 3; return true; });
+        save.Transact(s => { s.coins = 727; s.modes[0].levels[0].stars = 3; return true; });
+        Check(save.Data.coins == 777, "First puzzle grants 50 coins at save time");
         Check(!save.IsPristine, "Local progress is authoritative after changes");
         save.Transact(s => { s.profile.customName = "Sneha"; s.profile.avatarIndex = 2; return true; });
         save.BindAuthenticatedAccount("bob");
@@ -120,6 +121,27 @@ class Program
         save.Data.economy.day="2099-01-01";save.Data.economy.freeUndoUsed=2;
         int preserved=save.Data.coins;save.RefreshDaily();
         Check(save.Data.economy.day=="2026-12-12" && save.Data.economy.freeUndoUsed==2 && save.Data.coins==preserved,"Legacy future dates recover without extra rewards");
+        PlayerPrefs.Values.Clear();
+        save = Fresh();
+        int start = save.Data.coins;
+        save.Transact(s => { s.modes[0].levels[0].stars = 1; return false; });
+        Check(save.Data.coins == start && save.Data.rewardedAchievements.Count == 0, "Rejected changes pay nothing");
+        var old = JsonUtility.FromJson<GameSaveData>(save.ExportJson());
+        old.rewardedAchievements = null;
+        old.challenges.bestStreakDays = 7;
+        Check(save.RestoreCloudJson(JsonUtility.ToJson(old)) && save.Data.coins == start + 150, "Legacy streak earns once on restore");
+        save = Fresh();
+        Check(save.Data.coins == start + 150, "Reopening preserves paid keys");
+        save.Transact(s => {
+            foreach (var mode in s.modes) foreach (var level in mode.levels) level.stars = 3;
+            s.challenges.bestStreakDays = 30;
+            s.challenges.firstWins = new bool[13];
+            for (int i = 0; i < 13; i += 4) s.challenges.firstWins[i] = true;
+            return true;
+        });
+        Check(save.Data.coins == start + 2350 && save.Data.rewardedAchievements.Count == 14, "All 14 rewards stack exactly once");
+        save.SaveData();
+        Check(save.RestoreCloudJson(save.ExportJson()) && Fresh().Data.coins == start + 2350, "Save and cloud round trip cannot duplicate payouts");
         Console.WriteLine($"Passed {checks} account/cloud-save checks (in-memory PlayerPrefs and JSON adapters; no Firebase network).");
     }
 }
@@ -127,6 +149,12 @@ class Program
 // Headless adapters; the production SaveManager and sync state machine above are compiled unchanged.
 namespace UnityEngine
 {
+    public class ScriptableObject { }
+    public class CreateAssetMenuAttribute : Attribute { public string menuName; }
+    public class TooltipAttribute : Attribute { public TooltipAttribute(string text) { } }
+    public class HideInInspector : Attribute { }
+    public class RangeAttribute : Attribute { public RangeAttribute(int min, int max) { } }
+    public static class Resources { public static T Load<T>(string name) where T : new() => new T(); }
     public class Object { public static void Destroy(object obj) { } }
     public class SerializeField : Attribute { }
     public class MinAttribute : Attribute { public MinAttribute(float value) { } }

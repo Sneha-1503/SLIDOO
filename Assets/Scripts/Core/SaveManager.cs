@@ -98,6 +98,8 @@ namespace Slidoo
 			NotifySaved();
 		}
 
+		private PlayGamesConfig achievementConfig;
+
 		private void Awake()
 		{
 			if (Instance != null)
@@ -106,6 +108,7 @@ namespace Slidoo
 				return;
 			}
 			Instance = this;
+			achievementConfig = Resources.Load<PlayGamesConfig>("PlayGamesConfig");
 			ActiveAccountId = PlayerPrefs.GetString(ACTIVE_ACCOUNT_KEY, "");
 			bool num = !PlayerPrefs.HasKey(SAVE_KEY);
 			LoadData();
@@ -138,7 +141,6 @@ namespace Slidoo
 					WorldMetaRules.Normalize(Data);
 					if (PlayerPrefs.GetString(SAVE_KEY + "_pristine", "") == json)
 						PlayerPrefs.SetString(SAVE_KEY + "_pristine", JsonUtility.ToJson(Data));
-					return;
 				}
 				catch
 				{
@@ -146,6 +148,9 @@ namespace Slidoo
 					Data = new GameSaveData();
 					return;
 				}
+				// Upgrade existing profiles once, even if the daily calendar is offline.
+				if (achievementConfig != null) Transact(achievementConfig.GrantEarnedRewards);
+				return;
 			}
 			Data = new GameSaveData();
 		}
@@ -245,6 +250,7 @@ namespace Slidoo
 				{
 					ChallengeRules.Refresh(gameSaveData, Today);
 				}
+				achievementConfig?.GrantEarnedRewards(gameSaveData);
 				PlayerPrefs.SetString(SAVE_KEY + "_before_cloud", ExportJson());
 				PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(gameSaveData));
 				PlayerPrefs.Save();
@@ -343,6 +349,7 @@ namespace Slidoo
 			}
 			try
 			{
+				achievementConfig?.GrantEarnedRewards(gameSaveData);
 				string value = JsonUtility.ToJson(gameSaveData);
 				PlayerPrefs.SetString(SAVE_KEY, value);
 				PlayerPrefs.Save();
@@ -465,6 +472,7 @@ namespace Slidoo
 		public void SaveData()
 		{
 			WorldMetaRules.Normalize(Data);
+			achievementConfig?.GrantEarnedRewards(Data);
 			PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(Data));
 			PlayerPrefs.Save();
 			NotifySaved();

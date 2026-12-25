@@ -619,7 +619,11 @@ namespace Slidoo
 						bool flag = num5 >= achievement2.target;
 						if (achievementProgressLabels[j] != null)
 						{
-							achievementProgressLabels[j].text = (flag ? "Unlocked" : $"{num5} / {achievement2.target}");
+							var progress = achievementProgressLabels[j];
+							var amount = progress.transform.parent.Find("RewardCoins")?.GetComponent<TMP_Text>();
+							if (amount) amount.text = "+" + achievement2.RewardCoins;
+							progress.text = flag ? "Unlocked" : $"{num5} / {achievement2.target}";
+							if (!amount && flag) progress.text = $"+{achievement2.RewardCoins} coins";
 						}
 						if (achievementCards != null && j < achievementCards.Length && achievementCards[j] != null)
 						{

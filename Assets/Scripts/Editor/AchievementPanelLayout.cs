@@ -100,6 +100,32 @@ internal static class AchievementPanelLayout
         EditorUtility.SetDirty(ui);
     }
 
+    static void AddRewardLabels(PlayerProfileUI ui)
+    {
+        var config = Resources.Load<PlayGamesConfig>("PlayGamesConfig");
+        if (!config || config.achievements == null) return;
+        var coin = Art("Glossy Golden Star Coin");
+        if (!coin) return;
+        for (int i = 0; i < Mathf.Min(ui.achievementCards.Length, config.achievements.Length); i++)
+        {
+            var card = ui.achievementCards[i];
+            if (!card || card.transform.Find("RewardCoins") || config.achievements[i] == null) continue;
+            var row = card.transform;
+            var title = row.Find("Name")?.GetComponent<TMP_Text>();
+            if (!title || !title.font) continue;
+            Undo.RecordObject(title.rectTransform, Action);
+            title.rectTransform.offsetMax -= new Vector2(155, 0);
+            Picture(row, "RewardIcon", coin, 639, 18, 48, 48);
+            var go = new GameObject("RewardCoins", typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.layer = row.gameObject.layer;
+            go.transform.SetParent(row, false);
+            var label = go.GetComponent<TMP_Text>();
+            Label(label, title.font, 35, 689, 13, 99, 58, TextAlignmentOptions.Center);
+            label.text = "+" + config.achievements[i].RewardCoins;
+            Undo.RegisterCreatedObjectUndo(go, Action);
+        }
+    }
+
     // Only migrate the old scene once. Keep every subsequent Inspector edit.
     public static void Apply(PlayerProfileUI ui)
     {
@@ -108,6 +134,7 @@ internal static class AchievementPanelLayout
         if (panel.GetComponent<SocialPanelFit>())
         {
             UpgradeBadges(ui);
+            AddRewardLabels(ui);
             return;
         }
         var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF.asset");
@@ -188,6 +215,7 @@ internal static class AchievementPanelLayout
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
         }
         ui.woodenBadgesInstalled = true;
+        AddRewardLabels(ui);
         Undo.AddComponent<SocialPanelFit>(panel.gameObject);
         EditorUtility.SetDirty(ui);
     }

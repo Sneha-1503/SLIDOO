@@ -6,6 +6,9 @@
     <Compile Include="../../Assets/Scripts/Core/SaveManager.cs" />
     <Compile Include="../../Assets/Scripts/Core/CloudSaveSync.cs" />
     <Compile Include="../../Assets/Scripts/Core/CloudSavePolicy.cs" />
+    <Compile Include="../../Assets/Scripts/Data/PlayGamesConfig.cs" />
+    <Compile Include="../../Assets/Scripts/Data/PlayGamesProgress.cs" />
+    <Compile Include="../../Assets/Scripts/Data/CollectionProgress.cs" />
     <Compile Include="../../Assets/Scripts/Data/GameData.cs" />
     <Compile Include="../../Assets/Scripts/Data/EconomyRules.cs" />
     <Compile Include="../../Assets/Scripts/Data/ChallengeData.cs" />

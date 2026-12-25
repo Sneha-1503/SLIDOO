@@ -32,55 +32,83 @@ MonoBehaviour:
     id: 
     metric: 1
     target: 1
+    rewardKey: first_puzzle
+    coins: 50
   - name: Puzzle Explorer
     id: 
     metric: 1
     target: 10
+    rewardKey: explorer
+    coins: 100
   - name: Puzzle Champion
     id: 
     metric: 1
     target: 30
+    rewardKey: champion
+    coins: 150
   - name: SLIDOO Master
     id: 
     metric: 1
     target: 120
+    rewardKey: master
+    coins: 300
   - name: Star Collector
     id: 
     metric: 0
     target: 90
+    rewardKey: star_collector
+    coins: 150
   - name: Perfect Collection
     id: 
     metric: 0
     target: 360
+    rewardKey: perfect_collection
+    coins: 300
   - name: First Colors
     id: 
     metric: 2
     target: 1
+    rewardKey: first_colors
+    coins: 100
   - name: Art Collector
     id: 
     metric: 2
     target: 30
+    rewardKey: art_collector
+    coins: 300
   - name: Perfect Week
     id: 
     metric: 3
     target: 7
+    rewardKey: perfect_week
+    coins: 150
   - name: Perfect Month
     id: 
     metric: 3
     target: 30
+    rewardKey: perfect_month
+    coins: 250
   - name: Time Rush Winner
     id: 
     metric: 4
     target: 1
+    rewardKey: time_rush
+    coins: 75
   - name: Move Master Winner
     id: 
     metric: 5
     target: 1
+    rewardKey: move_master
+    coins: 100
   - name: Memory Master Winner
     id: 
     metric: 6
     target: 1
+    rewardKey: memory_master
+    coins: 125
   - name: Marathon Finisher
     id: 
     metric: 7
     target: 1
+    rewardKey: marathon
+    coins: 200

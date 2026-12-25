@@ -52,6 +52,8 @@ namespace Slidoo
 
 		public int coins;
 
+		public System.Collections.Generic.List<string> rewardedAchievements = new System.Collections.Generic.List<string>();
+
 		public LeaderboardPoints leaderboard;
 
 		public ChallengeSave challenges = new ChallengeSave();
