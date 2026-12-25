@@ -36302,6 +36302,7 @@ MonoBehaviour:
   allowGoogleAvatar: 0
   avatarScroll: {fileID: 1637492622}
   avatarLayoutVersion: 1
+  showSampleRankings: 1
 --- !u!114 &553956976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40934,6 +40935,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6701064836814101069, guid: b0852b50c03abb54abe3fe05b3cd4df7, type: 3}
+      propertyPath: m_fontColor.a
+      value: 0.9607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 6701064836814101069, guid: b0852b50c03abb54abe3fe05b3cd4df7, type: 3}
       propertyPath: m_fontColor.b
       value: 0.06383053
       objectReference: {fileID: 0}
@@ -40951,7 +40956,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
     - target: {fileID: 6701064836814101069, guid: b0852b50c03abb54abe3fe05b3cd4df7, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4279246901
+      value: 4111474741
       objectReference: {fileID: 0}
     - target: {fileID: 6701064836814101069, guid: b0852b50c03abb54abe3fe05b3cd4df7, type: 3}
       propertyPath: m_TextStyleHashCode
