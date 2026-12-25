@@ -93,6 +93,24 @@ namespace Slidoo
 		[HideInInspector]
 		private string cosmeticCatalogSignature;
 
+		private void BindCosmeticTabs()
+		{
+			var root = cosmeticsPage.transform.Find("CosmeticCards");
+			if (!root || !root.Find("BoardsScroll/Content/Card_0/StyleName")) return;
+			var boards = root.Find("BoardsTab").GetComponent<Button>();
+			var backgrounds = root.Find("BackgroundsTab").GetComponent<Button>();
+			var selected = boards.image.sprite;
+			var normal = backgrounds.image.sprite;
+			void SelectTab(bool showBoards)
+			{
+				boards.image.sprite = showBoards ? selected : normal;
+				backgrounds.image.sprite = showBoards ? normal : selected;
+			}
+			boards.onClick.AddListener(() => SelectTab(true));
+			backgrounds.onClick.AddListener(() => SelectTab(false));
+			SelectTab(root.Find("BoardsScroll").gameObject.activeSelf);
+		}
+
 		private void Start()
 		{
 			ConfigureMessageText();
@@ -105,6 +123,7 @@ namespace Slidoo
 				spinButton.onClick.AddListener(Spin);
 				return;
 			}
+			BindCosmeticTabs();
 			cosmeticsButton.onClick.AddListener(delegate
 			{
 				rewardsPage.SetActive(value: false);
@@ -321,8 +340,17 @@ namespace Slidoo
 			if (!(label == null))
 			{
 				bool flag = index < 0 || (index < owned.Length && owned[index]);
-				label.text = ((index == equipped) ? "Equipped" : (flag ? "Equip" : prices[index].ToString()));
+				label.text = ((index == equipped) ? "Equipped" : (flag ? "Equip" : prices[index].ToString("N0", System.Globalization.CultureInfo.InvariantCulture)));
 				Transform parent = label.transform.parent;
+				if (parent.parent.Find("StyleName"))
+				{
+					var button = parent.GetComponent<Button>();
+					button.interactable = index != equipped;
+					var colors = button.colors;
+					colors.disabledColor = new Color32(145, 255, 130, 255);
+					button.colors = colors;
+					label.color = index == equipped ? new Color32(25, 66, 19, 255) : new Color32(77, 32, 10, 255);
+				}
 				Image image = parent.Find("PriceCoin")?.GetComponent<Image>();
 				if (image == null && cosmeticCoinSprite != null)
 				{
@@ -349,13 +377,12 @@ namespace Slidoo
 				label.alignment = TextAlignmentOptions.Center;
 				if (!flag && image != null && cosmeticCoinSprite != null)
 				{
-					Canvas.ForceUpdateCanvases();
-					label.ForceMeshUpdate();
+					// Measure the price without rebuilding every open canvas.
 					float num = ((RectTransform)parent).rect.width - 24f;
 					float num2 = ((RectTransform)parent).rect.height - 16f;
 					float num3 = Mathf.Min(num2 * 0.65f, 40f);
 					float num4 = num3 * 0.2f;
-					float num5 = Mathf.Min(label.GetPreferredValues(label.text).x, Mathf.Max(1f, num - num3 - num4));
+					float num5 = Mathf.Min(Mathf.Ceil(label.GetPreferredValues(label.text).x) + 2f, Mathf.Max(1f, num - num3 - num4));
 					float num6 = num3 + num4 + num5;
 					RectTransform rectTransform2 = image.rectTransform;
 					Vector2 vector = (rectTransform2.pivot = new Vector2(0.5f, 0.5f));

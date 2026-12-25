@@ -27,20 +27,7 @@ public static class RecoverySetup
         SlidooInteractionSetup.Apply();
         EconomySceneSetup.Setup();
         EconomySceneSetup.SetupShopCards();
-        foreach(var save in UnityEngine.Object.FindObjectsByType<SaveManager>(FindObjectsInactive.Include,FindObjectsSortMode.None))
-        {
-            var data = new SerializedObject(save);
-            foreach(var field in new[]{"framePrices","backgroundPrices"})
-            {
-                var prices=data.FindProperty("economyConfig").FindPropertyRelative(field);
-                for(int i=0;i<prices.arraySize;i++)
-                {
-                    var value=prices.GetArrayElementAtIndex(i);
-                    if(value.intValue==500 || value.intValue==750 || value.intValue==1000 || value.intValue==1500) value.intValue*=10;
-                }
-            }
-            data.ApplyModifiedPropertiesWithoutUndo();
-        }
+        ShopCardLayout.Install();
         DailyStreakSceneSetup.Setup();
         GoogleLoginSetup.InstallEditablePopup();
         foreach (var profile in UnityEngine.Object.FindObjectsByType<PlayerProfileUI>(FindObjectsInactive.Include,FindObjectsSortMode.None))

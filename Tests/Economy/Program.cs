@@ -81,11 +81,26 @@ class Program
         s = Fresh(); s.coins = 0;
         Check(!EconomyRules.BuyPowerup(s, config, Powerup.Hint) && s.economy.hintStock == 0, "Insufficient balance");
         Check(!EconomyRules.BuyOrEquip(s, config, true, 0), "Unaffordable frame");
-        s.coins = 10000;
+        s.coins = 5600;
         Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 5000, "Buy frame");
         Check(EconomyRules.BuyOrEquip(s, config, true, 0) && s.coins == 5000, "Owned frame no second charge");
         Check(EconomyRules.BuyOrEquip(s, config, true, -1) && s.economy.equippedFrame == -1, "Restore default");
-        Check(!EconomyRules.BuyOrEquip(s, config, false, 2), "Invalid cosmetic index");
+        foreach (bool frame in new[] {true, false})
+        {
+            var prices = frame ? config.framePrices : config.backgroundPrices;
+            Check(prices.Length == 7 && !EconomyRules.BuyOrEquip(s, config, frame, prices.Length), "Invalid cosmetic index");
+            var buyer = Fresh();
+            for (int i = 0; i < prices.Length; i++)
+            {
+                Check(prices[i] > (i == 0 ? 0 : prices[i-1]), "Increasing cosmetic prices");
+                buyer.coins = prices[i] - 1;
+                Check(!EconomyRules.BuyOrEquip(buyer, config, frame, i) && buyer.coins == prices[i]-1, "Insufficient coins");
+                buyer.coins++;
+                Check(EconomyRules.BuyOrEquip(buyer, config, frame, i) && buyer.coins == 0, "Charge listed price");
+                Check(EconomyRules.BuyOrEquip(buyer, config, frame, i) && buyer.coins == 0 &&
+                    (frame ? buyer.economy.equippedFrame : buyer.economy.equippedBackground) == i, "Free equip");
+            }
+        }
         Check(!EconomyRules.ClaimReward(s, CoinReward.DailyChallenge, "2026-11-27"), "Superseded generic challenge reward blocked");
         Check(!EconomyRules.ClaimReward(s, CoinReward.DailyChallenge, "2026-11-27"), "Duplicate challenge blocked");
         for (int i = 0; i < 3; i++) Check(EconomyRules.ClaimReward(s, CoinReward.RewardedAd, "receipt" + i), "Verified ad receipt");

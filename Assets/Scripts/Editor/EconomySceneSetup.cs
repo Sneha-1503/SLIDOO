@@ -230,11 +230,13 @@ public static class EconomySceneSetup
 			{
 				SerializedObject serializedObject2 = new SerializedObject(saveManager);
 				SerializedProperty serializedProperty3 = serializedObject2.FindProperty("economyConfig").FindPropertyRelative(flag ? "framePrices" : "backgroundPrices");
+				var catalog = new EconomyConfig();
+				var defaults = flag ? catalog.framePrices : catalog.backgroundPrices;
 				int arraySize = serializedProperty3.arraySize;
 				serializedProperty3.arraySize = Math.Max(arraySize, array6.Length);
 				for (int num5 = arraySize; num5 < array6.Length; num5++)
 				{
-					serializedProperty3.GetArrayElementAtIndex(num5).intValue = (flag ? 15000 : 15000);
+					serializedProperty3.GetArrayElementAtIndex(num5).intValue = num5 < defaults.Length ? defaults[num5] : serializedProperty3.GetArrayElementAtIndex(num5 - 1).intValue + 500;
 				}
 				serializedObject2.ApplyModifiedPropertiesWithoutUndo();
 				EditorUtility.SetDirty(saveManager);

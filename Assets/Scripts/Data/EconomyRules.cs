@@ -53,9 +53,9 @@ namespace Slidoo
 
 		public int[] wheelWeights = new int[5] { 1, 1, 1, 1, 1 };
 
-		public int[] framePrices = new int[3] { 5000, 10000, 15000 };
+		public int[] framePrices = new int[] { 600, 1100, 1700, 2400, 3200, 4000, 5000 };
 
-		public int[] backgroundPrices = new int[2] { 7500, 15000 };
+		public int[] backgroundPrices = new int[] { 450, 900, 1400, 2100, 2800, 3500, 4500 };
 
 		public int Price(Powerup type)
 		{
