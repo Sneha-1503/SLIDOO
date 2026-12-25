@@ -14,7 +14,6 @@ public static class ChallengeCardLayoutSetup
     const string Art = "Assets/UI/Sprites/challenges/";
     static readonly Color Brown = new Color(.24f,.10f,.035f);
     static TMP_FontAsset font;
-    [InitializeOnLoadMethod] static void Schedule() => EditorApplication.delayCall += Install;
     [MenuItem("Slidoo/Update Editable Challenge Cards")]
     public static void Install()
     {

@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 6a21e8e7079626b40928f1817f8fb1fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5149457993282526403
+    second: Glossy Carved Wooden Floral Panel_0
+  - first:
+      213: 2095476184434132190
+    second: Glossy Carved Wooden Floral Panel_1
+  - first:
+      213: 2607358218857595317
+    second: Glossy Carved Wooden Floral Panel_2
+  - first:
+      213: -7201978621750120431
+    second: Glossy Carved Wooden Floral Panel_3
+  - first:
+      213: 3421213521172464344
+    second: Glossy Carved Wooden Floral Panel_4
+  - first:
+      213: -2195008780499112663
+    second: Glossy Carved Wooden Floral Panel_5
+  - first:
+      213: 6432685520361045649
+    second: Glossy Carved Wooden Floral Panel_6
+  - first:
+      213: 8711112424729733549
+    second: Glossy Carved Wooden Floral Panel_7
+  - first:
+      213: 2960987321178057230
+    second: Glossy Carved Wooden Floral Panel_8
+  - first:
+      213: -4502219602675315513
+    second: Glossy Carved Wooden Floral Panel_9
+  - first:
+      213: 7173826781572254156
+    second: Glossy Carved Wooden Floral Panel_10
+  - first:
+      213: -8154190812395781303
+    second: Glossy Carved Wooden Floral Panel_11
+  - first:
+      213: 661706027604803450
+    second: Glossy Carved Wooden Floral Panel_12
+  - first:
+      213: -2179924820623523491
+    second: Glossy Carved Wooden Floral Panel_13
+  - first:
+      213: -7173334794768841176
+    second: Glossy Carved Wooden Floral Panel_14
+  - first:
+      213: 1646215895204523745
+    second: Glossy Carved Wooden Floral Panel_15
+  - first:
+      213: -2490663129072673615
+    second: Glossy Carved Wooden Floral Panel_16
+  - first:
+      213: -5454722902674968255
+    second: Glossy Carved Wooden Floral Panel_17
+  - first:
+      213: -2320514014788317613
+    second: Glossy Carved Wooden Floral Panel_18
+  - first:
+      213: 6751102848711669565
+    second: Glossy Carved Wooden Floral Panel_19
+  - first:
+      213: -3838965618787355130
+    second: Glossy Carved Wooden Floral Panel_20
+  - first:
+      213: -5447501135743502006
+    second: Glossy Carved Wooden Floral Panel_21
+  - first:
+      213: -6933458322186976610
+    second: Glossy Carved Wooden Floral Panel_22
+  - first:
+      213: -7898794263395419202
+    second: Glossy Carved Wooden Floral Panel_23
+  - first:
+      213: -4409230405009851082
+    second: Glossy Carved Wooden Floral Panel_24
+  - first:
+      213: -7446663474207115724
+    second: Glossy Carved Wooden Floral Panel_25
+  - first:
+      213: 8267864120909571596
+    second: Glossy Carved Wooden Floral Panel_26
+  - first:
+      213: 3568205633586237660
+    second: Glossy Carved Wooden Floral Panel_27
+  - first:
+      213: 4738169664084743008
+    second: Glossy Carved Wooden Floral Panel_28
+  - first:
+      213: 5743373685239372905
+    second: Glossy Carved Wooden Floral Panel_29
+  - first:
+      213: 7584435066036130210
+    second: Glossy Carved Wooden Floral Panel_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_0
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 138
+        width: 1064
+        height: 1076
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d336994fc337988b0800000000000000
+      internalID: -5149457993282526403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_1
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1175
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4cc78cc70a41d10800000000000000
+      internalID: 2095476184434132190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_2
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 1183
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1c3355c723f2420800000000000000
+      internalID: 2607358218857595317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_3
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1155
+        width: 58
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11070aae99e6d0c90800000000000000
+      internalID: -7201978621750120431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_4
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 672
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d28f3632979a7f20800000000000000
+      internalID: 3421213521172464344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_5
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 212
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92dac7fc423c981e0800000000000000
+      internalID: -2195008780499112663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_6
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 199
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e3be0266d754950800000000000000
+      internalID: 6432685520361045649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_7
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 199
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9e18ac89614e870800000000000000
+      internalID: 8711112424729733549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_8
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 183
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ae047d74a871920800000000000000
+      internalID: 2960987321178057230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_9
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 169
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccccb90027e481c0800000000000000
+      internalID: -4502219602675315513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_10
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 159
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc94cc3037d8e8360800000000000000
+      internalID: 7173826781572254156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_11
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 122
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943456ca8ae76de80800000000000000
+      internalID: -8154190812395781303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_12
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 119
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f7e11502ade2900800000000000000
+      internalID: 661706027604803450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_13
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 125
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d518da5ece95fb1e0800000000000000
+      internalID: -2179924820623523491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_14
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 130
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8268ad69202337c90800000000000000
+      internalID: -7173334794768841176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_15
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 100
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee644972a888d610800000000000000
+      internalID: 1646215895204523745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_16
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 111
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bcd57884136f6dd0800000000000000
+      internalID: -2490663129072673615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_17
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 112
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141fedd9b6eec44b0800000000000000
+      internalID: -5454722902674968255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_18
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 80
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e0a345cc0ebcfd0800000000000000
+      internalID: -2320514014788317613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_19
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 51
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d373693a54cb0bd50800000000000000
+      internalID: 6751102848711669565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_20
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 57
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606fd330c1149bac0800000000000000
+      internalID: -3838965618787355130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_21
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 65
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49b87244969664b0800000000000000
+      internalID: -5447501135743502006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_22
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 55
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92c119146867cf90800000000000000
+      internalID: -6933458322186976610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_23
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 63
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb3c609778d16290800000000000000
+      internalID: -7898794263395419202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_24
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 23
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d3988ce444fc2c0800000000000000
+      internalID: -4409230405009851082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_25
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 36
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436320a360328a890800000000000000
+      internalID: -7446663474207115724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_26
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 35
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06230aec9a5db270800000000000000
+      internalID: 8267864120909571596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_27
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 38
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0947b5e10d48130800000000000000
+      internalID: 3568205633586237660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_28
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 15
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0639d41a43c51c140800000000000000
+      internalID: 4738169664084743008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_29
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 21
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96cd401efef84bf40800000000000000
+      internalID: 5743373685239372905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Carved Wooden Floral Panel_30
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1991d2283514960800000000000000
+      internalID: 7584435066036130210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b80ee0285ccd71b45b14931aebe95c34
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Carved Wooden Floral Panel_0: -5149457993282526403
+      Glossy Carved Wooden Floral Panel_1: 2095476184434132190
+      Glossy Carved Wooden Floral Panel_10: 7173826781572254156
+      Glossy Carved Wooden Floral Panel_11: -8154190812395781303
+      Glossy Carved Wooden Floral Panel_12: 661706027604803450
+      Glossy Carved Wooden Floral Panel_13: -2179924820623523491
+      Glossy Carved Wooden Floral Panel_14: -7173334794768841176
+      Glossy Carved Wooden Floral Panel_15: 1646215895204523745
+      Glossy Carved Wooden Floral Panel_16: -2490663129072673615
+      Glossy Carved Wooden Floral Panel_17: -5454722902674968255
+      Glossy Carved Wooden Floral Panel_18: -2320514014788317613
+      Glossy Carved Wooden Floral Panel_19: 6751102848711669565
+      Glossy Carved Wooden Floral Panel_2: 2607358218857595317
+      Glossy Carved Wooden Floral Panel_20: -3838965618787355130
+      Glossy Carved Wooden Floral Panel_21: -5447501135743502006
+      Glossy Carved Wooden Floral Panel_22: -6933458322186976610
+      Glossy Carved Wooden Floral Panel_23: -7898794263395419202
+      Glossy Carved Wooden Floral Panel_24: -4409230405009851082
+      Glossy Carved Wooden Floral Panel_25: -7446663474207115724
+      Glossy Carved Wooden Floral Panel_26: 8267864120909571596
+      Glossy Carved Wooden Floral Panel_27: 3568205633586237660
+      Glossy Carved Wooden Floral Panel_28: 4738169664084743008
+      Glossy Carved Wooden Floral Panel_29: 5743373685239372905
+      Glossy Carved Wooden Floral Panel_3: -7201978621750120431
+      Glossy Carved Wooden Floral Panel_30: 7584435066036130210
+      Glossy Carved Wooden Floral Panel_4: 3421213521172464344
+      Glossy Carved Wooden Floral Panel_5: -2195008780499112663
+      Glossy Carved Wooden Floral Panel_6: 6432685520361045649
+      Glossy Carved Wooden Floral Panel_7: 8711112424729733549
+      Glossy Carved Wooden Floral Panel_8: 2960987321178057230
+      Glossy Carved Wooden Floral Panel_9: -4502219602675315513
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -111,7 +111,7 @@ namespace Slidoo
 			challenges.bestStreakDays = Math.Max(challenges.bestStreakDays, challenges.consecutiveStreakDays);
 			challenges.streakLength = ((!flag) ? 1 : (challenges.streakLength % 7 + 1));
 			challenges.streakDay = today;
-			save.coins += config.streakCoins[challenges.streakLength - 1];
+			save.GrantCoins(config.streakCoins[challenges.streakLength - 1], dailyPopupTitle: $"Streak day {challenges.streakLength}");
 			return true;
 		}
 
@@ -178,13 +178,13 @@ namespace Slidoo
 				if (!challenges.dailyPaid[i] && challenges.daily.values[(int)missionDefinition.metric] >= missionDefinition.target)
 				{
 					challenges.dailyPaid[i] = true;
-					save.coins += missionDefinition.coins;
+					save.GrantCoins(missionDefinition.coins);
 				}
 			}
 			if (challenges.dailyIds.Length == 3 && !challenges.dailyChest && challenges.dailyPaid.All((bool x) => x))
 			{
 				challenges.dailyChest = true;
-				save.coins += 20;
+				save.GrantCoins(20);
 				GrantPowerup(save, Seed(challenges.day) % 5);
 				challenges.weekly.Add(MissionMetric.DailySets);
 			}
@@ -194,13 +194,13 @@ namespace Slidoo
 				if (!challenges.weeklyPaid[num] && challenges.weekly.values[(int)missionDefinition2.metric] >= missionDefinition2.target)
 				{
 					challenges.weeklyPaid[num] = true;
-					save.coins += missionDefinition2.coins;
+					save.GrantCoins(missionDefinition2.coins);
 				}
 			}
 			if (challenges.weeklyIds.Length == 5 && !challenges.weeklyChest && challenges.weeklyPaid.All((bool x) => x))
 			{
 				challenges.weeklyChest = true;
-				save.coins += 80;
+				save.GrantCoins(80);
 				GrantPowerup(save, Seed(challenges.week) % 5);
 				GrantPowerup(save, (Seed(challenges.week) + 1) % 5);
 			}
@@ -228,7 +228,7 @@ namespace Slidoo
 			}
 		}
 
-		public static bool WinSingle(GameSaveData save, ChallengeConfig config, string runId, int moves, float time, bool usedPowerup)
+		public static bool WinSingle(GameSaveData save, ChallengeConfig config, string runId, int moves, float time, bool usedPowerup, string verifiedWeek = null)
 		{
 			ChallengeSave challenges = save.challenges;
 			ChallengeRun run = challenges.run;
@@ -237,6 +237,7 @@ namespace Slidoo
 				return false;
 			}
 			int num = run.kind * 4 + run.difficulty;
+			LeaderboardPoints.Challenge(save, num, moves, time, verifiedWeek);
 			int num2 = 0;
 			if (!challenges.firstWins[num])
 			{
@@ -248,14 +249,14 @@ namespace Slidoo
 				challenges.repeats[run.kind]++;
 				num2 = config.repeatCoins;
 			}
-			save.coins += num2;
+			save.GrantCoins(num2);
 			run.active = false;
 			RecordBest(challenges, num, moves, time);
 			RecordPuzzle(save, config, run.difficulty, run.imageIndex, 0, usedPowerup, run.kind);
 			return true;
 		}
 
-		public static bool WinRound(GameSaveData save, ChallengeConfig config, string runId, int round, int moves, float time, bool usedPowerup)
+		public static bool WinRound(GameSaveData save, ChallengeConfig config, string runId, int round, int moves, float time, bool usedPowerup, string verifiedWeek = null)
 		{
 			ChallengeSave challenges = save.challenges;
 			ChallengeRun run = challenges.run;
@@ -263,6 +264,7 @@ namespace Slidoo
 			{
 				return false;
 			}
+			if (round == 4) LeaderboardPoints.Challenge(save, 12, run.totalMoves + moves, run.totalTime + time, verifiedWeek);
 			int num = 0;
 			if (!run.repeatMarathon)
 			{
@@ -293,7 +295,7 @@ namespace Slidoo
 					num = config.marathonRepeatRounds[round] + ((round == 4) ? config.marathonRepeatBonus : 0);
 				}
 			}
-			save.coins += num;
+			save.GrantCoins(num);
 			run.roundFinished = true;
 			run.totalMoves += moves;
 			run.totalTime += time;

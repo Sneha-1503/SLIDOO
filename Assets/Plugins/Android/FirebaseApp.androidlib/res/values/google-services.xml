@@ -1,9 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_android_client_id,@string/default_web_client_id">
   <string name="gcm_defaultSenderId" translatable="false">937200763676</string>
   <string name="google_storage_bucket" translatable="false">slidoo-36f2e.firebasestorage.app</string>
   <string name="project_id" translatable="false">slidoo-36f2e</string>
   <string name="google_api_key" translatable="false">AIzaSyCdBxQms8dtBA0h0ZWoUxKORu5uGAwjUSc</string>
   <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCdBxQms8dtBA0h0ZWoUxKORu5uGAwjUSc</string>
   <string name="google_app_id" translatable="false">1:937200763676:android:6fae1e55119dde9c7b30d9</string>
+  <string name="default_android_client_id" translatable="false">937200763676-as2pggla75onu83cbkgmdlq4co649lu6.apps.googleusercontent.com</string>
+  <string name="default_web_client_id" translatable="false">937200763676-taksc3iel7qujr3a7l4o10pv5dm0og0d.apps.googleusercontent.com</string>
 </resources>

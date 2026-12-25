@@ -91,6 +91,8 @@ namespace Slidoo
 			ApplyNormalPuzzle();
 			gameplayUI.SetPreviewTexture(_currentTexture);
 			gameplayUI.ResetUI();
+			if (mode == GameMode.Easy && levelIndex == 0)
+				UIManager.Instance.ShowFirstLevelTutorial();
 		}
 
 		private IEnumerator ShuffleAfterFrame()

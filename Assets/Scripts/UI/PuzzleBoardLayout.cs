@@ -78,11 +78,22 @@ namespace Slidoo
 
 		private void OnEnable()
 		{
+			layoutDirty = true;
 			Refresh();
 		}
 
+		private Vector2 lastLayoutSize;
+		private bool layoutDirty = true;
+
+		private void OnValidate() => layoutDirty = true;
+
 		private void LateUpdate()
 		{
+			if (!transform.parent) return;
+			Vector2 size = ((RectTransform)transform.parent).rect.size;
+			if (Application.isPlaying && !layoutDirty && size == lastLayoutSize) return;
+			lastLayoutSize = size;
+			layoutDirty = false;
 			Refresh();
 		}
 

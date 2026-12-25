@@ -23,6 +23,20 @@ namespace Slidoo
 		private Material collectionMaterial;
 
 		private Material instanceMaterial;
+		private bool loaded;
+
+		internal System.Collections.IEnumerator LoadPicture()
+		{
+			if (loaded) yield break;
+			var request = Resources.LoadAsync<Texture2D>(CollectionProgress.ImagePath(levelIndex));
+			yield return request;
+			if (!picture || !(request.asset is Texture2D texture)) yield break;
+			picture.texture = texture;
+			loaded = true;
+			picture.enabled = true;
+		}
+
+		internal bool NeedsPicture => !loaded;
 
 		public void Refresh(GameSaveData save)
 		{
@@ -30,7 +44,7 @@ namespace Slidoo
 			{
 				instanceMaterial = new Material(collectionMaterial);
 				picture.material = instanceMaterial;
-				picture.texture = Resources.Load<Texture2D>(CollectionProgress.ImagePath(levelIndex));
+				picture.enabled = false;
 			}
 			int num = CollectionProgress.CompletedModes(save, levelIndex);
 			Vector4 zero = Vector4.zero;

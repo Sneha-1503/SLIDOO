@@ -1,10 +1,290 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Slidoo
 {
 	public class UIManager : MonoBehaviour
 	{
+		[Header("Reward notification")]
+		[SerializeField] private GameObject rewardPopup;
+		[SerializeField] private TMPro.TMP_Text rewardDetails;
+		[SerializeField, Min(1f)] private float rewardSeconds = 3.5f;
+		[SerializeField] private CanvasGroup rewardFade;
+		[SerializeField] private RectTransform rewardIcon;
+		[SerializeField, Range(.2f, .7f)] private float rewardEntrance = .46f;
+		[SerializeField, Range(0f, 160f)] private float rewardTravel = 70f;
+		private RewardPresentation presentation;
+		private Vector2 rewardOrigin;
+		private Vector3 rewardScale, iconScale;
+		private Quaternion iconRotation;
+		private float rewardStart;
+		private bool animatingReward;
+		private float rewardUntil;
+		private int rewardSession;
+
+		private void LateUpdate()
+		{
+			var saves = SaveManager.Instance;
+			if (!rewardPopup || !rewardDetails || !saves) return;
+			if (rewardSession != saves.RewardSession)
+			{
+				rewardSession = saves.RewardSession;
+				HideReward();
+			}
+			if (rewardPopup.activeSelf)
+			{
+				if (Time.unscaledTime < rewardUntil)
+				{
+					AnimateReward();
+					return;
+				}
+				HideReward();
+			}
+			var queue = saves.PendingRewards;
+			if (queue.Count == 0 || CurrentScreen == UIScreen.Splash ||
+				(spinPopup && spinPopup.IsSpinning) || (tutorialPopup && tutorialPopup.activeSelf) ||
+				(ratePopup && ratePopup.activeSelf)) return;
+			if (CurrentScreen == UIScreen.MainMenu && mainMenuScreen)
+			{
+				var login = mainMenuScreen.transform.Find("GoogleSignInPrompt");
+				if (login && login.gameObject.activeInHierarchy) return;
+			}
+			string message = queue.Dequeue();
+			for (int i = 1; i < 3 && queue.Count > 0; i++)
+				message += "\n" + queue.Dequeue();
+			ShowRewards(message);
+		}
+
+		private void ShowRewards(string message)
+		{
+			if (animatingReward) HideReward();
+			var panel = (RectTransform)rewardPopup.transform;
+			rewardOrigin = panel.anchoredPosition;
+			rewardScale = panel.localScale;
+			if (rewardIcon)
+			{
+				iconScale = rewardIcon.localScale;
+				iconRotation = rewardIcon.localRotation;
+			}
+			animatingReward = true;
+			rewardStart = Time.unscaledTime;
+			presentation = rewardPopup.GetComponent<RewardPresentation>();
+            if (presentation) presentation.Present(message);
+            else rewardDetails.text = message;
+			rewardUntil = rewardStart + Mathf.Max(1f, rewardSeconds);
+			rewardPopup.transform.SetAsLastSibling();
+			rewardPopup.SetActive(true);
+			AnimateReward();
+		}
+
+		private void AnimateReward()
+		{
+			if (!animatingReward) return;
+			bool still = SaveManager.Instance && SaveManager.Instance.Data?.worldMeta?.reducedMotion == true;
+            if (presentation)
+            {
+                float elapsed = Time.unscaledTime - rewardStart;
+                float duration = Mathf.Max(.1f, rewardEntrance);
+                float fade = still ? 0 : Mathf.SmoothStep(0, 1, 1 - (rewardUntil - Time.unscaledTime) / .26f);
+                if (rewardFade) rewardFade.alpha = still ? 1 : Mathf.SmoothStep(0, 1, elapsed / duration * 2.5f) * (1 - fade);
+                presentation.Sample(elapsed, duration, fade, still);
+                return;
+            }
+            if (still) return;
+			float t = Mathf.Clamp01((Time.unscaledTime - rewardStart) / Mathf.Max(.1f, rewardEntrance));
+			float exit = Mathf.SmoothStep(0, 1, 1 - (rewardUntil - Time.unscaledTime) / .26f);
+			float u = 1 - t;
+			float pop = 1 + u * u * (2.1f - 3.1f * u);
+			var panel = (RectTransform)rewardPopup.transform;
+			panel.anchoredPosition = rewardOrigin + Vector2.up * (rewardTravel * (1 - pop + exit * .55f));
+			panel.localScale = rewardScale * (.76f + .24f * pop - .08f * exit);
+			if (rewardFade) rewardFade.alpha = Mathf.SmoothStep(0, 1, t * 2.5f) * (1 - exit);
+			if (rewardIcon)
+			{
+				float bounce = Mathf.Sin(t * Mathf.PI);
+				rewardIcon.localScale = iconScale * (t + .73f * bounce);
+				rewardIcon.localRotation = iconRotation * Quaternion.Euler(0, 0, -35 * u + 14 * bounce);
+			}
+		}
+
+		internal void HideReward()
+		{
+			rewardPopup.SetActive(false);
+			if (!animatingReward) return;
+			animatingReward = false;
+			((RectTransform)rewardPopup.transform).anchoredPosition = rewardOrigin;
+			rewardPopup.transform.localScale = rewardScale;
+			if (rewardFade) rewardFade.alpha = 1;
+			if (rewardIcon) { rewardIcon.localScale = iconScale; rewardIcon.localRotation = iconRotation; }
+		}
+
+#if UNITY_EDITOR
+		[ContextMenu("Test/Reward Popup")]
+		private void PreviewRewards()
+		{
+			if (Application.isPlaying && rewardPopup && rewardDetails && SaveManager.Instance)
+			{
+				rewardSession = SaveManager.Instance.RewardSession;
+				ShowRewards("Daily login   +10 coins\nDaily treasure   +20 coins\nTreasure   +1 Hint");
+			}
+		}
+#endif
+
+		[Header("First level tutorial")]
+		[SerializeField] private GameObject tutorialPopup, swipeGuide, tapGuide, dragGuide, boosterGuide;
+		[SerializeField] private Button tutorialNext, tutorialSkip, tutorialPlay;
+
+		[Header("Rate Us")]
+		[SerializeField] private GameObject ratePopup;
+		[SerializeField] private Button rateNow, rateLater, rateDecline;
+		[SerializeField, Min(1)] private int ratingThreshold = 5;
+		[SerializeField, Min(1)] private int remindAfterLevels = 3;
+		[SerializeField] private string storeUrl = "https://play.google.com/store/apps/details?id=com.GauravGo.Slidoo";
+
+		private const string TutorialDone = "Slidoo.TutorialDone";
+		private const string NextRating = "Slidoo.NextRating";
+
+#if UNITY_EDITOR
+		private bool previewingPopup;
+
+		[ContextMenu("Test/First Level Tutorial")]
+		private void PreviewTutorial() => PreviewPopup(tutorialPopup);
+
+		[ContextMenu("Test/Rate Us")]
+		private void PreviewRating() => PreviewPopup(ratePopup);
+
+		private void PreviewPopup(GameObject popup)
+		{
+			if (!Application.isPlaying || Instance != this || CurrentScreen != UIScreen.MainMenu || !popup)
+			{
+				Debug.LogWarning("Open the main menu in Play Mode and select the scene UIManager to preview this popup.");
+				return;
+			}
+			previewingPopup = true;
+			SetActive(tutorialPopup, false);
+			SetActive(ratePopup, false);
+			if (popup == tutorialPopup)
+				SetGuidePage(false);
+			popup.transform.SetAsLastSibling();
+			popup.SetActive(true);
+		}
+#endif
+
+		private void BindFirstRunButtons()
+		{
+			if (tutorialPopup)
+			{
+				tutorialNext.onClick.AddListener(() => SetGuidePage(true));
+				tutorialSkip.onClick.AddListener(FinishTutorial);
+				tutorialPlay.onClick.AddListener(FinishTutorial);
+                var practice = tutorialPopup.GetComponentInChildren<TutorialPractice>(true);
+                if (practice) practice.back.onClick.AddListener(() => SetGuidePage(false));
+			}
+			if (ratePopup)
+			{
+				rateNow.onClick.AddListener(() => {
+#if UNITY_EDITOR
+					if (previewingPopup)
+					{
+						Debug.Log("Rate Now preview: " + storeUrl);
+						DismissRating(false);
+						return;
+					}
+#endif
+					DismissRating(false);
+					Application.OpenURL(storeUrl);
+				});
+				rateLater.onClick.AddListener(() => DismissRating(true));
+				rateDecline.onClick.AddListener(() => DismissRating(false));
+			}
+		}
+
+		private static int CompletedLevels()
+		{
+			int total = 0;
+			foreach (var mode in SaveManager.Instance.Data.modes)
+				total += mode.CompletedCount();
+			return total;
+		}
+
+		public void ShowFirstLevelTutorial()
+		{
+			if (!tutorialPopup || PlayerPrefs.HasKey(TutorialDone) || CompletedLevels() != 0 ||
+				CurrentScreen != UIScreen.Gameplay || !GameManager.Instance.IsPlaying || GameManager.Instance.IsPaused)
+				return;
+			GameManager.Instance.PauseGame();
+			SetGuidePage(false);
+			tutorialPopup.transform.SetAsLastSibling();
+			tutorialPopup.SetActive(true);
+		}
+
+		private void SetGuidePage(bool boosters)
+		{
+			var control = (ControlType)SaveManager.Instance.Data.controlType;
+			swipeGuide.SetActive(!boosters && control == ControlType.Swipe);
+			tapGuide.SetActive(!boosters && control == ControlType.Tap);
+			dragGuide.SetActive(!boosters && control == ControlType.Drag);
+			boosterGuide.SetActive(boosters);
+			tutorialNext.gameObject.SetActive(!boosters);
+			tutorialSkip.gameObject.SetActive(!boosters);
+			tutorialPlay.gameObject.SetActive(boosters);
+            var practice = tutorialPopup.GetComponentInChildren<TutorialPractice>(true);
+            if (practice)
+            {
+                var guide = control == ControlType.Drag ? dragGuide : control == ControlType.Tap ? tapGuide : swipeGuide;
+                practice.Page(control, boosters, guide, SaveManager.Instance.Data.worldMeta?.reducedMotion == true);
+            }
+		}
+
+		private void FinishTutorial()
+		{
+			tutorialPopup.SetActive(false);
+#if UNITY_EDITOR
+			if (previewingPopup)
+			{
+				previewingPopup = false;
+				return;
+			}
+#endif
+			PlayerPrefs.SetInt(TutorialDone, 1);
+			PlayerPrefs.Save();
+			GameManager.Instance.ResumeGame();
+		}
+
+		private void CheckRatingPrompt()
+		{
+			if (!ratePopup || CompletedLevels() < PlayerPrefs.GetInt(NextRating, ratingThreshold))
+				return;
+			ratePopup.transform.SetAsLastSibling();
+			ratePopup.SetActive(true);
+		}
+
+		private void DismissRating(bool later)
+		{
+			ratePopup.SetActive(false);
+#if UNITY_EDITOR
+			if (previewingPopup)
+			{
+				previewingPopup = false;
+				return;
+			}
+#endif
+			PlayerPrefs.SetInt(NextRating, later ? CompletedLevels() + remindAfterLevels : int.MaxValue);
+			PlayerPrefs.Save();
+		}
+
+		public bool CloseFirstRunPopup()
+		{
+			if (tutorialPopup && tutorialPopup.activeSelf)
+				FinishTutorial();
+			else if (ratePopup && ratePopup.activeSelf)
+				DismissRating(true);
+			else
+				return false;
+			return true;
+		}
+
 		[Header("── Screens ──────────────────────────")]
 		[SerializeField]
 		private GameObject splashScreen;
@@ -104,6 +384,7 @@ namespace Slidoo
 				return;
 			}
 			Instance = this;
+			BindFirstRunButtons();
 			ValidateReferences();
 		}
 
@@ -150,6 +431,12 @@ namespace Slidoo
 
 		public void ShowScreen(UIScreen screen)
 		{
+			WorldMetaUI.CloseIfOpen();
+#if UNITY_EDITOR
+			previewingPopup = false;
+#endif
+			SetActive(tutorialPopup, false);
+			SetActive(ratePopup, false);
 			if (screen == UIScreen.MainMenu && mainMenuScreen != null)
 			{
 				GoogleLoginButton.ShowStartupPrompt(mainMenuScreen.transform);
@@ -173,6 +460,7 @@ namespace Slidoo
 			if (winPopup != null)
 			{
 				winPopup.GetComponent<WinPopupUI>().Populate(stars, moves, time, newModeUnlocked);
+				CheckRatingPrompt();
 			}
 		}
 

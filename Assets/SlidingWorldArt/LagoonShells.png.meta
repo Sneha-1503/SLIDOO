@@ -1,0 +1,1937 @@
+fileFormatVersion: 2
+guid: c83c4abbb3ecab04e929dacbf7321e5d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4836162980889793573
+    second: LagoonShells_0
+  - first:
+      213: -4099388051621020236
+    second: LagoonShells_1
+  - first:
+      213: -3593767401967813851
+    second: LagoonShells_2
+  - first:
+      213: -3161415106609849668
+    second: LagoonShells_3
+  - first:
+      213: -3624651589143857083
+    second: LagoonShells_4
+  - first:
+      213: -2384823750660874558
+    second: LagoonShells_5
+  - first:
+      213: -6195782127409041915
+    second: LagoonShells_6
+  - first:
+      213: 3939818318258550682
+    second: LagoonShells_7
+  - first:
+      213: 5964774775053720885
+    second: LagoonShells_8
+  - first:
+      213: 6009266053709113620
+    second: LagoonShells_9
+  - first:
+      213: 879337670543272479
+    second: LagoonShells_10
+  - first:
+      213: 3776174175217804758
+    second: LagoonShells_11
+  - first:
+      213: -4157208912626833554
+    second: LagoonShells_12
+  - first:
+      213: 1325723186577209892
+    second: LagoonShells_13
+  - first:
+      213: 6841572411441403247
+    second: LagoonShells_14
+  - first:
+      213: -5219034433901938665
+    second: LagoonShells_15
+  - first:
+      213: -5803571754368672057
+    second: LagoonShells_16
+  - first:
+      213: -683859695736546727
+    second: LagoonShells_17
+  - first:
+      213: -7830716111384535095
+    second: LagoonShells_18
+  - first:
+      213: -4087078856741622952
+    second: LagoonShells_19
+  - first:
+      213: -9100269860884101929
+    second: LagoonShells_20
+  - first:
+      213: 4961375282272091084
+    second: LagoonShells_21
+  - first:
+      213: -5337975927048666584
+    second: LagoonShells_22
+  - first:
+      213: 5453358811405470426
+    second: LagoonShells_23
+  - first:
+      213: -9077922008302290859
+    second: LagoonShells_24
+  - first:
+      213: -5695156640151621247
+    second: LagoonShells_25
+  - first:
+      213: 549034492405045683
+    second: LagoonShells_26
+  - first:
+      213: -8270800550594015213
+    second: LagoonShells_27
+  - first:
+      213: 2366324866811894029
+    second: LagoonShells_28
+  - first:
+      213: 4766650881482723033
+    second: LagoonShells_29
+  - first:
+      213: 1340597887940655593
+    second: LagoonShells_30
+  - first:
+      213: -5596798701238057226
+    second: LagoonShells_31
+  - first:
+      213: -8584115168119505189
+    second: LagoonShells_32
+  - first:
+      213: -6806257564261472596
+    second: LagoonShells_33
+  - first:
+      213: -3950755918090589519
+    second: LagoonShells_34
+  - first:
+      213: 4934053651967437030
+    second: LagoonShells_35
+  - first:
+      213: 8999765984814200161
+    second: LagoonShells_36
+  - first:
+      213: -6715654605203274433
+    second: LagoonShells_37
+  - first:
+      213: -3615298502126053250
+    second: LagoonShells_38
+  - first:
+      213: -5981522167849520107
+    second: LagoonShells_39
+  - first:
+      213: -8319424954509542612
+    second: LagoonShells_40
+  - first:
+      213: 4244429807335040656
+    second: LagoonShells_41
+  - first:
+      213: 2661624955520332482
+    second: LagoonShells_42
+  - first:
+      213: -4237113882177951300
+    second: LagoonShells_43
+  - first:
+      213: -4307049831632111852
+    second: LagoonShells_44
+  - first:
+      213: -4260414597886391719
+    second: LagoonShells_45
+  - first:
+      213: 7376308756672863639
+    second: LagoonShells_46
+  - first:
+      213: -2234977837344134089
+    second: LagoonShells_47
+  - first:
+      213: -7155550881651965694
+    second: LagoonShells_48
+  - first:
+      213: 48399951676576943
+    second: LagoonShells_49
+  - first:
+      213: -8372955370538277627
+    second: LagoonShells_50
+  - first:
+      213: 8220164379815530912
+    second: LagoonShells_51
+  - first:
+      213: 7791869038611211138
+    second: LagoonShells_52
+  - first:
+      213: -4482478136720720470
+    second: LagoonShells_53
+  - first:
+      213: -7187310684822359833
+    second: LagoonShells_54
+  - first:
+      213: -7085281959851204083
+    second: LagoonShells_55
+  - first:
+      213: -8411986853711963638
+    second: LagoonShells_56
+  - first:
+      213: 5635676626235526141
+    second: LagoonShells_57
+  - first:
+      213: 3333480355536721201
+    second: LagoonShells_58
+  - first:
+      213: 8940474838734502498
+    second: LagoonShells_59
+  - first:
+      213: 9072009363099782846
+    second: LagoonShells_60
+  - first:
+      213: 8848627108986411864
+    second: LagoonShells_61
+  - first:
+      213: -3709722033464018488
+    second: LagoonShells_62
+  - first:
+      213: 8634759979856748843
+    second: LagoonShells_63
+  - first:
+      213: -1880360881085456643
+    second: LagoonShells_64
+  - first:
+      213: -4231963611392827866
+    second: LagoonShells_65
+  - first:
+      213: -1417364459703709502
+    second: LagoonShells_66
+  - first:
+      213: 2442935848495915375
+    second: LagoonShells_67
+  - first:
+      213: 4583460678465576785
+    second: LagoonShells_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LagoonShells_0
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1187
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52494d7ab908d1340800000000000000
+      internalID: 4836162980889793573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_1
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 1200
+        width: 37
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bdf5aa594c0c17c0800000000000000
+      internalID: -4099388051621020236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1165
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b7458a69f502ec0800000000000000
+      internalID: -3593767401967813851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_3
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1189
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba57fed5b56024d0800000000000000
+      internalID: -3161415106609849668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_4
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1205
+        width: 74
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548768a7596a2bdc0800000000000000
+      internalID: -3624651589143857083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_5
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 980
+        width: 270
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce91f12f6767eed0800000000000000
+      internalID: -2384823750660874558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_6
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 648
+        width: 410
+        height: 566
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ee1165bf8240aa0800000000000000
+      internalID: -6195782127409041915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_7
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1191
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a97b06be2eb0da630800000000000000
+      internalID: 3939818318258550682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_8
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1197
+        width: 27
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d99402e0327c250800000000000000
+      internalID: 5964774775053720885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_9
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1205
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419252c23a3356350800000000000000
+      internalID: 6009266053709113620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_10
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1197
+        width: 66
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ae952d3f8043c00800000000000000
+      internalID: 879337670543272479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_11
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 1211
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d56cd3c76aa76430800000000000000
+      internalID: 3776174175217804758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_12
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1195
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e672ac11580ae46c0800000000000000
+      internalID: -4157208912626833554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_13
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 1203
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42afe66d63ae56210800000000000000
+      internalID: 1325723186577209892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 634
+        width: 598
+        height: 566
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65d3192cd522fe50800000000000000
+      internalID: 6841572411441403247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1177
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7183eb085d34297b0800000000000000
+      internalID: -5219034433901938665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_16
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1173
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce5d50fc32957fa0800000000000000
+      internalID: -5803571754368672057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_17
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1165
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a9a6fda317286f0800000000000000
+      internalID: -683859695736546727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_18
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1160
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf1ff38f25b35390800000000000000
+      internalID: -7830716111384535095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_19
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1173
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85be7ee1f67c747c0800000000000000
+      internalID: -4087078856741622952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_20
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1157
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d44fcdd6c855b180800000000000000
+      internalID: -9100269860884101929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_21
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1166
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb3b3168885ad440800000000000000
+      internalID: 4961375282272091084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_22
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 1124
+        width: 35
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8228da81d23bbe5b0800000000000000
+      internalID: -5337975927048666584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1156
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adac19222f83eab40800000000000000
+      internalID: 5453358811405470426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_24
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1164
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558f074c70eb40280800000000000000
+      internalID: -9077922008302290859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_25
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 1156
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1813e83c53db6f0b0800000000000000
+      internalID: -5695156640151621247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_26
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1076
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b95d3146ff8e9700800000000000000
+      internalID: 549034492405045683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_27
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1075
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3101db548b6383d80800000000000000
+      internalID: -8270800550594015213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_28
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1052
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d091f75ddefd6d020800000000000000
+      internalID: 2366324866811894029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_29
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 974
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de841fc8bb862240800000000000000
+      internalID: 4766650881482723033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1024
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e977512da2ca9210800000000000000
+      internalID: 1340597887940655593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_31
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 939
+        width: 69
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6865dfb3d2452b0800000000000000
+      internalID: -5596798701238057226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_32
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 995
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdeb1353cb81fd880800000000000000
+      internalID: -8584115168119505189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_33
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 992
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca621607ec05b81a0800000000000000
+      internalID: -6806257564261472596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_34
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 988
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba20fbac681c29c0800000000000000
+      internalID: -3950755918090589519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_35
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 969
+        width: 40
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8ec3c97a7497440800000000000000
+      internalID: 4934053651967437030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_36
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1004
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1657e7afa7795ec70800000000000000
+      internalID: 8999765984814200161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_37
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 947
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3584a6b7b33dc2a0800000000000000
+      internalID: -6715654605203274433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_38
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 964
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7856cfba21e3ddc0800000000000000
+      internalID: -3615298502126053250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_39
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 905
+        width: 42
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5147431a74d5dfca0800000000000000
+      internalID: -5981522167849520107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_40
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 939
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b30f205177b8c80800000000000000
+      internalID: -8319424954509542612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_41
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 897
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096e84cfb6e37ea30800000000000000
+      internalID: 4244429807335040656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_42
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 0
+        width: 717
+        height: 892
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c2ba1f8bcdffe420800000000000000
+      internalID: 2661624955520332482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_43
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 874
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb928e39f5fb235c0800000000000000
+      internalID: -4237113882177951300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_44
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 755
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41779a37ff84a34c0800000000000000
+      internalID: -4307049831632111852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_45
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 721
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ac711fe77ffd4c0800000000000000
+      internalID: -4260414597886391719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_46
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 680
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dd61b9bb9ed5660800000000000000
+      internalID: 7376308756672863639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_47
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 658
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c6b349f73cbf0e0800000000000000
+      internalID: -2234977837344134089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_48
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 613
+        width: 104
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201c6e6826062bc90800000000000000
+      internalID: -7155550881651965694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_49
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 674
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa414d6ef73fba000800000000000000
+      internalID: 48399951676576943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_50
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 665
+        width: 49
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505eddac3794dcb80800000000000000
+      internalID: -8372955370538277627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_51
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 656
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1593e73f3e31270800000000000000
+      internalID: 8220164379815530912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_52
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 645
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28329c68b97422c60800000000000000
+      internalID: 7791869038611211138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_53
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 574
+        width: 67
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad7e4342e90bc1c0800000000000000
+      internalID: -4482478136720720470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_54
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 626
+        width: 36
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e03bcc130b814c90800000000000000
+      internalID: -7187310684822359833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_55
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 658
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02e591d8950cad90800000000000000
+      internalID: -7085281959851204083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_56
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 620
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a1e31768e924b80800000000000000
+      internalID: -8411986853711963638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_57
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 485
+        width: 164
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb8dbf4802f53e40800000000000000
+      internalID: 5635676626235526141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_58
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 586
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1355289c8b6e24e20800000000000000
+      internalID: 3333480355536721201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_59
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 562
+        height: 577
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a76164f72f21c70800000000000000
+      internalID: 8940474838734502498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_60
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 467
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe849e337046ed70800000000000000
+      internalID: 9072009363099782846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_61
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 497
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85bd60d3973acca70800000000000000
+      internalID: 8848627108986411864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_62
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 449
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9ffeb277b648cc0800000000000000
+      internalID: -3709722033464018488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_63
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 402
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21ee18e374d4d770800000000000000
+      internalID: 8634759979856748843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_64
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 176
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe5c51cdbd97e5e0800000000000000
+      internalID: -1880360881085456643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_65
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 144
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e1d80748b0545c0800000000000000
+      internalID: -4231963611392827866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_66
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 97
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0d81e8882845ce0800000000000000
+      internalID: -1417364459703709502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_67
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 47
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61aaa2063d07e120800000000000000
+      internalID: 2442935848495915375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LagoonShells_68
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 7
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f59ede339bb9f30800000000000000
+      internalID: 4583460678465576785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LagoonShells_0: 4836162980889793573
+      LagoonShells_1: -4099388051621020236
+      LagoonShells_10: 879337670543272479
+      LagoonShells_11: 3776174175217804758
+      LagoonShells_12: -4157208912626833554
+      LagoonShells_13: 1325723186577209892
+      LagoonShells_14: 6841572411441403247
+      LagoonShells_15: -5219034433901938665
+      LagoonShells_16: -5803571754368672057
+      LagoonShells_17: -683859695736546727
+      LagoonShells_18: -7830716111384535095
+      LagoonShells_19: -4087078856741622952
+      LagoonShells_2: -3593767401967813851
+      LagoonShells_20: -9100269860884101929
+      LagoonShells_21: 4961375282272091084
+      LagoonShells_22: -5337975927048666584
+      LagoonShells_23: 5453358811405470426
+      LagoonShells_24: -9077922008302290859
+      LagoonShells_25: -5695156640151621247
+      LagoonShells_26: 549034492405045683
+      LagoonShells_27: -8270800550594015213
+      LagoonShells_28: 2366324866811894029
+      LagoonShells_29: 4766650881482723033
+      LagoonShells_3: -3161415106609849668
+      LagoonShells_30: 1340597887940655593
+      LagoonShells_31: -5596798701238057226
+      LagoonShells_32: -8584115168119505189
+      LagoonShells_33: -6806257564261472596
+      LagoonShells_34: -3950755918090589519
+      LagoonShells_35: 4934053651967437030
+      LagoonShells_36: 8999765984814200161
+      LagoonShells_37: -6715654605203274433
+      LagoonShells_38: -3615298502126053250
+      LagoonShells_39: -5981522167849520107
+      LagoonShells_4: -3624651589143857083
+      LagoonShells_40: -8319424954509542612
+      LagoonShells_41: 4244429807335040656
+      LagoonShells_42: 2661624955520332482
+      LagoonShells_43: -4237113882177951300
+      LagoonShells_44: -4307049831632111852
+      LagoonShells_45: -4260414597886391719
+      LagoonShells_46: 7376308756672863639
+      LagoonShells_47: -2234977837344134089
+      LagoonShells_48: -7155550881651965694
+      LagoonShells_49: 48399951676576943
+      LagoonShells_5: -2384823750660874558
+      LagoonShells_50: -8372955370538277627
+      LagoonShells_51: 8220164379815530912
+      LagoonShells_52: 7791869038611211138
+      LagoonShells_53: -4482478136720720470
+      LagoonShells_54: -7187310684822359833
+      LagoonShells_55: -7085281959851204083
+      LagoonShells_56: -8411986853711963638
+      LagoonShells_57: 5635676626235526141
+      LagoonShells_58: 3333480355536721201
+      LagoonShells_59: 8940474838734502498
+      LagoonShells_6: -6195782127409041915
+      LagoonShells_60: 9072009363099782846
+      LagoonShells_61: 8848627108986411864
+      LagoonShells_62: -3709722033464018488
+      LagoonShells_63: 8634759979856748843
+      LagoonShells_64: -1880360881085456643
+      LagoonShells_65: -4231963611392827866
+      LagoonShells_66: -1417364459703709502
+      LagoonShells_67: 2442935848495915375
+      LagoonShells_68: 4583460678465576785
+      LagoonShells_7: 3939818318258550682
+      LagoonShells_8: 5964774775053720885
+      LagoonShells_9: 6009266053709113620
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

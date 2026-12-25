@@ -51,6 +51,39 @@ namespace Slidoo
 
 		private bool _animating;
 
+		// Moves are serialized by _animating. Keep undo snapshots separate.
+		private readonly List<RectTransform> moving = new List<RectTransform>(6);
+		private readonly List<Vector2> starts = new List<Vector2>(6);
+		private readonly List<Vector2> ends = new List<Vector2>(6);
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+		private AndroidJavaObject vibrator;
+		private bool vibratorChecked;
+		private readonly object[] pulse = { 12L };
+
+		private void VibrateTile()
+		{
+			try
+			{
+				if (!vibratorChecked)
+				{
+					vibratorChecked = true;
+					using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+					using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+					vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+				}
+				vibrator?.Call("vibrate", pulse);
+			}
+			catch (AndroidJavaException)
+			{
+				vibrator?.Dispose();
+				vibrator = null;
+			}
+		}
+
+		private void OnDestroy() => vibrator?.Dispose();
+#endif
+
 		private int draggedTile = -1;
 
 		private float lastBoardWidth = -1f;
@@ -273,7 +306,6 @@ namespace Slidoo
 
 		private void LateUpdate()
 		{
-			boardContainer.parent.GetComponent<PuzzleBoardLayout>().Refresh();
 			float width = boardContainer.rect.width;
 			if (_tiles != null && !_animating && draggedTile < 0 && !Mathf.Approximately(width, lastBoardWidth))
 			{
@@ -296,17 +328,19 @@ namespace Slidoo
 			ClearHint();
 			moveHistory.Clear();
 			CancelPowerup();
-			foreach (Transform item in boardContainer)
-			{
-				UnityEngine.Object.Destroy(item.gameObject);
-			}
 			_animating = false;
 			GridSize = gridSize;
 			int num = gridSize * gridSize;
+			// Keep the current grid for retries and consecutive levels of the same size.
+			if (_tiles == null || _tiles.Length != num)
+			{
+				foreach (Transform item in boardContainer)
+					UnityEngine.Object.Destroy(item.gameObject);
+				_tiles = new Tile[num];
+				_tilePos = new int[num];
+				_uvRects = ImageSlicer.GetUVRects(gridSize);
+			}
 			_board = new int[num];
-			_tilePos = new int[num];
-			_tiles = new Tile[num];
-			_uvRects = ImageSlicer.GetUVRects(gridSize);
 			for (int i = 0; i < num; i++)
 			{
 				_board[i] = i;
@@ -330,20 +364,21 @@ namespace Slidoo
 				{
 					num3 = num - 1;
 				}
-				GameObject gameObject = UnityEngine.Object.Instantiate(tilePrefab, boardContainer);
+				Tile tile = _tiles[num3];
+				if (!tile)
+				{
+					tile = UnityEngine.Object.Instantiate(tilePrefab, boardContainer).GetComponent<Tile>();
+					_tiles[num3] = tile;
+				}
+				GameObject gameObject = tile.gameObject;
 				RectTransform component = gameObject.GetComponent<RectTransform>();
 				Vector2 vector = (component.pivot = new Vector2(0f, 1f));
 				Vector2 anchorMin = (component.anchorMax = vector);
 				component.anchorMin = anchorMin;
 				component.sizeDelta = new Vector2(num2, num2);
 				component.anchoredPosition = PosToAnchor(k, gridSize, num2);
-				Tile component2 = gameObject.GetComponent<Tile>();
-				component2.Initialize(num3, texture, _uvRects[num3]);
-				_tiles[num3] = component2;
-				if (num4)
-				{
-					gameObject.SetActive(value: false);
-				}
+				tile.Initialize(num3, texture, _uvRects[num3]);
+				gameObject.SetActive(!num4);
 			}
 		}
 
@@ -534,23 +569,13 @@ namespace Slidoo
 				GameManager.Instance.RegisterMove();
 			}
 			AudioManager.Instance.PlayTileSlide();
-			if (SaveManager.Instance.Data.vibrationEnabled)
-			{
-				try
-				{
-					using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-					using AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
-					using AndroidJavaObject androidJavaObject2 = androidJavaObject.Call<AndroidJavaObject>("getSystemService", new object[1] { "vibrator" });
-					androidJavaObject2?.Call("vibrate", 12L);
-				}
-				catch
-				{
-				}
-			}
+#if UNITY_ANDROID && !UNITY_EDITOR
+			if (SaveManager.Instance.Data.vibrationEnabled) VibrateTile();
+#endif
 			float tileSize = CalcTileSize(GridSize);
-			List<RectTransform> moving = new List<RectTransform>();
-			List<Vector2> starts = new List<Vector2>();
-			List<Vector2> ends = new List<Vector2>();
+			moving.Clear();
+			starts.Clear();
+			ends.Clear();
 			for (int j = 0; j < next.Length; j++)
 			{
 				int num = next[j];

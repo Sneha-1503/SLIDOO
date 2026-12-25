@@ -12,6 +12,8 @@ namespace Slidoo
 		private RawImage _img;
 
 		private Texture2D sourceTexture;
+		private Color initialColor;
+		private bool initialRaycast;
 
 		private Vector2 _pointerDown;
 
@@ -36,10 +38,17 @@ namespace Slidoo
 		private void Awake()
 		{
 			_img = GetComponent<RawImage>();
+			initialColor = _img.color;
+			initialRaycast = _img.raycastTarget;
 		}
 
 		public void Initialize(int tileIndex, Texture2D texture, Rect uvRect)
 		{
+			// A previous round may have hidden this tile or animated the last piece.
+			draggingTile = movedPointer = false;
+			pointerId = null;
+			_img.color = initialColor;
+			_img.raycastTarget = initialRaycast;
 			TileIndex = tileIndex;
 			sourceTexture = texture;
 			_img.texture = texture;

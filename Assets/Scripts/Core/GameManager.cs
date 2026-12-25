@@ -50,6 +50,9 @@ namespace Slidoo
 			IsPaused = true;
 		}
 
+		[SerializeField, Range(30, 120)]
+		private int mobileTargetFrameRate = 60;
+
 		private void Awake()
 		{
 			if (Instance != null)
@@ -59,6 +62,8 @@ namespace Slidoo
 			else
 			{
 				Instance = this;
+				if (Application.isMobilePlatform)
+					Application.targetFrameRate = mobileTargetFrameRate;
 			}
 		}
 
@@ -137,6 +142,8 @@ namespace Slidoo
 			GameSaveData data = SaveManager.Instance.Data;
 			ModeSave modeSave = data.modes[(int)CurrentMode];
 			LevelSave levelSave = modeSave.levels[CurrentLevelIndex];
+			LeaderboardPoints.Level(data, (int)CurrentMode, CurrentLevelIndex, stars, MoveCount,
+				ElapsedTime, shuffleDepth, UsedPowerup, SaveManager.Instance.VerifiedWeek);
 			if (stars > levelSave.stars)
 			{
 				levelSave.stars = stars;
@@ -150,9 +157,10 @@ namespace Slidoo
 				levelSave.bestTime = ElapsedTime;
 			}
 			int num = CurrentLevelIndex + 1;
-			if (num < 30)
+			if (num < modeSave.levels.Length && !modeSave.levels[num].unlocked)
 			{
 				modeSave.levels[num].unlocked = true;
+				SaveManager.Instance.LatestUnlock[(int)CurrentMode] = num;
 			}
 			bool arg = false;
 			int num2 = (int)(CurrentMode + 1);
@@ -160,11 +168,15 @@ namespace Slidoo
 			{
 				data.modes[num2].modeUnlocked = true;
 				data.modes[num2].levels[0].unlocked = true;
+				data.RecordReward($"{ModeConfig.ModeNames[num2]} mode unlocked!");
+				SaveManager.Instance.LatestUnlock[num2] = 0;
 				arg = true;
 			}
 			LastCoinReward = EconomyRules.AwardLevel(data, SaveManager.Instance.EconomyConfig, (int)CurrentMode, CurrentLevelIndex, stars);
 			ChallengeRules.RecordPuzzle(data, SaveManager.Instance.ChallengeConfig, (int)CurrentMode, CurrentLevelIndex, stars, UsedPowerup);
+			WorldMetaRules.Normalize(data);
 			SaveManager.Instance.SaveData();
+			SaveManager.Instance.SyncLeaderboard();
 			this.OnLevelWon?.Invoke(stars, MoveCount, ElapsedTime, arg);
 		}
 

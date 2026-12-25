@@ -9,8 +9,6 @@ using UnityEngine.UI;
 
 public static class MainMenuProfileSetup
 {
-    [InitializeOnLoadMethod]
-    private static void Schedule() => EditorApplication.delayCall += Install;
     [MenuItem("Slidoo/Setup Main Menu Profile Header")]
     public static void Install()
     {
@@ -34,6 +32,7 @@ public static class MainMenuProfileSetup
             layout.FindProperty("position").vector2Value = new Vector2(.5f,1);
             layout.FindProperty("pivot").vector2Value = new Vector2(.5f,1);
             layout.FindProperty("inset").vector2Value = new Vector2(0,-24);
+            layout.FindProperty("respectTopSafeArea").boolValue = false;
             layout.FindProperty("referenceSize").vector2Value = new Vector2(1000,120);
             layout.FindProperty("widthFraction").floatValue = .94f;
             layout.FindProperty("heightFraction").floatValue = .075f;

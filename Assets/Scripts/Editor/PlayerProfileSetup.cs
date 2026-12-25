@@ -8,12 +8,6 @@ using UnityEngine.UI;
 
 public static class PlayerProfileSetup
 {
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Install));
-	}
-
 	[MenuItem("Slidoo/Setup Editable Profile and Settings")]
 	public static void Install()
 	{
@@ -106,7 +100,7 @@ public static class PlayerProfileSetup
 		playerProfileUI.avatar.raycastTarget = false;
 		playerProfileUI.initials = Label(rectTransform4, "Initials", "P", 0f, 0f, 1f, 1f);
 		Label(rectTransform2, "NameLabel", "Name (1–24 characters)", 0.08f, 0.58f, 0.92f, 0.64f);
-		RectTransform rectTransform5 = Node(rectTransform2, "NameInput", 0.1f, 0.49f, 0.9f, 0.58f);
+		RectTransform rectTransform5 = Node(rectTransform2, "NameInput", 0.1f, 0.51f, 0.9f, 0.58f);
 		rectTransform5.gameObject.AddComponent<Image>().color = Color.white;
 		playerProfileUI.nameInput = rectTransform5.gameObject.AddComponent<TMP_InputField>();
 		RectTransform rectTransform6 = Node(rectTransform5, "Text Area", 0.04f, 0.06f, 0.96f, 0.94f);
@@ -115,7 +109,12 @@ public static class PlayerProfileSetup
 		playerProfileUI.nameInput.textComponent = Label(rectTransform6, "Text", "", 0f, 0f, 1f, 1f);
 		playerProfileUI.nameInput.placeholder = Label(rectTransform6, "Placeholder", "Your name", 0f, 0f, 1f, 1f);
 		playerProfileUI.nameInput.lineType = TMP_InputField.LineType.SingleLine;
-		Label(rectTransform2, "AvatarLabel", "Choose avatar", 0.08f, 0.42f, 0.92f, 0.48f);
+		playerProfileUI.accountEmail = Label(rectTransform2, "AccountEmail", "player@example.com", 0.1f, 0.466f, 0.9f, 0.508f);
+		playerProfileUI.accountEmail.fontSizeMax = 32;
+		playerProfileUI.accountEmail.fontSizeMin = 12;
+		playerProfileUI.accountEmail.enableAutoSizing = true;
+		playerProfileUI.accountEmail.raycastTarget = false;
+		Label(rectTransform2, "AvatarLabel", "Choose avatar", 0.08f, 0.42f, 0.92f, 0.464f);
 		playerProfileUI.avatarPresets = new Texture2D[4];
 		playerProfileUI.avatarButtons = new Button[5];
 		for (int i = 0; i < 5; i++)
@@ -175,7 +174,7 @@ public static class PlayerProfileSetup
 		}
 	}
 
-	private static void InstallAchievementPopup(PlayerProfileUI ui)
+	internal static void InstallAchievementPopup(PlayerProfileUI ui)
 	{
 		bool childControlWidth;
 		if (ui.achievementsPopup != null)
@@ -199,12 +198,18 @@ public static class PlayerProfileSetup
 			return;
 		}
 		Undo.RecordObject(ui, "Wire profile achievement and streak buttons");
-		ui.achievementsButton = Button(transform, "Btn_Achievements", "", 0f, 0f, 0.36f, 1f);
-		ui.achievementsButton.GetComponent<Image>().color = Color.clear;
-		ui.streakButton = Button(transform, "Btn_DailyStreak", "", 0.36f, 0f, 0.68f, 1f);
-		ui.streakButton.GetComponent<Image>().color = Color.clear;
-		Undo.RegisterCreatedObjectUndo(ui.achievementsButton.gameObject, "Add achievement button");
-		Undo.RegisterCreatedObjectUndo(ui.streakButton.gameObject, "Add streak button");
+		if (!ui.achievementsButton)
+		{
+			ui.achievementsButton = Button(transform, "Btn_Achievements", "", 0f, 0f, 0.36f, 1f);
+			ui.achievementsButton.GetComponent<Image>().color = Color.clear;
+			Undo.RegisterCreatedObjectUndo(ui.achievementsButton.gameObject, "Add achievement button");
+		}
+		if (!ui.streakButton)
+		{
+			ui.streakButton = Button(transform, "Btn_DailyStreak", "", 0.36f, 0f, 0.68f, 1f);
+			ui.streakButton.GetComponent<Image>().color = Color.clear;
+			Undo.RegisterCreatedObjectUndo(ui.streakButton.gameObject, "Add streak button");
+		}
 		RectTransform rectTransform = Node(ui.transform, "AchievementsPopup", 0f, 0f, 1f, 1f);
 		Undo.RegisterCreatedObjectUndo(rectTransform.gameObject, "Add editable achievement popup");
 		rectTransform.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.65f);
@@ -416,7 +421,7 @@ public static class PlayerProfileSetup
 			rectTransform.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
 			RectTransform rectTransform2 = Node(rectTransform, "Panel", 0.08f, 0.09f, 0.92f, 0.91f);
 			rectTransform2.gameObject.AddComponent<Image>().color = new Color(1f, 0.92f, 0.74f);
-			Label(rectTransform2, "Title", "Total Stars · Top 15", 0.06f, 0.88f, 0.94f, 0.97f);
+			Label(rectTransform2, "Title", "Leaderboard Points · Top 15", 0.06f, 0.88f, 0.94f, 0.97f);
 			ui.rankingsMessage = Label(rectTransform2, "Message", "", 0.06f, 0.75f, 0.94f, 0.87f);
 			RectTransform rectTransform3 = Node(rectTransform2, "RankingsScroll", 0.06f, 0.17f, 0.94f, 0.74f);
 			rectTransform3.gameObject.AddComponent<Image>().color = new Color(0.98f, 0.84f, 0.59f);
@@ -432,9 +437,11 @@ public static class PlayerProfileSetup
 			VerticalLayoutGroup verticalLayoutGroup = rectTransform4.gameObject.AddComponent<VerticalLayoutGroup>();
 			verticalLayoutGroup.padding = new RectOffset(10, 10, 10, 10);
 			verticalLayoutGroup.spacing = 5f;
+			verticalLayoutGroup.childControlWidth = true;
+			verticalLayoutGroup.childControlHeight = true;
 			verticalLayoutGroup.childForceExpandHeight = false;
 			rectTransform4.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-			TMP_Text tMP_Text = Label(rectTransform4, "RankRowTemplate", "#1   Player   ·   100 stars", 0f, 0f, 1f, 1f);
+			TMP_Text tMP_Text = Label(rectTransform4, "RankRowTemplate", "#1   Player   ·   100 LP", 0f, 0f, 1f, 1f);
 			tMP_Text.alignment = TextAlignmentOptions.MidlineLeft;
 			tMP_Text.textWrappingMode = TextWrappingModes.NoWrap;
 			tMP_Text.overflowMode = TextOverflowModes.Ellipsis;
@@ -485,7 +492,7 @@ public static class PlayerProfileSetup
 		ui.streakCount = Label(rectTransform, "StreakCount", "0 days", 0.36f, 0f, 0.68f, 0.52f);
 		ui.leaderboardButton = Button(rectTransform, "Btn_Leaderboard", "Leaderboard", 0.69f, 0f, 1f, 1f);
 		ui.leaderboardButton.GetComponentInChildren<TMP_Text>().rectTransform.anchorMin = new Vector2(0.04f, 0.46f);
-		ui.leaderboardScore = Label(ui.leaderboardButton.transform, "Score", "0 stars", 0.04f, 0.02f, 0.96f, 0.46f);
+		ui.leaderboardScore = Label(ui.leaderboardButton.transform, "Score", "0 LP", 0.04f, 0.02f, 0.96f, 0.46f);
 		RectTransform rectTransform2 = Node(ui.transform, "LeaderboardPopup", 0f, 0f, 1f, 1f);
 		Undo.RegisterCreatedObjectUndo(rectTransform2.gameObject, "Add leaderboard popup");
 		rectTransform2.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.65f);

@@ -1,0 +1,373 @@
+fileFormatVersion: 2
+guid: 552888a296b51eb40bcd7e2fbd1d3159
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5204619648766255248
+    second: Glossy Woodland Flower Frame_0
+  - first:
+      213: 3139927648704009353
+    second: Glossy Woodland Flower Frame_1
+  - first:
+      213: 9079127164688374075
+    second: Glossy Woodland Flower Frame_2
+  - first:
+      213: 1188077313408499349
+    second: Glossy Woodland Flower Frame_3
+  - first:
+      213: -4256147955194618491
+    second: Glossy Woodland Flower Frame_4
+  - first:
+      213: -2968877927788849842
+    second: Glossy Woodland Flower Frame_5
+  - first:
+      213: -526875454614216032
+    second: Glossy Woodland Flower Frame_6
+  - first:
+      213: -482528779857058153
+    second: Glossy Woodland Flower Frame_7
+  - first:
+      213: -227159532194818406
+    second: Glossy Woodland Flower Frame_8
+  - first:
+      213: -322040823050742920
+    second: Glossy Woodland Flower Frame_9
+  - first:
+      213: -4630932658351271884
+    second: Glossy Woodland Flower Frame_10
+  - first:
+      213: -4778521174958336470
+    second: Glossy Woodland Flower Frame_11
+  - first:
+      213: 3299789931067923467
+    second: Glossy Woodland Flower Frame_12
+  - first:
+      213: 8948553304427987880
+    second: Glossy Woodland Flower Frame_13
+  - first:
+      213: 3952944321541197698
+    second: Glossy Woodland Flower Frame_14
+  - first:
+      213: 6436625981032732354
+    second: Glossy Woodland Flower Frame_15
+  - first:
+      213: 3570532845873313777
+    second: Glossy Woodland Flower Frame_16
+  - first:
+      213: -7970837347151710814
+    second: Glossy Woodland Flower Frame_17
+  - first:
+      213: 7593146113733802704
+    second: Glossy Woodland Flower Frame_18
+  - first:
+      213: 5950340924113182849
+    second: Glossy Woodland Flower Frame_19
+  - first:
+      213: 5080542819971403102
+    second: Glossy Woodland Flower Frame_20
+  - first:
+      213: -7741735616635140188
+    second: Glossy Woodland Flower Frame_21
+  - first:
+      213: 4444684490757515071
+    second: Glossy Woodland Flower Frame_22
+  - first:
+      213: -5796050627017818374
+    second: Glossy Woodland Flower Frame_23
+  - first:
+      213: 4946562069069392703
+    second: Glossy Woodland Flower Frame_24
+  - first:
+      213: -7568338651217381644
+    second: Glossy Woodland Flower Frame_25
+  - first:
+      213: 928253487618953711
+    second: Glossy Woodland Flower Frame_26
+  - first:
+      213: -5197884538948029167
+    second: Glossy Woodland Flower Frame_27
+  - first:
+      213: 6858117064329329968
+    second: Glossy Woodland Flower Frame_28
+  - first:
+      213: -7146056221038630764
+    second: Glossy Woodland Flower Frame_29
+  - first:
+      213: 8081818853907469986
+    second: Glossy Woodland Flower Frame_30
+  - first:
+      213: -5575840406570658938
+    second: Glossy Woodland Flower Frame_31
+  - first:
+      213: -1485212685284458527
+    second: Glossy Woodland Flower Frame_32
+  - first:
+      213: -5082915395515404343
+    second: Glossy Woodland Flower Frame_33
+  - first:
+      213: -5914856702264776655
+    second: Glossy Woodland Flower Frame_34
+  - first:
+      213: -5250587994414400369
+    second: Glossy Woodland Flower Frame_35
+  - first:
+      213: -5561199286779019770
+    second: Glossy Woodland Flower Frame_36
+  - first:
+      213: 4393297255097165058
+    second: Glossy Woodland Flower Frame_37
+  - first:
+      213: 1575968662792973006
+    second: Glossy Woodland Flower Frame_38
+  - first:
+      213: 2315377292533203011
+    second: Glossy Woodland Flower Frame_39
+  - first:
+      213: -18776566984426461
+    second: Glossy Woodland Flower Frame_40
+  - first:
+      213: 618440521175314897
+    second: Glossy Woodland Flower Frame_41
+  - first:
+      213: 860717771694656575
+    second: Glossy Woodland Flower Frame_42
+  - first:
+      213: 7488628489937021964
+    second: Glossy Woodland Flower Frame_43
+  - first:
+      213: 1213064842217458910
+    second: Glossy Woodland Flower Frame_44
+  - first:
+      213: 4773897136153778386
+    second: Glossy Woodland Flower Frame_45
+  - first:
+      213: 3989341090632195647
+    second: Glossy Woodland Flower Frame_46
+  - first:
+      213: -2236554111603330851
+    second: Glossy Woodland Flower Frame_47
+  - first:
+      213: -3387486308405977951
+    second: Glossy Woodland Flower Frame_48
+  - first:
+      213: 2511044569392713747
+    second: Glossy Woodland Flower Frame_49
+  - first:
+      213: -3451292783058816170
+    second: Glossy Woodland Flower Frame_50
+  - first:
+      213: 3314402082886087732
+    second: Glossy Woodland Flower Frame_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Woodland Flower Frame_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 150
+        width: 1758
+        height: 627
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07fd444310a75c7b0800000000000000
+      internalID: -5204619648766255248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 654f38c12949a674da1e82b38b10a630
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Woodland Flower Frame_0: -5204619648766255248
+      Glossy Woodland Flower Frame_1: 3139927648704009353
+      Glossy Woodland Flower Frame_10: -4630932658351271884
+      Glossy Woodland Flower Frame_11: -4778521174958336470
+      Glossy Woodland Flower Frame_12: 3299789931067923467
+      Glossy Woodland Flower Frame_13: 8948553304427987880
+      Glossy Woodland Flower Frame_14: 3952944321541197698
+      Glossy Woodland Flower Frame_15: 6436625981032732354
+      Glossy Woodland Flower Frame_16: 3570532845873313777
+      Glossy Woodland Flower Frame_17: -7970837347151710814
+      Glossy Woodland Flower Frame_18: 7593146113733802704
+      Glossy Woodland Flower Frame_19: 5950340924113182849
+      Glossy Woodland Flower Frame_2: 9079127164688374075
+      Glossy Woodland Flower Frame_20: 5080542819971403102
+      Glossy Woodland Flower Frame_21: -7741735616635140188
+      Glossy Woodland Flower Frame_22: 4444684490757515071
+      Glossy Woodland Flower Frame_23: -5796050627017818374
+      Glossy Woodland Flower Frame_24: 4946562069069392703
+      Glossy Woodland Flower Frame_25: -7568338651217381644
+      Glossy Woodland Flower Frame_26: 928253487618953711
+      Glossy Woodland Flower Frame_27: -5197884538948029167
+      Glossy Woodland Flower Frame_28: 6858117064329329968
+      Glossy Woodland Flower Frame_29: -7146056221038630764
+      Glossy Woodland Flower Frame_3: 1188077313408499349
+      Glossy Woodland Flower Frame_30: 8081818853907469986
+      Glossy Woodland Flower Frame_31: -5575840406570658938
+      Glossy Woodland Flower Frame_32: -1485212685284458527
+      Glossy Woodland Flower Frame_33: -5082915395515404343
+      Glossy Woodland Flower Frame_34: -5914856702264776655
+      Glossy Woodland Flower Frame_35: -5250587994414400369
+      Glossy Woodland Flower Frame_36: -5561199286779019770
+      Glossy Woodland Flower Frame_37: 4393297255097165058
+      Glossy Woodland Flower Frame_38: 1575968662792973006
+      Glossy Woodland Flower Frame_39: 2315377292533203011
+      Glossy Woodland Flower Frame_4: -4256147955194618491
+      Glossy Woodland Flower Frame_40: -18776566984426461
+      Glossy Woodland Flower Frame_41: 618440521175314897
+      Glossy Woodland Flower Frame_42: 860717771694656575
+      Glossy Woodland Flower Frame_43: 7488628489937021964
+      Glossy Woodland Flower Frame_44: 1213064842217458910
+      Glossy Woodland Flower Frame_45: 4773897136153778386
+      Glossy Woodland Flower Frame_46: 3989341090632195647
+      Glossy Woodland Flower Frame_47: -2236554111603330851
+      Glossy Woodland Flower Frame_48: -3387486308405977951
+      Glossy Woodland Flower Frame_49: 2511044569392713747
+      Glossy Woodland Flower Frame_5: -2968877927788849842
+      Glossy Woodland Flower Frame_50: -3451292783058816170
+      Glossy Woodland Flower Frame_51: 3314402082886087732
+      Glossy Woodland Flower Frame_6: -526875454614216032
+      Glossy Woodland Flower Frame_7: -482528779857058153
+      Glossy Woodland Flower Frame_8: -227159532194818406
+      Glossy Woodland Flower Frame_9: -322040823050742920
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

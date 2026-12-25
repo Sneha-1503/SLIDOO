@@ -95,7 +95,20 @@ namespace Slidoo
             gameObject.name = "GoogleLogin_" + GetInstanceID();
             button=GetComponent<Button>(); button.onClick.AddListener(SignIn);
             if(statusLabel==null)statusLabel=GetComponentInChildren<TMP_Text>(true);
-            if(guestButton!=null)guestButton.onClick.AddListener(()=>{if(loginPrompt!=null)loginPrompt.SetActive(false);});
+            if (guestButton != null) guestButton.onClick.AddListener(ContinueAsGuest);
+        }
+        private void ContinueAsGuest()
+        {
+            if (busy || SaveManager.Instance == null) return;
+            if (!string.IsNullOrEmpty(SaveManager.Instance.ActiveAccountId) && !SignOutSession())
+            {
+                Show("Could not switch to Guest. Please try again.");
+                return;
+            }
+            // Ignore a late startup callback after the player chooses Guest.
+            ignoreAuthResults = true;
+            StopAllCoroutines();
+            if (loginPrompt != null) loginPrompt.SetActive(false);
         }
         private void Start()
         {
@@ -134,7 +147,12 @@ namespace Slidoo
             Show(string.IsNullOrEmpty(result.uid)?result.state:"Signed in" + (string.IsNullOrEmpty(result.displayName)?"":": "+result.displayName));
 
         }
-        private void Show(string text) { if(statusLabel!=null)statusLabel.text=text; }
+        private void Show(string text)
+        {
+            if (statusLabel == null) return;
+            // The prompt already has a labelled sign-in button.
+            statusLabel.text = loginPrompt && text == "Sign in with Google" ? "" : text;
+        }
         private System.Collections.IEnumerator BindAccountWhenReady(string uid)
         {
             while (SaveManager.Instance == null || SaveManager.Instance.Data == null) yield return null;

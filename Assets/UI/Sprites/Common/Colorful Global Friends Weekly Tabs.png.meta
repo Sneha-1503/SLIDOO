@@ -1,0 +1,2803 @@
+fileFormatVersion: 2
+guid: 5196c825be866d94aacd91d5b4a1db20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2496432077030855654
+    second: Colorful Global Friends Weekly Tabs_0
+  - first:
+      213: 5285271683091225609
+    second: Colorful Global Friends Weekly Tabs_1
+  - first:
+      213: -482343238998186487
+    second: Colorful Global Friends Weekly Tabs_2
+  - first:
+      213: 3766058371732114964
+    second: Colorful Global Friends Weekly Tabs_3
+  - first:
+      213: 5608497371197133824
+    second: Colorful Global Friends Weekly Tabs_4
+  - first:
+      213: -347990454258792574
+    second: Colorful Global Friends Weekly Tabs_5
+  - first:
+      213: -986758274377434476
+    second: Colorful Global Friends Weekly Tabs_6
+  - first:
+      213: 348328813504057409
+    second: Colorful Global Friends Weekly Tabs_7
+  - first:
+      213: -1495056479583294615
+    second: Colorful Global Friends Weekly Tabs_8
+  - first:
+      213: -2734891951874688653
+    second: Colorful Global Friends Weekly Tabs_9
+  - first:
+      213: -4071287225885301799
+    second: Colorful Global Friends Weekly Tabs_10
+  - first:
+      213: -5415144214068515203
+    second: Colorful Global Friends Weekly Tabs_11
+  - first:
+      213: -4597164286231171699
+    second: Colorful Global Friends Weekly Tabs_12
+  - first:
+      213: 632780504798044269
+    second: Colorful Global Friends Weekly Tabs_13
+  - first:
+      213: 7565680834663728915
+    second: Colorful Global Friends Weekly Tabs_14
+  - first:
+      213: -8920707338060476061
+    second: Colorful Global Friends Weekly Tabs_15
+  - first:
+      213: 5365419128103017411
+    second: Colorful Global Friends Weekly Tabs_16
+  - first:
+      213: 3220013907784290730
+    second: Colorful Global Friends Weekly Tabs_17
+  - first:
+      213: -3091978025381585342
+    second: Colorful Global Friends Weekly Tabs_18
+  - first:
+      213: -7049466109835802586
+    second: Colorful Global Friends Weekly Tabs_19
+  - first:
+      213: -448868571128530386
+    second: Colorful Global Friends Weekly Tabs_20
+  - first:
+      213: -1650888427893775860
+    second: Colorful Global Friends Weekly Tabs_21
+  - first:
+      213: 2026423076483825729
+    second: Colorful Global Friends Weekly Tabs_22
+  - first:
+      213: 7225808958584726390
+    second: Colorful Global Friends Weekly Tabs_23
+  - first:
+      213: 1610683170924166022
+    second: Colorful Global Friends Weekly Tabs_24
+  - first:
+      213: -4255341914288578848
+    second: Colorful Global Friends Weekly Tabs_25
+  - first:
+      213: 5510796256456626649
+    second: Colorful Global Friends Weekly Tabs_26
+  - first:
+      213: -9103637967576720471
+    second: Colorful Global Friends Weekly Tabs_27
+  - first:
+      213: -5355503134264459424
+    second: Colorful Global Friends Weekly Tabs_28
+  - first:
+      213: -6823898732555423002
+    second: Colorful Global Friends Weekly Tabs_29
+  - first:
+      213: 2682135725725219959
+    second: Colorful Global Friends Weekly Tabs_30
+  - first:
+      213: -1919970514120431103
+    second: Colorful Global Friends Weekly Tabs_31
+  - first:
+      213: -2210188433996793153
+    second: Colorful Global Friends Weekly Tabs_32
+  - first:
+      213: 6722769772106343949
+    second: Colorful Global Friends Weekly Tabs_33
+  - first:
+      213: -5815806248843843772
+    second: Colorful Global Friends Weekly Tabs_34
+  - first:
+      213: -1082609739079767841
+    second: Colorful Global Friends Weekly Tabs_35
+  - first:
+      213: -2122229891721255012
+    second: Colorful Global Friends Weekly Tabs_36
+  - first:
+      213: 8498048463634455467
+    second: Colorful Global Friends Weekly Tabs_37
+  - first:
+      213: 2677786482775878309
+    second: Colorful Global Friends Weekly Tabs_38
+  - first:
+      213: -2819622991597623250
+    second: Colorful Global Friends Weekly Tabs_39
+  - first:
+      213: 5776595558097550585
+    second: Colorful Global Friends Weekly Tabs_40
+  - first:
+      213: -9010856700207926746
+    second: Colorful Global Friends Weekly Tabs_41
+  - first:
+      213: -5017874504253315082
+    second: Colorful Global Friends Weekly Tabs_42
+  - first:
+      213: -319266730758289288
+    second: Colorful Global Friends Weekly Tabs_43
+  - first:
+      213: -3305875285423225810
+    second: Colorful Global Friends Weekly Tabs_44
+  - first:
+      213: 670238051908359997
+    second: Colorful Global Friends Weekly Tabs_45
+  - first:
+      213: -3689927784029563965
+    second: Colorful Global Friends Weekly Tabs_46
+  - first:
+      213: 3208913569256462688
+    second: Colorful Global Friends Weekly Tabs_47
+  - first:
+      213: 2422409268991318036
+    second: Colorful Global Friends Weekly Tabs_48
+  - first:
+      213: -8743781417201516499
+    second: Colorful Global Friends Weekly Tabs_49
+  - first:
+      213: -5436217801633495006
+    second: Colorful Global Friends Weekly Tabs_50
+  - first:
+      213: -8635812601837068526
+    second: Colorful Global Friends Weekly Tabs_51
+  - first:
+      213: 7833847465413997630
+    second: Colorful Global Friends Weekly Tabs_52
+  - first:
+      213: 7590741791815496045
+    second: Colorful Global Friends Weekly Tabs_53
+  - first:
+      213: -8812346163278656725
+    second: Colorful Global Friends Weekly Tabs_54
+  - first:
+      213: 4678309535978387886
+    second: Colorful Global Friends Weekly Tabs_55
+  - first:
+      213: -4457737018677495786
+    second: Colorful Global Friends Weekly Tabs_56
+  - first:
+      213: -20806498638474058
+    second: Colorful Global Friends Weekly Tabs_57
+  - first:
+      213: -4512665776529973473
+    second: Colorful Global Friends Weekly Tabs_58
+  - first:
+      213: -1149308299444065102
+    second: Colorful Global Friends Weekly Tabs_59
+  - first:
+      213: -2213098627042626659
+    second: Colorful Global Friends Weekly Tabs_60
+  - first:
+      213: -551926391886534857
+    second: Colorful Global Friends Weekly Tabs_61
+  - first:
+      213: -1416965511565148646
+    second: Colorful Global Friends Weekly Tabs_62
+  - first:
+      213: 7355785872665629192
+    second: Colorful Global Friends Weekly Tabs_63
+  - first:
+      213: 4448013229122838285
+    second: Colorful Global Friends Weekly Tabs_64
+  - first:
+      213: -2957099237341247855
+    second: Colorful Global Friends Weekly Tabs_65
+  - first:
+      213: -6434360195689317184
+    second: Colorful Global Friends Weekly Tabs_66
+  - first:
+      213: -5671428767232321068
+    second: Colorful Global Friends Weekly Tabs_67
+  - first:
+      213: -6176114102465618783
+    second: Colorful Global Friends Weekly Tabs_68
+  - first:
+      213: -2968690631462762811
+    second: Colorful Global Friends Weekly Tabs_69
+  - first:
+      213: -7321075705490485369
+    second: Colorful Global Friends Weekly Tabs_70
+  - first:
+      213: 6834487121993885025
+    second: Colorful Global Friends Weekly Tabs_71
+  - first:
+      213: 8704331596035415400
+    second: Colorful Global Friends Weekly Tabs_72
+  - first:
+      213: 3715376892883104288
+    second: Colorful Global Friends Weekly Tabs_73
+  - first:
+      213: 3176778513791621134
+    second: Colorful Global Friends Weekly Tabs_74
+  - first:
+      213: 3936537753848010325
+    second: Colorful Global Friends Weekly Tabs_75
+  - first:
+      213: 4042328123549476737
+    second: Colorful Global Friends Weekly Tabs_76
+  - first:
+      213: -7377782754349897298
+    second: Colorful Global Friends Weekly Tabs_77
+  - first:
+      213: -8776175298338649691
+    second: Colorful Global Friends Weekly Tabs_78
+  - first:
+      213: -1356542465604681223
+    second: Colorful Global Friends Weekly Tabs_79
+  - first:
+      213: -8784075026996862131
+    second: Colorful Global Friends Weekly Tabs_80
+  - first:
+      213: 880696749309971300
+    second: Colorful Global Friends Weekly Tabs_81
+  - first:
+      213: 5763530727096207708
+    second: Colorful Global Friends Weekly Tabs_82
+  - first:
+      213: 857606475879700575
+    second: Colorful Global Friends Weekly Tabs_83
+  - first:
+      213: -291313472107900133
+    second: Colorful Global Friends Weekly Tabs_84
+  - first:
+      213: 2668608281277112726
+    second: Colorful Global Friends Weekly Tabs_85
+  - first:
+      213: -8961900359535946255
+    second: Colorful Global Friends Weekly Tabs_86
+  - first:
+      213: 1925554419131447746
+    second: Colorful Global Friends Weekly Tabs_87
+  - first:
+      213: -5493730385581281436
+    second: Colorful Global Friends Weekly Tabs_88
+  - first:
+      213: -2375590480854293638
+    second: Colorful Global Friends Weekly Tabs_89
+  - first:
+      213: 6633286149524633951
+    second: Colorful Global Friends Weekly Tabs_90
+  - first:
+      213: 4344647763282726186
+    second: Colorful Global Friends Weekly Tabs_91
+  - first:
+      213: 1254489920450216952
+    second: Colorful Global Friends Weekly Tabs_92
+  - first:
+      213: 3878446443244160438
+    second: Colorful Global Friends Weekly Tabs_93
+  - first:
+      213: -1388076242984262156
+    second: Colorful Global Friends Weekly Tabs_94
+  - first:
+      213: -1219596312702092195
+    second: Colorful Global Friends Weekly Tabs_95
+  - first:
+      213: 2965597007384373679
+    second: Colorful Global Friends Weekly Tabs_96
+  - first:
+      213: -7497708322893654860
+    second: Colorful Global Friends Weekly Tabs_97
+  - first:
+      213: -5985135230033759680
+    second: Colorful Global Friends Weekly Tabs_98
+  - first:
+      213: -6140157102610620640
+    second: Colorful Global Friends Weekly Tabs_99
+  - first:
+      213: -2742333082706962314
+    second: Colorful Global Friends Weekly Tabs_100
+  - first:
+      213: -2505737259029258218
+    second: Colorful Global Friends Weekly Tabs_101
+  - first:
+      213: 1064419070784193983
+    second: Colorful Global Friends Weekly Tabs_102
+  - first:
+      213: 3096329468282129438
+    second: Colorful Global Friends Weekly Tabs_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_0
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 214
+        width: 699
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e390555fbb15a220800000000000000
+      internalID: 2496432077030855654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 682
+        width: 73
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c551cd79e095940800000000000000
+      internalID: 5285271683091225609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_2
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 676
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906a3b3316f5e49f0800000000000000
+      internalID: -482343238998186487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_3
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 683
+        width: 48
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e8a7ab22ab34430800000000000000
+      internalID: 3766058371732114964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_4
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 690
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004daedd4a265dd40800000000000000
+      internalID: 5608497371197133824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_5
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 683
+        width: 69
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2878dac8680bb2bf0800000000000000
+      internalID: -347990454258792574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_6
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 212
+        width: 711
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a3e88d3945e42f0800000000000000
+      internalID: -986758274377434476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_7
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 683
+        width: 40
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14051f9d53385d400800000000000000
+      internalID: 348328813504057409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_8
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 690
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96baa4f8d0e704be0800000000000000
+      internalID: -1495056479583294615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_9
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 693
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3793f658246bb0ad0800000000000000
+      internalID: -2734891951874688653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_10
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 670
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d36582b6d1ef77c0800000000000000
+      internalID: -4071287225885301799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_11
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 647
+        width: 176
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e2fe8270b89d4b0800000000000000
+      internalID: -5415144214068515203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_12
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 215
+        width: 694
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d241140779330c0800000000000000
+      internalID: -4597164286231171699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_13
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 663
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60a749348618c800800000000000000
+      internalID: 632780504798044269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_15
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 682
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3615fa1a0f7433480800000000000000
+      internalID: -8920707338060476061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_16
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 677
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb9aa1154cc57a40800000000000000
+      internalID: 5365419128103017411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_17
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 658
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1dc49b699cfac20800000000000000
+      internalID: 3220013907784290730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_18
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 661
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e11df2e561715d0800000000000000
+      internalID: -3091978025381585342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_19
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 658
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628051b3ce34b2e90800000000000000
+      internalID: -7049466109835802586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_20
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 659
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2afb0ba96c45c9f0800000000000000
+      internalID: -448868571128530386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_21
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 659
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02a69bb8bdd619e0800000000000000
+      internalID: -1650888427893775860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_22
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 667
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14009763d0d4f1c10800000000000000
+      internalID: 2026423076483825729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_23
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 642
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673274fb6fa374460800000000000000
+      internalID: 7225808958584726390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_24
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 616
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b72a86fcb4a5610800000000000000
+      internalID: 1610683170924166022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_25
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 648
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee9ff0231df1f4c0800000000000000
+      internalID: -4255341914288578848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_26
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 635
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d156af6ff74a7c40800000000000000
+      internalID: 5510796256456626649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_27
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 628
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab94da608169a180800000000000000
+      internalID: -9103637967576720471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_28
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 628
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ffca8264e6da5b0800000000000000
+      internalID: -5355503134264459424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_29
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 610
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2bbced144ac41a0800000000000000
+      internalID: -6823898732555423002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_30
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 621
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c7c336b3cd83520800000000000000
+      internalID: 2682135725725219959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_31
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 585
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10aa0a66df4ea55e0800000000000000
+      internalID: -1919970514120431103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_32
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 582
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbab1f05455d351e0800000000000000
+      internalID: -2210188433996793153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_33
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 596
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06e12d2d731c4d50800000000000000
+      internalID: 6722769772106343949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_35
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 586
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8a5cf9d2cc9f0f0800000000000000
+      internalID: -1082609739079767841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_36
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 592
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c972d3458235c82e0800000000000000
+      internalID: -2122229891721255012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_37
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 594
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab5cf69d022fe570800000000000000
+      internalID: 8498048463634455467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_38
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 580
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aae23a5e98692520800000000000000
+      internalID: 2677786482775878309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_39
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 578
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28ac4104dfaed8d0800000000000000
+      internalID: -2819622991597623250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_40
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 578
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fcf08bed079a2050800000000000000
+      internalID: 5776595558097550585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_41
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 192
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622782e929103f280800000000000000
+      internalID: -9010856700207926746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_42
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7ed7669bdec5ab0800000000000000
+      internalID: -5017874504253315082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_43
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 192
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8784d84999cb19bf0800000000000000
+      internalID: -319266730758289288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_44
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 192
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e240b9471fb2f12d0800000000000000
+      internalID: -3305875285423225810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_45
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 192
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3792f605f92d4900800000000000000
+      internalID: 670238051908359997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_46
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 176
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3d2120b3ebaccc0800000000000000
+      internalID: -3689927784029563965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_47
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 136
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0695672c3e9588c20800000000000000
+      internalID: 3208913569256462688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_48
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 136
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41857da45602e9120800000000000000
+      internalID: 2422409268991318036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_49
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 140
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20ca0aa029d7a680800000000000000
+      internalID: -8743781417201516499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_50
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 130
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2280bf336bcae84b0800000000000000
+      internalID: -5436217801633495006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_51
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 130
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fd8a0713e672880800000000000000
+      internalID: -8635812601837068526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_52
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 134
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e347898a3ca67bc60800000000000000
+      internalID: 7833847465413997630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_53
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 134
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61ffd2317bb75960800000000000000
+      internalID: 7590741791815496045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_54
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 118
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2bcff3bad144b580800000000000000
+      internalID: -8812346163278656725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_55
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 97
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea970597cb1bce040800000000000000
+      internalID: 4678309535978387886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_56
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 93
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6187e93bccfe222c0800000000000000
+      internalID: -4457737018677495786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_57
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 98
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b452a7899416bff0800000000000000
+      internalID: -20806498638474058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_58
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 95
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f5ed7a26acf51c0800000000000000
+      internalID: -4512665776529973473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_59
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 97
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc6a32e036dc00f0800000000000000
+      internalID: -1149308299444065102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_60
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 99
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d933832368e7941e0800000000000000
+      internalID: -2213098627042626659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_61
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 95
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737a07deed92758f0800000000000000
+      internalID: -551926391886534857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_62
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 31
+        width: 57
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1efd28ef5de55ce0800000000000000
+      internalID: -1416965511565148646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_63
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 87
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80252105740051660800000000000000
+      internalID: 7355785872665629192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_64
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 83
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fda1e17748abd30800000000000000
+      internalID: 4448013229122838285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_65
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 77
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19642b839e546f6d0800000000000000
+      internalID: -2957099237341247855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_66
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 73
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc76032e7f84b6a0800000000000000
+      internalID: -6434360195689317184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_67
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 75
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d99f20b5990b41b0800000000000000
+      internalID: -5671428767232321068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_68
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 81
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac914e32f80a4aa0800000000000000
+      internalID: -6176114102465618783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_69
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6c1a779971dc6d0800000000000000
+      internalID: -2968690631462762811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_70
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 68
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f4f704f60566a90800000000000000
+      internalID: -7321075705490485369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_71
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 71
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1656d68a3d9f8de50800000000000000
+      internalID: 6834487121993885025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_72
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 59
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d56e4187ffbc870800000000000000
+      internalID: 8704331596035415400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_73
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 65
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022fdf2699baf8330800000000000000
+      internalID: 3715376892883104288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_74
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 63
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0894ac1a3f261c20800000000000000
+      internalID: 3176778513791621134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_75
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 49
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556560ffa3461a630800000000000000
+      internalID: 3936537753848010325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_76
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 37
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187ecbdd20c391830800000000000000
+      internalID: 4042328123549476737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_77
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 21
+        width: 32
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9a8f09ca9dc9990800000000000000
+      internalID: -7377782754349897298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_78
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 54
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a987f77013c43680800000000000000
+      internalID: -8776175298338649691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_79
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 33
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f186e690d79c2de0800000000000000
+      internalID: -1356542465604681223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_80
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 13
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43e87f8d42b81680800000000000000
+      internalID: -8784075026996862131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_81
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 37
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b4671070dd83c00800000000000000
+      internalID: 880696749309971300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_82
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 22
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c594e98e8ac2cff40800000000000000
+      internalID: 5763530727096207708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_83
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 25
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5852e7cb84d6eb00800000000000000
+      internalID: 857606475879700575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_84
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 15
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1319b8c0fb05fbf0800000000000000
+      internalID: -291313472107900133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_85
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 17
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691203ac71dc80520800000000000000
+      internalID: 2668608281277112726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_86
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f51a6dea1fe0a380800000000000000
+      internalID: -8961900359535946255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_87
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 17
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9730cca81f8ba10800000000000000
+      internalID: 1925554419131447746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_88
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 17
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f68a3425952c3b0800000000000000
+      internalID: -5493730385581281436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_89
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 15
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7361e84b05380fd0800000000000000
+      internalID: -2375590480854293638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_90
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 15
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f593febbb9a2e0c50800000000000000
+      internalID: 6633286149524633951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_91
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 23
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d89ac2f1a4b4c30800000000000000
+      internalID: 4344647763282726186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_92
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 15
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f34eb2afe7d86110800000000000000
+      internalID: 1254489920450216952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_93
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 23
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b502f1cd7203d530800000000000000
+      internalID: 3878446443244160438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_94
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 25
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5a3c7e2009cbce0800000000000000
+      internalID: -1388076242984262156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_95
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 16
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5cf3048d9f131fe0800000000000000
+      internalID: -1219596312702092195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_96
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 17
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa96b1c04cae72920800000000000000
+      internalID: 2965597007384373679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_97
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 14
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b41f60410ac2f790800000000000000
+      internalID: -7497708322893654860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_98
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 17
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0427929083780fca0800000000000000
+      internalID: -5985135230033759680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_99
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 17
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f5dc9a5a7c9caa0800000000000000
+      internalID: -6140157102610620640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_100
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 15
+        width: 43
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678137d379641f9d0800000000000000
+      internalID: -2742333082706962314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_101
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 17
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610a9172d35d93dd0800000000000000
+      internalID: -2505737259029258218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_102
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb54e3e518395ce00800000000000000
+      internalID: 1064419070784193983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colorful Global Friends Weekly Tabs_103
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 15
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cc7801f3f58fa20800000000000000
+      internalID: 3096329468282129438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c03848cd4ff0f8f47aa52955812a6d15
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Colorful Global Friends Weekly Tabs_0: 2496432077030855654
+      Colorful Global Friends Weekly Tabs_1: 5285271683091225609
+      Colorful Global Friends Weekly Tabs_10: -4071287225885301799
+      Colorful Global Friends Weekly Tabs_100: -2742333082706962314
+      Colorful Global Friends Weekly Tabs_101: -2505737259029258218
+      Colorful Global Friends Weekly Tabs_102: 1064419070784193983
+      Colorful Global Friends Weekly Tabs_103: 3096329468282129438
+      Colorful Global Friends Weekly Tabs_11: -5415144214068515203
+      Colorful Global Friends Weekly Tabs_12: -4597164286231171699
+      Colorful Global Friends Weekly Tabs_13: 632780504798044269
+      Colorful Global Friends Weekly Tabs_14: 7565680834663728915
+      Colorful Global Friends Weekly Tabs_15: -8920707338060476061
+      Colorful Global Friends Weekly Tabs_16: 5365419128103017411
+      Colorful Global Friends Weekly Tabs_17: 3220013907784290730
+      Colorful Global Friends Weekly Tabs_18: -3091978025381585342
+      Colorful Global Friends Weekly Tabs_19: -7049466109835802586
+      Colorful Global Friends Weekly Tabs_2: -482343238998186487
+      Colorful Global Friends Weekly Tabs_20: -448868571128530386
+      Colorful Global Friends Weekly Tabs_21: -1650888427893775860
+      Colorful Global Friends Weekly Tabs_22: 2026423076483825729
+      Colorful Global Friends Weekly Tabs_23: 7225808958584726390
+      Colorful Global Friends Weekly Tabs_24: 1610683170924166022
+      Colorful Global Friends Weekly Tabs_25: -4255341914288578848
+      Colorful Global Friends Weekly Tabs_26: 5510796256456626649
+      Colorful Global Friends Weekly Tabs_27: -9103637967576720471
+      Colorful Global Friends Weekly Tabs_28: -5355503134264459424
+      Colorful Global Friends Weekly Tabs_29: -6823898732555423002
+      Colorful Global Friends Weekly Tabs_3: 3766058371732114964
+      Colorful Global Friends Weekly Tabs_30: 2682135725725219959
+      Colorful Global Friends Weekly Tabs_31: -1919970514120431103
+      Colorful Global Friends Weekly Tabs_32: -2210188433996793153
+      Colorful Global Friends Weekly Tabs_33: 6722769772106343949
+      Colorful Global Friends Weekly Tabs_34: -5815806248843843772
+      Colorful Global Friends Weekly Tabs_35: -1082609739079767841
+      Colorful Global Friends Weekly Tabs_36: -2122229891721255012
+      Colorful Global Friends Weekly Tabs_37: 8498048463634455467
+      Colorful Global Friends Weekly Tabs_38: 2677786482775878309
+      Colorful Global Friends Weekly Tabs_39: -2819622991597623250
+      Colorful Global Friends Weekly Tabs_4: 5608497371197133824
+      Colorful Global Friends Weekly Tabs_40: 5776595558097550585
+      Colorful Global Friends Weekly Tabs_41: -9010856700207926746
+      Colorful Global Friends Weekly Tabs_42: -5017874504253315082
+      Colorful Global Friends Weekly Tabs_43: -319266730758289288
+      Colorful Global Friends Weekly Tabs_44: -3305875285423225810
+      Colorful Global Friends Weekly Tabs_45: 670238051908359997
+      Colorful Global Friends Weekly Tabs_46: -3689927784029563965
+      Colorful Global Friends Weekly Tabs_47: 3208913569256462688
+      Colorful Global Friends Weekly Tabs_48: 2422409268991318036
+      Colorful Global Friends Weekly Tabs_49: -8743781417201516499
+      Colorful Global Friends Weekly Tabs_5: -347990454258792574
+      Colorful Global Friends Weekly Tabs_50: -5436217801633495006
+      Colorful Global Friends Weekly Tabs_51: -8635812601837068526
+      Colorful Global Friends Weekly Tabs_52: 7833847465413997630
+      Colorful Global Friends Weekly Tabs_53: 7590741791815496045
+      Colorful Global Friends Weekly Tabs_54: -8812346163278656725
+      Colorful Global Friends Weekly Tabs_55: 4678309535978387886
+      Colorful Global Friends Weekly Tabs_56: -4457737018677495786
+      Colorful Global Friends Weekly Tabs_57: -20806498638474058
+      Colorful Global Friends Weekly Tabs_58: -4512665776529973473
+      Colorful Global Friends Weekly Tabs_59: -1149308299444065102
+      Colorful Global Friends Weekly Tabs_6: -986758274377434476
+      Colorful Global Friends Weekly Tabs_60: -2213098627042626659
+      Colorful Global Friends Weekly Tabs_61: -551926391886534857
+      Colorful Global Friends Weekly Tabs_62: -1416965511565148646
+      Colorful Global Friends Weekly Tabs_63: 7355785872665629192
+      Colorful Global Friends Weekly Tabs_64: 4448013229122838285
+      Colorful Global Friends Weekly Tabs_65: -2957099237341247855
+      Colorful Global Friends Weekly Tabs_66: -6434360195689317184
+      Colorful Global Friends Weekly Tabs_67: -5671428767232321068
+      Colorful Global Friends Weekly Tabs_68: -6176114102465618783
+      Colorful Global Friends Weekly Tabs_69: -2968690631462762811
+      Colorful Global Friends Weekly Tabs_7: 348328813504057409
+      Colorful Global Friends Weekly Tabs_70: -7321075705490485369
+      Colorful Global Friends Weekly Tabs_71: 6834487121993885025
+      Colorful Global Friends Weekly Tabs_72: 8704331596035415400
+      Colorful Global Friends Weekly Tabs_73: 3715376892883104288
+      Colorful Global Friends Weekly Tabs_74: 3176778513791621134
+      Colorful Global Friends Weekly Tabs_75: 3936537753848010325
+      Colorful Global Friends Weekly Tabs_76: 4042328123549476737
+      Colorful Global Friends Weekly Tabs_77: -7377782754349897298
+      Colorful Global Friends Weekly Tabs_78: -8776175298338649691
+      Colorful Global Friends Weekly Tabs_79: -1356542465604681223
+      Colorful Global Friends Weekly Tabs_8: -1495056479583294615
+      Colorful Global Friends Weekly Tabs_80: -8784075026996862131
+      Colorful Global Friends Weekly Tabs_81: 880696749309971300
+      Colorful Global Friends Weekly Tabs_82: 5763530727096207708
+      Colorful Global Friends Weekly Tabs_83: 857606475879700575
+      Colorful Global Friends Weekly Tabs_84: -291313472107900133
+      Colorful Global Friends Weekly Tabs_85: 2668608281277112726
+      Colorful Global Friends Weekly Tabs_86: -8961900359535946255
+      Colorful Global Friends Weekly Tabs_87: 1925554419131447746
+      Colorful Global Friends Weekly Tabs_88: -5493730385581281436
+      Colorful Global Friends Weekly Tabs_89: -2375590480854293638
+      Colorful Global Friends Weekly Tabs_9: -2734891951874688653
+      Colorful Global Friends Weekly Tabs_90: 6633286149524633951
+      Colorful Global Friends Weekly Tabs_91: 4344647763282726186
+      Colorful Global Friends Weekly Tabs_92: 1254489920450216952
+      Colorful Global Friends Weekly Tabs_93: 3878446443244160438
+      Colorful Global Friends Weekly Tabs_94: -1388076242984262156
+      Colorful Global Friends Weekly Tabs_95: -1219596312702092195
+      Colorful Global Friends Weekly Tabs_96: 2965597007384373679
+      Colorful Global Friends Weekly Tabs_97: -7497708322893654860
+      Colorful Global Friends Weekly Tabs_98: -5985135230033759680
+      Colorful Global Friends Weekly Tabs_99: -6140157102610620640
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

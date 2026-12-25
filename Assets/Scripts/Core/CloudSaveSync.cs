@@ -39,7 +39,7 @@ namespace Slidoo
             nextSync = 0;
         }
 
-        private bool AtHome => UIManager.Instance != null && UIManager.Instance.CurrentScreen == UIScreen.MainMenu;
+        private bool AtHome => UIManager.Instance != null && UIManager.Instance.CurrentScreen == UIScreen.MainMenu && WorldMetaUI.Instance == null;
         public void Disconnect()
         {
             uid = request = sent = baseline = null;
@@ -104,12 +104,12 @@ namespace Slidoo
             {
                 string local = saves.ExportJson();
                 // No new device changes: pull newer cloud progress. Genuine conflicts: device wins.
-                bool restore = CloudSavePolicy.ShouldRestore(local, baseline, saves.IsPristine, reply.payload);
+                bool restore = CloudSavePolicy.ShouldRestore(local, SaveManager.NormalizeWorldSnapshot(baseline), saves.IsPristine, reply.payload);
                 if (restore)
                 {
                     if (!saves.RestoreCloudJson(reply.payload))
                     { Status = "Cloud save could not be restored"; nextSync = Time.unscaledTime + 300; return; }
-                    Remember(reply.revision, reply.payload);
+                    Remember(reply.revision, saves.ExportJson());
                     Status = "Cloud progress restored";
                 }
                 else

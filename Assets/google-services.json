@@ -12,7 +12,20 @@
           "package_name": "com.GauravGo.Slidoo"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "937200763676-as2pggla75onu83cbkgmdlq4co649lu6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.GauravGo.Slidoo",
+            "certificate_hash": "a5690f444ee639ffefc04e18ece60c7fb00701d3"
+          }
+        },
+        {
+          "client_id": "937200763676-taksc3iel7qujr3a7l4o10pv5dm0og0d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCdBxQms8dtBA0h0ZWoUxKORu5uGAwjUSc"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "937200763676-taksc3iel7qujr3a7l4o10pv5dm0og0d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

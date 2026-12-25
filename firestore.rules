@@ -1,6 +1,17 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
+      allow read: if request.auth != null;
+      allow create, update: if monday.matches('[0-9]{13}')
+        && (int(monday) - 345600000) % 604800000 == 0
+        && request.time.toMillis() >= int(monday)
+        && request.time.toMillis() < int(monday) + 604800000
+        && validLP(uid) && request.resource.data.lp > 0
+        && getAfter(/databases/$(database)/documents/starLeaderboard/$(uid)).data.lp >= request.resource.data.lp;
+    }
+    match /weeklyLeaderboards/{week}/players/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if week.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && validScore(uid, 2147483647)
+        && existsAfter(/databases/$(database)/documents/starLeaderboard/$(uid));
+    }
     // Empty public collection used ONLY for Firestore's authoritative response readTime.
     // Guests can verify time too. Never store player data here; no client can write.
     match /serverClock/{document} {
@@ -25,3 +36,4 @@ service cloud.firestore {
     }
   }
 }
+

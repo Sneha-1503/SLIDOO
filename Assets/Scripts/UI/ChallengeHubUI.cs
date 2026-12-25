@@ -1,5 +1,5 @@
 using System;
-using System.Text;
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -96,6 +96,22 @@ namespace Slidoo
 		[SerializeField]
 		private Color selectedOutlineColor = new Color(1f, 0.9f, 0.25f, 1f);
 
+        [Header("Editable mission cards")]
+        [SerializeField] private ChallengeMissionView[] dailyCards, weeklyCards;
+
+        public bool NeedsCardDesign => cardLayoutInstalled && cardLayoutVersion < 4 && panel &&
+            dailyPage && weeklyPage && dailyPage.transform.Find("Scroll/Content") &&
+            weeklyPage.transform.Find("Scroll/Content");
+
+        public void InstallCardDesign()
+        {
+            if (!NeedsCardDesign) return;
+            ChallengePanelDesign.Play(modesPage.transform, launchButtons, helpButton);
+            dailyCards = ChallengePanelDesign.Missions(dailyPage.transform, dailyRows, dailyChest, false);
+            weeklyCards = ChallengePanelDesign.Missions(weeklyPage.transform, weeklyRows, weeklyChest, true);
+            cardLayoutVersion = 4;
+        }
+
 		private int difficulty;
 
 		private void Start()
@@ -155,6 +171,7 @@ namespace Slidoo
 
 		private void OnEnable()
 		{
+            InstallCardDesign();
 			if (!(SaveManager.Instance == null))
 			{
 				SaveManager.Instance.RefreshDaily();
@@ -196,7 +213,9 @@ namespace Slidoo
 				Outline component = array[i].GetComponent<Outline>();
 				if (component != null)
 				{
-					component.enabled = i == index;
+					component.effectColor = new Color(1f,.69f,.045f);
+                    component.effectDistance = new Vector2(6,-6);
+                    component.enabled = i == index;
 				}
 			}
 		}
@@ -275,27 +294,44 @@ namespace Slidoo
 				}
 				rewardLabels[3].text = num2.ToString();
 			}
-			Rows(dailyRows, ChallengeRules.Daily, challenges.dailyIds, challenges.daily, challenges.dailyPaid, dailyProgress);
-			Rows(weeklyRows, ChallengeRules.Weekly, challenges.weeklyIds, challenges.weekly, challenges.weeklyPaid, weeklyProgress);
-			dailyChest.text = "DAILY TREASURE\n20 coins + 1 power-up\n" + (challenges.dailyChest ? "Collected!" : "Finish all 3 missions to collect.");
-			weeklyChest.text = "WEEKLY TREASURE\n80 coins + 2 power-ups\n" + (challenges.weeklyChest ? "Collected!" : "Finish all 5 missions to collect.");
-			StringBuilder stringBuilder = new StringBuilder("Play streak: ");
-			stringBuilder.Append((challenges.streakDay == SaveManager.Today) ? $"Day {challenges.streakLength} rewarded" : "Play today to earn your reward");
-			streak.text = stringBuilder.ToString();
+			Rows(dailyPage.GetComponent<MissionIconSet>(), dailyCards, dailyRows, ChallengeRules.Daily, challenges.dailyIds, challenges.daily, challenges.dailyPaid, dailyProgress);
+			Rows(weeklyPage.GetComponent<MissionIconSet>(), weeklyCards, weeklyRows, ChallengeRules.Weekly, challenges.weeklyIds, challenges.weekly, challenges.weeklyPaid, weeklyProgress);
+            dailyChest.text = Treasure("Daily", "20 coins + 1 power-up", challenges.dailyChest, challenges.dailyPaid, 3);
+            weeklyChest.text = Treasure("Weekly", "80 coins + 2 power-ups", challenges.weeklyChest, challenges.weeklyPaid, 5);
+            streak.text = challenges.streakDay == SaveManager.Today
+                ? $"Day {challenges.streakLength} streak reward collected"
+                : "Play a puzzle to grow your streak";
 		}
 
-		private static void Rows(TMP_Text[] rows, MissionDefinition[] definitions, int[] ids, MissionStats stats, bool[] paid, RectTransform[] bars)
+		private static string Treasure(string period, string prize, bool collected, bool[] paid, int total)
+        {
+            int done = paid == null ? 0 : Array.FindAll(paid, value => value).Length;
+            string status = collected ? "Collected!" : $"{done} / {total} missions complete";
+            return $"<size=115%>{period} treasure</size>\n{prize}\n<color=#526319>{status}</color>";
+        }
+
+        private static void Rows(MissionIconSet icons, ChallengeMissionView[] cards, TMP_Text[] rows, MissionDefinition[] definitions, int[] ids, MissionStats stats, bool[] paid, RectTransform[] bars)
 		{
 			for (int i = 0; i < rows.Length; i++)
 			{
-				if (i >= ids.Length)
+				var view = cards != null && i < cards.Length ? cards[i] : null;
+                if (ids == null || i >= ids.Length || ids[i] < 0 || ids[i] >= definitions.Length)
 				{
-					rows[i].text = "Connect to load today's missions";
+					if (icons) icons.Show(i, null);
+                    if (view != null) view.Show("Missions offline", "Connect to load missions", 0, 0, 0, false);
+                    else rows[i].text = "Connect to load missions";
 					continue;
 				}
 				MissionDefinition missionDefinition = definitions[ids[i]];
+                if (icons) icons.Show(i, missionDefinition.name);
 				int num = Math.Min(missionDefinition.target, stats.values[(int)missionDefinition.metric]);
-				rows[i].text = $"<b>{missionDefinition.name}</b>  +{missionDefinition.coins} coins\n{Objective(missionDefinition.metric)}\n{num} / {missionDefinition.target}" + (paid[i] ? "  |  Collected" : "");
+				if (view != null)
+                {
+                    view.Show(missionDefinition.name, Objective(missionDefinition.metric), num, missionDefinition.target,
+                        missionDefinition.coins, paid != null && i < paid.Length && paid[i]);
+                    continue;
+                }
+                rows[i].text = $"<b>{missionDefinition.name}</b>  +{missionDefinition.coins} coins\n{Objective(missionDefinition.metric)}\n{num} / {missionDefinition.target}" + (paid[i] ? "  |  Collected" : "");
 				if (bars != null && i < bars.Length && bars[i] != null)
 				{
 					bars[i].anchorMax = new Vector2(Mathf.Clamp01((float)num / (float)missionDefinition.target), 1f);
@@ -318,7 +354,7 @@ namespace Slidoo
 				MissionMetric.MarathonRounds => "Marathon rounds cleared", 
 				MissionMetric.MarathonWins => "Full marathons cleared", 
 				MissionMetric.Master => "Master puzzles solved", 
-				MissionMetric.DailySets => "Days with all daily missions done", 
+				MissionMetric.DailySets => "Daily sets completed", 
 				_ => "Special challenges won", 
 			};
 		}

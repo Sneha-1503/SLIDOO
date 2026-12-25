@@ -18,8 +18,9 @@ namespace Slidoo
 
 		private void HandleBackPress()
 		{
+			if (WorldMetaUI.CloseOnBack()) return;
 			UIManager instance = UIManager.Instance;
-			if (instance == null || instance.CloseProfileOnBack() || instance.CloseDailyStreakOnBack() || instance.CloseChallengesOnBack())
+			if (instance == null || instance.CloseFirstRunPopup() || instance.CloseProfileOnBack() || instance.CloseDailyStreakOnBack() || instance.CloseChallengesOnBack())
 			{
 				return;
 			}

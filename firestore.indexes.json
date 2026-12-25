@@ -1,0 +1,31 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "starLeaderboard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "lp",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "stars",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "moves",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "millis",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "achievedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

@@ -28,6 +28,20 @@ namespace Slidoo
 	[Serializable]
 	public class GameSaveData
 	{
+		// Receipts belong only to the current save operation, never to cloud data.
+		[NonSerialized] internal System.Collections.Generic.List<string> rewardLines;
+
+		internal void RecordReward(string line)
+		{
+			(rewardLines ??= new System.Collections.Generic.List<string>()).Add(line);
+		}
+
+		internal void GrantCoins(int amount, string dailyPopupTitle = null)
+		{
+			coins += amount;
+			if (amount > 0 && dailyPopupTitle != null) RecordReward($"{dailyPopupTitle}   +{amount} coins");
+		}
+
 		public ModeSave[] modes;
 
 		public PlayerProfileData profile = new PlayerProfileData();
@@ -38,9 +52,13 @@ namespace Slidoo
 
 		public int coins;
 
+		public LeaderboardPoints leaderboard;
+
 		public ChallengeSave challenges = new ChallengeSave();
 
 		public EconomyState economy = new EconomyState();
+
+		public WorldMetaSave worldMeta = new WorldMetaSave();
 
 		public bool vibrationEnabled = true;
 
@@ -56,6 +74,29 @@ namespace Slidoo
 			}
 		}
 	}
+}
+
+namespace Slidoo
+{
+    [Serializable]
+    public class WorldMetaSave
+    {
+        public int schemaVersion = 1;
+        public int[] completedLevelIds = new int[0];
+        public WorldIslandSave[] islands = new WorldIslandSave[6];
+        public int lastIsland;
+        public bool reducedMotion;
+    }
+
+    [Serializable]
+    public class WorldIslandSave
+    {
+        public int completedProjects;
+        public bool taskActive;
+        public int[] layout;
+        public int moves;
+        public int[] undoLayout;
+    }
 }
 
 

@@ -252,22 +252,6 @@ public static class SlidooSceneBuilder
 		return gameObject;
 	}
 
-	[InitializeOnLoadMethod]
-	private static void UpdateOpenLegacyLevelSelect()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, (EditorApplication.CallbackFunction)delegate
-		{
-			if (!EditorApplication.isPlayingOrWillChangePlaymode)
-			{
-				LevelSelectUI levelSelectUI = UnityEngine.Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
-				if (levelSelectUI != null && levelSelectUI.gameObject.scene.path == "Assets/Scenes/SampleScene.unity" && levelSelectUI.transform.Find("LevelCountBadge") == null)
-				{
-					UpdateLevelSelect();
-				}
-			}
-		});
-	}
-
 	[MenuItem("Slidoo/Update Level Select")]
 	private static void UpdateLevelSelect()
 	{

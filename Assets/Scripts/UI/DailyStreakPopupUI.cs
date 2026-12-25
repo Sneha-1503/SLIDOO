@@ -65,6 +65,11 @@ namespace Slidoo
 		[SerializeField]
 		private GameObject[] milestoneHighlights;
 
+		[SerializeField, Range(.2f, 1f)] private float badgeRevealSeconds = .42f;
+		private Transform[] revealTargets;
+		private Vector3[] baseScales;
+		private float revealStart;
+
 		private static readonly int[] MilestoneDays = new int[5] { 7, 30, 90, 180, 365 };
 
 		private static readonly string[] MilestoneNames = new string[5] { "Perfect Week", "Perfect Month", "Puzzle Pro", "Unstoppable", "SLIDOO Legend" };
@@ -89,11 +94,21 @@ namespace Slidoo
 				SaveManager.Instance.RefreshDaily();
 				SaveManager.Instance.OnDataSaved += Refresh;
 				Refresh();
+				if (SaveManager.Instance.Data.worldMeta?.reducedMotion != true)
+				{
+					var icons = streakHeading ? milestoneBadges : dayCards;
+					if (icons == null) return;
+					revealTargets = Array.ConvertAll(icons, icon => icon ? icon.transform : null);
+					baseScales = Array.ConvertAll(revealTargets, item => item ? item.localScale : Vector3.one);
+					revealStart = Time.unscaledTime;
+					AnimateBadges();
+				}
 			}
 		}
 
 		private void OnDisable()
 		{
+			RestoreBadges();
 			if (SaveManager.Instance != null)
 			{
 				SaveManager.Instance.OnDataSaved -= Refresh;
@@ -102,6 +117,7 @@ namespace Slidoo
 
 		private void LateUpdate()
 		{
+			AnimateBadges();
 			if (SaveManager.Instance != null && !SaveManager.Instance.DailyRewardsReady && status != null)
 			{
 				status.text = "Connect to verify today's reward. Your puzzle progress is saved.";
@@ -111,6 +127,29 @@ namespace Slidoo
 				Vector2 size = ((RectTransform)base.transform).rect.size;
 				panel.localScale = Vector3.one * Mathf.Min(size.x * 0.94f / panel.rect.width, size.y * 0.94f / panel.rect.height);
 			}
+		}
+
+		private void AnimateBadges()
+		{
+			if (revealTargets == null) return;
+			float elapsed = Time.unscaledTime - revealStart;
+			for (int i = 0; i < revealTargets.Length; i++)
+			{
+				if (!revealTargets[i]) continue;
+				float t = Mathf.Clamp01((elapsed - i * .065f) / Mathf.Max(.2f, badgeRevealSeconds));
+				float u = 1 - t;
+				revealTargets[i].localScale = baseScales[i] * (1 + u * u * (1.6f - 2.4f * u));
+			}
+			if (elapsed >= badgeRevealSeconds + revealTargets.Length * .065f) RestoreBadges();
+		}
+
+		private void RestoreBadges()
+		{
+			if (revealTargets == null) return;
+			for (int i = 0; i < revealTargets.Length; i++)
+				if (revealTargets[i]) revealTargets[i].localScale = baseScales[i];
+			revealTargets = null;
+			baseScales = null;
 		}
 
 		private void Refresh()

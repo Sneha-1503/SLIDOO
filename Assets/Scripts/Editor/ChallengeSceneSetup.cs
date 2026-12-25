@@ -8,19 +8,6 @@ using UnityEngine.UI;
 
 public static class ChallengeSceneSetup
 {
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-		EditorApplication.playModeStateChanged += delegate(PlayModeStateChange state)
-		{
-			if (state == PlayModeStateChange.EnteredEditMode)
-			{
-				EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-			}
-		};
-	}
-
 	[MenuItem("Slidoo/Setup Challenges")]
 	public static void Setup()
 	{
@@ -38,6 +25,7 @@ public static class ChallengeSceneSetup
 			SerializedObject serializedObject = new SerializedObject(uIManager);
 			if (serializedObject.FindProperty("challengeHub").objectReferenceValue != null)
 			{
+				RepairResultReferences(uIManager.GetComponent<ChallengeRuntime>());
 				continue;
 			}
 			GameObject gameObject = serializedObject.FindProperty("settingsPopup").objectReferenceValue as GameObject;
@@ -141,6 +129,29 @@ public static class ChallengeSceneSetup
 				EditorSceneManager.MarkSceneDirty(uIManager.gameObject.scene);
 				Debug.Log("[SLIDOO] Challenges installed. Save scene. ChallengeConfig on SaveManager is editable.");
 			}
+		}
+	}
+
+	// Repair prefab replacements without rebuilding the authored hub or popup design.
+	public static void RepairResultReferences(ChallengeRuntime runtime)
+	{
+		if (runtime == null) return;
+		var serialized = new SerializedObject(runtime);
+		var popup = serialized.FindProperty("resultPopup").objectReferenceValue as GameObject;
+		var panel = popup != null ? popup.transform.Find("Panel") : null;
+		if (panel == null) return;
+		Undo.RecordObject(runtime, "Repair challenge result references");
+		Bind("resultPanel", panel as RectTransform);
+		Bind("resultTitle", panel.Find("Title")?.GetComponent<TMP_Text>());
+		Bind("resultDetails", panel.Find("Details")?.GetComponent<TMP_Text>());
+		Bind("actionButton", panel.Find("Continue")?.GetComponent<Button>());
+		Bind("actionLabel", panel.Find("Continue")?.GetComponentInChildren<TMP_Text>(true));
+		Bind("menuButton", panel.Find("Menu")?.GetComponent<Button>());
+		if (serialized.ApplyModifiedProperties()) EditorSceneManager.MarkSceneDirty(runtime.gameObject.scene);
+		void Bind(string field, UnityEngine.Object value)
+		{
+			var property = serialized.FindProperty(field);
+			if (property.objectReferenceValue == null && value != null) property.objectReferenceValue = value;
 		}
 	}
 

@@ -7,9 +7,6 @@ using Slidoo;
 
 public static class GoogleLoginSetup
 {
-    [InitializeOnLoadMethod]
-    private static void Schedule() => EditorApplication.delayCall += InstallEditablePopup;
-
     [MenuItem("Slidoo/Setup Editable Login Popup")]
     public static void InstallEditablePopup()
     {

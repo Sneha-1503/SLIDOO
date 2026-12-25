@@ -8,12 +8,6 @@ using UnityEngine.UI;
 
 public static class SlidooInteractionSetup
 {
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Apply));
-	}
-
 	[MenuItem("Slidoo/Apply Amber Level Tiles")]
 	public static void ApplyAmberTiles()
 	{

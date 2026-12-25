@@ -29,6 +29,9 @@ namespace Slidoo
 		[SerializeField]
 		private bool applyLayout = true;
 
+		[Tooltip("For top-aligned HUDs, opt in to the device safe area. Leave off to match the parent layout in Edit and Play Mode.")]
+		[SerializeField] private bool respectTopSafeArea;
+
 		private void OnEnable()
 		{
 			Refresh();
@@ -56,7 +59,8 @@ namespace Slidoo
 			Rect rect = rectTransform2.rect;
 			Vector2 localPoint = rect.min;
 			Vector2 localPoint2 = rect.max;
-			if (Application.isPlaying)
+			bool topAligned = Mathf.Approximately(position.y, 1f) && Mathf.Approximately(pivot.y, 1f);
+			if (Application.isPlaying && (!topAligned || respectTopSafeArea))
 			{
 				Rect safeArea = Screen.safeArea;
 				if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform2, safeArea.min, cam, out localPoint) || !RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform2, safeArea.max, cam, out localPoint2))

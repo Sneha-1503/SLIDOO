@@ -32,6 +32,8 @@ import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.Source;
 import com.unity3d.player.UnityPlayer;
 import java.util.HashMap;
+import java.util.ArrayList;
+import com.google.firebase.firestore.FieldPath;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -55,50 +57,212 @@ public final class SlidooLeaderboard {
         SlidooLeaderboard.send(target, request, state, false, 0L, 0L, new JSONArray());
     }
 
-    public static void load(String target, String request, String uid, String name, long stars, int avatar, boolean join) {
+    // Highest points, highest stars, lowest moves, lowest elapsed milliseconds.
+    private static final String[] FIELDS = {"lp", "stars", "moves", "millis"};
+
+    static int compare(long[] a, long[] b) {
+        for (int i = 0; i < FIELDS.length; i++) {
+            int c = Long.compare(a[i], b[i]);
+            if (c != 0) return i < 2 ? c : -c;
+        }
+        return 0;
+    }
+
+    private static long[] values(DocumentSnapshot doc) {
+        long[] score = new long[4];
+        for (int i = 0; i < score.length; i++) {
+            Long n = doc.getLong(FIELDS[i]);
+            score[i] = n == null ? 0L : n;
+        }
+        return score;
+    }
+
+    private static JSONObject row(DocumentSnapshot doc) throws Exception {
+        JSONObject out = new JSONObject().put("id", doc.getId()).put("name", doc.getString("name"))
+                .put("avatar", doc.getLong("avatar"));
+        if (doc.contains("lp")) {
+            long[] score = values(doc);
+            for (int i=0; i<4; i++) out.put(FIELDS[i], score[i]);
+            com.google.firebase.Timestamp at = doc.getTimestamp("achievedAt");
+            out.put("achieved", at.getSeconds() * 1000000L + at.getNanoseconds()/1000);
+        }
+        return out;
+    }
+
+    private static void publish(com.google.firebase.firestore.Transaction tx, DocumentSnapshot doc,
+            String name, long[] score, long avatar) {
+        boolean improved = !doc.contains("lp") || compare(score, values(doc)) > 0;
+        HashMap<String,Object> entry = new HashMap<>();
+        if (improved) {
+            for (int i=0; i<4; i++) entry.put(FIELDS[i], score[i]);
+            entry.put("achievedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+        } else if (name.equals(doc.getString("name")) && Long.valueOf(avatar).equals(doc.getLong("avatar"))) return;
+        entry.put("name", name);
+        entry.put("avatar", avatar);
+        if (improved) tx.set(doc.getReference(), entry);
+        else tx.update(doc.getReference(), entry);
+    }
+
+    private static CollectionReference weekly(FirebaseFirestore db, long monday) {
+        return monday <= 0 ? null : db.collection("weeklyLeaderboards")
+            .document(Long.toString(monday)).collection("starLeaderboard");
+    }
+
+    private static com.google.android.gms.tasks.Task<Boolean> submit(FirebaseFirestore db, String uid,
+            String name, long[] score, int avatar, boolean join, CollectionReference week, long[] weeklyScore) {
+        DocumentReference mine = db.collection("starLeaderboard").document(uid);
+        return db.runTransaction(tx -> {
+            DocumentSnapshot previous = tx.get(mine);
+            if (!previous.exists() && !join) return false;
+            DocumentSnapshot current = week == null ? null : tx.get(week.document(uid));
+            String player = name == null ? previous.getString("name") : name;
+            long icon = name == null ? previous.getLong("avatar") : avatar;
+            publish(tx, previous, player, score, icon);
+            if (current != null && weeklyScore[0] > 0) publish(tx, current, player, weeklyScore, icon);
+            return true;
+        });
+    }
+
+    // No automatic enrollment. A failed upload is retried when the board is opened.
+    public static void sync(String uid, long[] score, long monday, long[] weeklyScore) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !uid.equals(user.getUid())) return;
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        submit(db, uid, null, score, 0, false, weekly(db,monday), weeklyScore)
+            .addOnFailureListener(e -> android.util.Log.w("Slidoo", "LP sync pending", e));
+    }
+
+    public static void shareCode(String code) {
+        android.app.Activity activity = UnityPlayer.currentActivity;
+        android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, "Add me in Slidoo! My friend code is " + code
+                + "\nhttps://play.google.com/store/apps/details?id=" + activity.getPackageName());
+        activity.runOnUiThread(() -> activity.startActivity(android.content.Intent.createChooser(intent, "Share friend code")));
+    }
+
+    // All changes use the caller's own link as the transaction precondition.
+    // Rules require the matching write in the other player's private list.
+    public static void social(String target, String request, String uid, String action, String value) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !uid.equals(user.getUid())) {
+            send(target, request, "UNAUTHENTICATED", false, 0, 0, new JSONArray());
+            return;
+        }
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        CollectionReference players = db.collection("socialPlayers");
+        CollectionReference codes = db.collection("friendCodes");
+        DocumentReference me = players.document(uid);
+        CollectionReference links = me.collection("links");
+        db.runTransaction(tx -> {
+            if ("list".equals(action)) {
+                DocumentSnapshot profile = tx.get(me);
+                if (profile.exists()) return profile.getString("code");
+                String code = java.util.UUID.randomUUID().toString().substring(0,11).replace("-","").toUpperCase(java.util.Locale.ROOT);
+                DocumentReference reservation = codes.document(code);
+                if (tx.get(reservation).exists()) return "RETRY";
+                tx.set(reservation, java.util.Collections.singletonMap("uid", uid));
+                tx.set(me, java.util.Collections.singletonMap("code", code));
+                return code;
+            }
+            String peer = value;
+            if ("code".equals(action)) {
+                if (!value.matches("[A-F0-9]{10}")) return "INVALID";
+                peer = tx.get(codes.document(value)).getString("uid");
+            }
+            if (peer == null || peer.isEmpty()) return "INVALID";
+            if (peer.equals(uid)) return "SELF";
+            DocumentReference mine = links.document(peer);
+            DocumentReference theirs = players.document(peer).collection("links").document(uid);
+            String status = tx.get(mine).getString("status");
+            if ("code".equals(action) || "invite".equals(action)) {
+                if (status != null) return "EXISTS";
+                tx.set(mine, java.util.Collections.singletonMap("status", "sent"));
+                tx.set(theirs, java.util.Collections.singletonMap("status", "incoming"));
+            } else if ("accept".equals(action) && "incoming".equals(status)) {
+                tx.update(mine, "status", "accepted");
+                tx.update(theirs, "status", "accepted");
+            } else if (("reject".equals(action) && "incoming".equals(status))
+                    || ("cancel".equals(action) && "sent".equals(status))
+                    || ("remove".equals(action) && "accepted".equals(status))) {
+                tx.delete(mine);
+                tx.delete(theirs);
+            } else return "STALE";
+            return "DONE";
+        }).addOnSuccessListener(result -> {
+            if (!"list".equals(action) || "RETRY".equals(result)) {
+                send(target, request, result, false, 0, 0, new JSONArray());
+                return;
+            }
+            links.get(Source.SERVER).addOnSuccessListener(snapshot -> {
+                ArrayList<com.google.android.gms.tasks.Task<DocumentSnapshot>> reads = new ArrayList<>();
+                HashMap<String,String> states = new HashMap<>();
+                for (DocumentSnapshot link : snapshot) {
+                    states.put(link.getId(), link.getString("status"));
+                    reads.add(db.collection("starLeaderboard").document(link.getId()).get(Source.SERVER));
+                }
+                com.google.android.gms.tasks.Tasks.whenAll(reads).addOnSuccessListener(ignored -> {
+                    try {
+                        JSONArray contacts = new JSONArray();
+                        for (com.google.android.gms.tasks.Task<DocumentSnapshot> read : reads) {
+                            DocumentSnapshot d = read.getResult();
+                            if (d.exists()) contacts.put(row(d).put("status",states.get(d.getId())));
+                        }
+                        JSONObject reply = new JSONObject().put("request", request).put("state","CONTACTS")
+                                .put("code",result).put("rows",contacts);
+                        UnityPlayer.UnitySendMessage(target, "OnLeaderboardResult", reply.toString());
+                    } catch (Exception e) { fail(target,request,e); }
+                }).addOnFailureListener(e -> fail(target,request,e));
+            }).addOnFailureListener(e -> fail(target,request,e));
+        }).addOnFailureListener(e -> fail(target,request,e));
+    }
+
+    public static void load(String target, String request, String uid, String name, long[] score,
+            int avatar, boolean join, String tab, long monday, long[] weeklyScore) {
         try {
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
             if (user == null || !uid.equals(user.getUid())) {
-                SlidooLeaderboard.send(target, request, "UNAUTHENTICATED", false, 0L, 0L, new JSONArray());
+                send(target, request, "UNAUTHENTICATED", false, 0, 0, new JSONArray());
                 return;
             }
             FirebaseFirestore db = FirebaseFirestore.getInstance();
-            CollectionReference board = db.collection("starLeaderboard");
-            DocumentReference mine = board.document(uid);
-            db.runTransaction(transaction -> {
-                DocumentSnapshot previous = transaction.get(mine);
-                if (!previous.exists() && !join) {
-                    return -1L;
-                }
-                Long oldStars = previous.getLong("stars");
-                long best = Math.max(stars, oldStars == null ? 0L : oldStars);
-                if (!(previous.exists() && oldStars != null && best == oldStars && name.equals(previous.getString("name")) && Long.valueOf(avatar).equals(previous.getLong("avatar")))) {
-                    HashMap<String, Object> entry = new HashMap<String, Object>();
-                    entry.put("name", name);
-                    entry.put("stars", best);
-                    entry.put("avatar", Long.valueOf(avatar));
-                    transaction.set(mine, entry);
-                }
-                return best;
-            }).addOnSuccessListener(best -> board.orderBy("stars", Query.Direction.DESCENDING).limit(15L).get(Source.SERVER).addOnSuccessListener(result -> {
-                JSONArray rows = new JSONArray();
-                try {
-                    for (DocumentSnapshot entry : result) {
-                        rows.put((Object)new JSONObject().put("name", (Object)entry.getString("name")).put("stars", (Object)entry.getLong("stars")).put("avatar", (Object)entry.getLong("avatar")).put("mine", uid.equals(entry.getId())));
-                    }
-                    if (best < 0L) {
-                        SlidooLeaderboard.send(target, request, "ok", false, 0L, 0L, rows);
-                        return;
-                    }
-                    board.whereGreaterThan("stars", best).count().get(AggregateSource.SERVER).addOnSuccessListener(higher -> SlidooLeaderboard.send(target, request, "ok", true, best, higher.getCount() + 1L, rows)).addOnFailureListener(error -> SlidooLeaderboard.send(target, request, "ok", true, best, 0L, rows));
-                }
-                catch (Exception error2) {
-                    SlidooLeaderboard.fail(target, request, error2);
-                }
-            }).addOnFailureListener(error -> SlidooLeaderboard.fail(target, request, error))).addOnFailureListener(error -> SlidooLeaderboard.fail(target, request, error));
-        }
-        catch (Exception error2) {
-            SlidooLeaderboard.fail(target, request, error2);
-        }
+            CollectionReference week = weekly(db, monday);
+            boolean friends = "Friends".equals(tab);
+            CollectionReference selected = "Weekly".equals(tab) ? week : db.collection("starLeaderboard");
+            if (selected == null) throw new IllegalArgumentException("Missing server week");
+            Query ordered = selected.orderBy("lp", Query.Direction.DESCENDING)
+                .orderBy("stars", Query.Direction.DESCENDING).orderBy("moves")
+                .orderBy("millis").orderBy("achievedAt");
+            Query top = friends ? selected.whereEqualTo(FieldPath.documentId(), uid) : ordered.limit(TOP_COUNT);
+            submit(db,uid,name,score,avatar,join,week,weeklyScore).addOnSuccessListener(joined ->
+                top.get(Source.SERVER).addOnSuccessListener(result -> {
+                    try {
+                        JSONArray rows = new JSONArray();
+                        for (DocumentSnapshot d : result)
+                            rows.put(row(d).put("mine",uid.equals(d.getId())));
+                        if (!joined) {
+                            send(target,request,"ok",false,0,0,rows);
+                            return;
+                        }
+                        selected.document(uid).get(Source.SERVER).addOnSuccessListener(mine -> {
+                            if (!mine.exists() || !mine.contains("lp")) {
+                                send(target,request,"ok",true,0,0,rows);
+                                return;
+                            }
+                            long[] v = values(mine);
+                            if (friends) {
+                                send(target,request,"ok",true,v[0],1,rows);
+                                return;
+                            }
+                            // A field cursor excludes all exact ties, including those outside the top 15.
+                            ordered.endBefore(v[0],v[1],v[2],v[3],mine.getTimestamp("achievedAt"))
+                                .count().get(AggregateSource.SERVER)
+                                .addOnSuccessListener(higher -> send(target,request,"ok",true,v[0],higher.getCount()+1,rows))
+                                .addOnFailureListener(e -> fail(target,request,e));
+                        }).addOnFailureListener(e -> fail(target,request,e));
+                    } catch (Exception e) { fail(target,request,e); }
+                }).addOnFailureListener(e -> fail(target,request,e))
+            ).addOnFailureListener(e -> fail(target,request,e));
+        } catch (Exception e) { fail(target,request,e); }
     }
 }

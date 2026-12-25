@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 namespace Slidoo
 {
-	[ExecuteAlways]
 	public class ModeSelectUI : MonoBehaviour
 	{
 		private struct RectState
@@ -55,11 +54,11 @@ namespace Slidoo
 		private Button backButton;
 
 		[Header("Layout control")]
-		[Tooltip("Enable to arrange and resize the header/cards automatically. Disable to edit their RectTransforms manually in both Scene and Play mode.")]
+		[Tooltip("Enable the generated layout. Disable to preserve and uniformly fit your manual composition in Play mode. Scene editing is always free.")]
 		[SerializeField]
 		private bool automaticLayout;
 
-		[Tooltip("Fit the title and all mode cards on screen, without scrolling.")]
+		[Tooltip("Fit the title and all mode cards on screen, without scrolling. With Automatic Layout off, scales the manual composition as one object without changing card proportions or spacing.")]
 		[SerializeField]
 		private bool fitAllCardsWithoutScroll = true;
 
@@ -124,8 +123,75 @@ namespace Slidoo
 		[SerializeField]
 		private RectTransform titleImage;
 
+		private bool manualLayoutCaptured;
+		private Vector3 manualContentScale;
+		private Vector2 manualPosition;
+		private Bounds cardBounds;
+		private readonly Vector3[] corners = new Vector3[4];
+
+		private void FitManualLayout()
+		{
+			if (!listContent || !listViewport || listContent.parent != listViewport) return;
+			RectTransform screen = (RectTransform)transform;
+			if (screen.rect.width <= 0 || screen.rect.height <= 0) return;
+
+			if (!manualLayoutCaptured)
+			{
+				manualContentScale = listContent.localScale;
+				manualPosition = listContent.anchoredPosition;
+				// Include both artwork states, excluding invisible text boxes outside the cards.
+				cardBounds = new Bounds(listContent.rect.center, Vector3.zero);
+				foreach (ModeButtonUI button in modeButtons)
+				{
+					if (!button) continue;
+					((RectTransform)button.transform).GetWorldCorners(corners);
+					foreach (Vector3 corner in corners)
+						cardBounds.Encapsulate(listContent.InverseTransformPoint(corner));
+				}
+				foreach (Image image in listContent.GetComponentsInChildren<Image>(true))
+				{
+					if (!image.sprite) continue;
+					image.rectTransform.GetWorldCorners(corners);
+					foreach (Vector3 corner in corners)
+						cardBounds.Encapsulate(listContent.InverseTransformPoint(corner));
+				}
+				if (listViewport.TryGetComponent(out ScrollRect scroll))
+				{
+					scroll.StopMovement();
+					scroll.enabled = false;
+				}
+				if (listViewport.TryGetComponent(out RectMask2D mask)) mask.enabled = false;
+				manualLayoutCaptured = true;
+			}
+
+			// Keep the authored top anchor. Only shrink when the header or bottom limits the grid.
+			Rect area = listViewport.rect;
+			float top = area.yMax + manualPosition.y + cardBounds.max.y * manualContentScale.y;
+			if (titleImage && titleImage.gameObject.activeInHierarchy)
+			{
+				titleImage.GetWorldCorners(corners);
+				float headerBottom = listViewport.InverseTransformPoint(corners[0]).y;
+				top = Mathf.Min(top, headerBottom - screen.rect.height * gapFraction);
+			}
+			float bottom = listViewport.InverseTransformPoint(screen.TransformPoint(
+				new Vector3(0, screen.rect.yMin + screen.rect.height * bottomSpace, 0))).y;
+			float height = cardBounds.size.y * manualContentScale.y;
+			if (top <= bottom || height <= 0) return;
+			float fit = Mathf.Min(1f, (top - bottom) / height);
+			float x = area.center.x + manualPosition.x;
+			// The content has extra horizontal padding. Fit the visible cards, not that padding.
+			if (cardBounds.max.x > 0)
+				fit = Mathf.Min(fit, (area.xMax - x) / (cardBounds.max.x * manualContentScale.x));
+			if (cardBounds.min.x < 0)
+				fit = Mathf.Min(fit, (area.xMin - x) / (cardBounds.min.x * manualContentScale.x));
+			listContent.localScale = manualContentScale * Mathf.Max(0f, fit);
+			listContent.anchoredPosition = new Vector2(manualPosition.x,
+				top - area.yMax - cardBounds.max.y * listContent.localScale.y);
+		}
+
 		private void OnEnable()
 		{
+			layoutDirty = true;
 			ApplyLayout();
 			if (Application.isPlaying)
 			{
@@ -133,13 +199,29 @@ namespace Slidoo
 			}
 		}
 
+		private Vector2 lastLayoutSize;
+		private bool layoutDirty = true;
+
+		private void OnValidate() => layoutDirty = true;
+
 		private void LateUpdate()
 		{
+			if (!transform.parent) return;
+			Vector2 size = ((RectTransform)transform).rect.size;
+			if (Application.isPlaying && !layoutDirty && size == lastLayoutSize) return;
+			lastLayoutSize = size;
+			layoutDirty = false;
 			ApplyLayout();
 		}
 
 		private void ApplyLayout()
 		{
+			if (!Application.isPlaying) return;
+			if (!automaticLayout)
+			{
+				if (fitAllCardsWithoutScroll) FitManualLayout();
+				return;
+			}
 			if (modeButtons == null || modeButtons.Length == 0)
 			{
 				return;

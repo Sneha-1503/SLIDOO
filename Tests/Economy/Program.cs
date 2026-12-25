@@ -20,6 +20,7 @@ class Program
     {
         var s = Fresh();
         Check(s.coins == 110, "Welcome plus first daily login");
+        Check(s.rewardLines?.Count == 1 && s.rewardLines[0].StartsWith("Daily login"), "Only daily login shows on first launch");
         EconomyRules.Initialize(s, config, "2026-11-27");
         Check(s.coins == 110, "Initialization is idempotent");
         Check(EconomyRules.BuyPowerup(s, config, Powerup.Undo), "Buy Undo");
@@ -30,6 +31,7 @@ class Program
         Check(!EconomyRules.Consume(s, config, Powerup.Undo), "Empty stock rejected");
         s.economy.previewStock = 3;
         EconomyRules.Spin(s, 3);
+        Check(s.rewardLines.Count == 1, "Spin uses its own result message");
         EconomyRules.Initialize(s, config, "2026-11-28");
         Check(s.coins == 105 && !s.economy.spinClaimed, "New day grants login and spin");
         Check(EconomyRules.Available(s, config, Powerup.Undo) == 2, "Free allowance resets");
@@ -49,6 +51,7 @@ class Program
             Check(s.coins == 110 + config.LevelReward(mode, 3), "No duplicate full award");
             for (int i = 0; i < 5; i++) Check(EconomyRules.AwardLevel(s, config, mode, 0, 1) == 5, "Replay reward");
             Check(EconomyRules.AwardLevel(s, config, mode, 0, 3) == 0, "Replay daily cap");
+            Check(s.rewardLines.Count == 1, "Level rewards and replays do not queue popups");
         }
         s = Fresh();
         for (int i = 0; i < 10; i++)

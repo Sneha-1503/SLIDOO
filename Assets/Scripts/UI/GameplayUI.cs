@@ -124,7 +124,8 @@ namespace Slidoo
 		private void RefreshAdditionalHud()
 		{
 			RefreshPowerupCounts();
-			if (levelNumberText != null && GameManager.Instance != null)
+			if (levelNumberText != null && GameManager.Instance != null &&
+				(!ChallengeRuntime.Instance || !ChallengeRuntime.Instance.Active))
 			{
 				string text = ((string.IsNullOrWhiteSpace(levelNumberFormat) || !levelNumberFormat.Contains("{0}") || levelNumberFormat == "{0}") ? "Level {0}" : levelNumberFormat);
 				levelNumberText.text = text.Replace("{0}", (GameManager.Instance.CurrentLevelIndex + 1).ToString());
@@ -368,7 +369,7 @@ namespace Slidoo
 			if (!(GameManager.Instance == null))
 			{
 				GameManager.Instance.OnMoveCountChanged += RefreshMoves;
-				GameManager.Instance.OnTimeChanged += RefreshTimer;
+				GameManager.Instance.OnTimeChanged += RefreshNormalTimer;
 				GameManager.Instance.OnLevelWon += OnWin;
 			}
 		}
@@ -383,7 +384,7 @@ namespace Slidoo
 			if (!(GameManager.Instance == null))
 			{
 				GameManager.Instance.OnMoveCountChanged -= RefreshMoves;
-				GameManager.Instance.OnTimeChanged -= RefreshTimer;
+				GameManager.Instance.OnTimeChanged -= RefreshNormalTimer;
 				GameManager.Instance.OnLevelWon -= OnWin;
 			}
 		}
@@ -459,6 +460,7 @@ namespace Slidoo
 
 		public void ResetUI()
 		{
+			displayedSecond = -1;
 			RefreshAdditionalHud();
 			SetPowerupStatus("");
 			RefreshMoves(0);
@@ -471,8 +473,17 @@ namespace Slidoo
 			moveCountText.text = resolvedMoveFormat.Replace("{0}", HudNumber.Format(moves));
 		}
 
+		private int displayedSecond = -1;
+
+		private void RefreshNormalTimer(float time)
+		{
+			if (!ChallengeRuntime.Instance || !ChallengeRuntime.Instance.Active) RefreshTimer(time);
+		}
+
 		private void RefreshTimer(float time)
 		{
+			if (displayedSecond == (int)time) return;
+			displayedSecond = (int)time;
 			int num = (int)(time / 60f);
 			int num2 = (int)(time % 60f);
 			timerText.text = $"{num:D2}:{num2:D2}";

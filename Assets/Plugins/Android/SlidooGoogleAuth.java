@@ -8,6 +8,7 @@ import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.ClearCredentialException;
 import com.google.android.libraries.identity.googleid.*;
 import com.google.firebase.auth.*;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.unity3d.player.UnityPlayer;
 import org.json.JSONObject;
 
@@ -30,7 +31,22 @@ public final class SlidooGoogleAuth {
         });
         return true;
     }
+    // Keep login independent of Firestore availability, including on session restore.
+    private static void syncEmail(FirebaseUser user) {
+        if (user == null || !user.isEmailVerified()) return;
+        String email = user.getEmail();
+        if (email == null || email.isEmpty()) return;
+        try {
+            FirebaseFirestore.getInstance().collection("playerEmails").document(user.getUid())
+                .set(java.util.Collections.singletonMap("email", email))
+                .addOnFailureListener(error -> android.util.Log.w("SlidooAuth",
+                    "Email sync failed. Check Firestore rules and connection."));
+        } catch (RuntimeException error) {
+            android.util.Log.w("SlidooAuth", "Firestore unavailable for email sync.");
+        }
+    }
     private static void reply(String target, String state, FirebaseUser user) {
+        syncEmail(user);
         try {
             JSONObject result = new JSONObject();
             result.put("state", state);

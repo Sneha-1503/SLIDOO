@@ -100,12 +100,16 @@ namespace Slidoo
 		private void Awake()
 		{
 			Instance = this;
+			if (resultPopup) resultPopup.SetActive(false);
 		}
 
 		private void Start()
 		{
-			actionButton.onClick.AddListener(Continue);
-			menuButton.onClick.AddListener(ReturnToHub);
+			// An incompletely wired challenge popup must not pause the whole game's startup.
+			if (actionButton != null) actionButton.onClick.AddListener(Continue);
+			if (menuButton != null) menuButton.onClick.AddListener(ReturnToHub);
+			if (actionButton == null || menuButton == null)
+				Debug.LogWarning("[ChallengeRuntime] Challenge result buttons are not assigned in this scene.");
 		}
 
 		public bool AllowsPowerup(Powerup type)
@@ -192,6 +196,7 @@ namespace Slidoo
 			BoardManager.Instance.ApplyChallengePuzzle(puzzle);
 			gameplay.SetPreviewTexture(texture);
 			gameplay.ResetUI();
+			hudValid = false;
 			if (Tier.previewSeconds > 0)
 			{
 				gameplay.ShowChallengeReference(show: true);
@@ -235,28 +240,37 @@ namespace Slidoo
 			}
 		}
 
+		private (int moves, int lives, int round, int preview, int seconds) lastHud;
+		private bool hudValid;
+
 		private void LateUpdate()
 		{
-			if (resultPopup != null && resultPopup.activeSelf && resultPanel != null)
+			if (resultPopup != null && resultPopup.activeSelf && resultPanel != null && !resultPanel.TryGetComponent<SocialPanelFit>(out _))
 			{
 				Vector2 size = ((RectTransform)resultPopup.transform).rect.size;
 				resultPanel.localScale = Vector3.one * Mathf.Min(size.x * 0.94f / resultPanel.rect.width, size.y * 0.94f / resultPanel.rect.height);
 			}
 			if (!Active)
 			{
-				if (status != null)
-				{
-					status.text = "";
-				}
+				if (status && !string.IsNullOrEmpty(status.text)) status.text = "";
+				hudValid = false;
+				return;
 			}
-			else if (Tier != null)
-			{
-				string text = ((Kind == ChallengeKind.Marathon) ? $"Lives {run.lives}/3  " : "");
-				string text2 = ((Tier.moveLimit > 0) ? $"Moves {GameManager.Instance.MoveCount}/{Tier.moveLimit}" : "");
-				status.text = (Preparing ? $"Memorize the image: {Math.Max(0.0, Math.Ceiling(previewDeadline - Now))}s" : (text + text2 + ((Tier.previewSeconds > 0) ? "  Memory: reference hidden" : "")));
-				float seconds = ((Tier.seconds > 0) ? ((float)Math.Max(0.0, deadline - Now)) : GameManager.Instance.ElapsedTime);
-				gameplay.ShowChallengeHud(Title, seconds);
-			}
+			if (Tier == null) return;
+
+			double now = Now;
+			float seconds = Tier.seconds > 0 ? (float)Math.Max(0.0, deadline - now) : GameManager.Instance.ElapsedTime;
+			int preview = Preparing ? (int)Math.Max(0.0, Math.Ceiling(previewDeadline - now)) : -1;
+			int moves = Tier.moveLimit > 0 ? GameManager.Instance.MoveCount : 0;
+			var current = (moves, run.lives, run.round, preview, (int)seconds);
+			if (hudValid && lastHud == current) return;
+			lastHud = current;
+			hudValid = true;
+			string lives = Kind == ChallengeKind.Marathon ? $"Lives {run.lives}/3  " : "";
+			string count = Tier.moveLimit > 0 ? $"Moves {moves}/{Tier.moveLimit}" : "";
+			status.text = preview >= 0 ? $"Memorize the image: {preview}s"
+				: lives + count + (Tier.previewSeconds > 0 ? "  Memory: reference hidden" : "");
+			gameplay.ShowChallengeHud(Title, seconds);
 		}
 
 		public void OnBoardMove(bool solved)
@@ -291,14 +305,15 @@ namespace Slidoo
 				SaveManager.Instance.RefreshDaily();
 				int coins = SaveManager.Instance.Data.coins;
 				int moves = GameManager.Instance.MoveCount;
-				if (!SaveManager.Instance.Transact((GameSaveData save) => (Kind != ChallengeKind.Marathon) ? ChallengeRules.WinSingle(save, Config, run.id, moves, finishTime, GameManager.Instance.UsedPowerup) : ChallengeRules.WinRound(save, Config, run.id, run.round, moves, finishTime, GameManager.Instance.UsedPowerup)))
+				if (!SaveManager.Instance.Transact((GameSaveData save) => (Kind != ChallengeKind.Marathon) ? ChallengeRules.WinSingle(save, Config, run.id, moves, finishTime, GameManager.Instance.UsedPowerup, SaveManager.Instance.VerifiedWeek) : ChallengeRules.WinRound(save, Config, run.id, run.round, moves, finishTime, GameManager.Instance.UsedPowerup, SaveManager.Instance.VerifiedWeek)))
 				{
-					ShowResult(success: false, "Result could not be saved.", "Try again after checking storage.");
+					ShowResult(success: false, "Result could not be saved.", "Try again after checking storage.", -1, "Result not saved");
 					return;
 				}
 				run = SaveManager.Instance.Data.challenges.run;
+				if (Kind != ChallengeKind.Marathon || run.round == 4) SaveManager.Instance.SyncLeaderboard();
 				int num = SaveManager.Instance.Data.coins - coins;
-				ShowResult(success: true, (Kind == ChallengeKind.Marathon && run.round < 4) ? "Round complete!" : "Challenge complete!", $"{moves} moves   {finishTime:0.0}s\n+{num} coins (including earned missions)\n" + ((Kind == ChallengeKind.Marathon) ? $"Round {run.round + 1}/5  |  Lives {run.lives}/3" : "Personal record saved."));
+				ShowResult(success: true, (Kind == ChallengeKind.Marathon && run.round < 4) ? "Round complete!" : "Challenge complete!", $"{moves} moves   {finishTime:0.0}s\n+{num} coins (including earned missions)\n" + ((Kind == ChallengeKind.Marathon) ? $"Round {run.round + 1}/5  |  Lives {run.lives}/3" : "Personal record saved."), num);
 			}
 		}
 
@@ -341,10 +356,10 @@ namespace Slidoo
 				});
 			}
 			run = SaveManager.Instance.Data.challenges.run;
-			ShowResult(success: false, (Kind == ChallengeKind.Marathon && run.lives <= 0) ? "Marathon ended" : "Challenge failed", reason + "\nNo coins for this failed round." + ((Kind == ChallengeKind.Marathon) ? "\nCompleted-round coins are already saved." : ""));
+			ShowResult(success: false, (Kind == ChallengeKind.Marathon && run.lives <= 0) ? "Marathon ended" : "Challenge failed", reason + "\nNo coins for this failed round." + ((Kind == ChallengeKind.Marathon) ? "\nCompleted-round coins are already saved." : ""), 0, reason);
 		}
 
-		private void ShowResult(bool success, string title, string details)
+		private void ShowResult(bool success, string title, string details, int earned, string reason = null)
 		{
 			won = success;
 			waiting = true;
@@ -354,7 +369,13 @@ namespace Slidoo
 			gameplay.ShowChallengeReference(show: false);
 			UIManager.Instance.HideAllPopups();
 			resultTitle.text = title;
-			resultDetails.text = details;
+			if (resultPanel.TryGetComponent<ChallengeResultView>(out var result))
+            {
+                result.Display(success, Kind, Title, run.lives, GameManager.Instance.MoveCount,
+                    success ? finishTime : GameManager.Instance.ElapsedTime, earned, reason);
+                if (!success && earned < 0) resultTitle.text = "Save failed";
+            }
+            else resultDetails.text = details;
 			actionLabel.text = ((Kind != ChallengeKind.Marathon || run.lives <= 0 || (success && run.round >= 4)) ? "Play again" : (success ? "Next round" : "Retry round"));
 			resultPopup.SetActive(value: true);
 			resultPopup.transform.SetAsLastSibling();
@@ -362,7 +383,7 @@ namespace Slidoo
 
 		private void Continue()
 		{
-			if (!Active)
+			if (!Active || !waiting)
 			{
 				return;
 			}
@@ -372,7 +393,7 @@ namespace Slidoo
 				return;
 			}
 			bool advance = won;
-			SaveManager.Instance.Transact(delegate(GameSaveData save)
+			bool saved = SaveManager.Instance.Transact(delegate(GameSaveData save)
 			{
 				ChallengeRun challengeRun = save.challenges.run;
 				if (challengeRun == null || !challengeRun.active)
@@ -388,6 +409,7 @@ namespace Slidoo
 				challengeRun.imageIndex = challengeRun.seed % 30;
 				return true;
 			});
+			if (!saved) return;
 			StopAllCoroutines();
 			StartCoroutine(BeginRound());
 		}

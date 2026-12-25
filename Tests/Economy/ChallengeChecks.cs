@@ -20,8 +20,55 @@ static class ChallengeChecks
         s.challenges.dailyPaid=new[]{true,true,true};s.challenges.weeklyPaid=new[]{true,true,true,true,true};
         s.challenges.dailyChest=s.challenges.weeklyChest=true;
     }
+    static void CheckLP()
+    {
+        const string week = "2026-11-23", next = "2026-11-30";
+        var s = Fresh();
+        Check(LeaderboardPoints.MondayMillis(next) - LeaderboardPoints.MondayMillis(week) == 604800000L, "UTC week length");
+        Check((LeaderboardPoints.MondayMillis(week)-345600000L)%604800000L==0, "Monday server key");
+        var old = s.modes[1].levels[2];
+        old.stars=2; old.bestMoves=35; old.bestTime=60;
+        s.challenges.firstWins[8]=true;
+        s.challenges.bestMoves[8]=12; s.challenges.bestTimes[8]=15;
+        Check(LeaderboardPoints.Total(s).lp==65 && LeaderboardPoints.Total(s).moves==47, "Legacy base scores");
+        Check(s.leaderboard==null && LeaderboardPoints.Total(s,week).lp==0, "Read does not dirty save or import weekly stars");
+        LeaderboardPoints.Level(s,1,2,3,20,40,20,false,week);
+        Check(LeaderboardPoints.Total(s).lp==135 && LeaderboardPoints.Total(s,week).lp==110,"Perfect boundary and migration");
+        LeaderboardPoints.Level(s,1,2,3,20,39,20,true,week);
+        Check(LeaderboardPoints.Total(s,week).millis==40000, "Lower LP cannot steal time tie");
+        LeaderboardPoints.Level(s,1,2,3,19,40,20,false,week);
+        LeaderboardPoints.Level(s,1,2,3,19,38,20,false,week);
+        LeaderboardPoints.Level(s,1,2,3,20,30,20,false,week);
+        var best=LeaderboardPoints.Total(s,week);
+        Check(best.lp==110 && best.moves==19 && best.millis==38000, "Replay keeps best complete run");
+        LeaderboardPoints.Level(s,1,2,1,60,100,20,true,next);
+        Check(LeaderboardPoints.Total(s,next).lp==20 && LeaderboardPoints.Total(s).lp==135, "Monday starts independent bests");
+        LeaderboardPoints.Level(s,0,1,1,50,15,10,false,"");
+        Check(LeaderboardPoints.Total(s,next).lp==20 && LeaderboardPoints.Total(s).lp==165, "Unverified play lifetime only");
+        s=Fresh();
+        for(int m=0;m<4;m++)
+            for(int i=0;i<30;i++) LeaderboardPoints.Level(s,m,i,3,10,20,10,false,week);
+        Check(LeaderboardPoints.Total(s).lp==15900 && LeaderboardPoints.Total(s).stars==360,"All normal perfect scores");
+        for(int i=0;i<12;i++)
+        {
+            Begin(s,i/4,i%4);
+            string id=s.challenges.run.id;
+            Check(ChallengeRules.WinSingle(s,config,id,40,60,false,week),"Challenge LP");
+            Check(!ChallengeRules.WinSingle(s,config,id,40,60,false,week),"Duplicate challenge rejected");
+        }
+        Begin(s,3);
+        for(int i=0;i<5;i++)
+        {
+            var run=s.challenges.run; run.round=i; run.roundFinished=false;
+            Check(ChallengeRules.WinRound(s,config,run.id,i,10,5,false,week),"Marathon round");
+            Check(LeaderboardPoints.Total(s).lp==(i==4?16810:16610),"Marathon LP only after final round");
+        }
+        Check(LeaderboardPoints.Total(s,week).lp==16810, "Max weekly score");
+    }
+
     public static int Run()
     {
+        CheckLP();
         var s=Fresh();
         Check(ChallengeRules.Monday("2026-11-29")=="2026-11-23","Sunday belongs to preceding Monday");
         Check(ChallengeRules.Monday("2026-11-30")=="2026-11-30","Monday reset");
@@ -100,6 +147,7 @@ static class ChallengeChecks
             Check(s.coins-before==(i<3?3:0),"Partial repeat runs consume a reward slot");s.challenges.run.active=false;
         }
         s=Fresh();int start=s.coins;
+        s.rewardLines = null;
         for(int i=0;i<7;i++)
         {
             string day=new DateTime(2026,11,27).AddDays(i).ToString("yyyy-MM-dd");
@@ -107,6 +155,7 @@ static class ChallengeChecks
             Check(!ChallengeRules.RecordPlay(s,config,day),"Duplicate play does not grant streak");
         }
         Check(s.coins-start==135,"Seven-day streak coin rewards");
+        Check(s.rewardLines?.Count == 7 && s.rewardLines[0].StartsWith("Streak day"), "One popup per streak day");
         ChallengeRules.RecordPlay(s,config,"2026-12-05");Check(s.challenges.streakLength==1,"Missed day resets streak");
         Check(!ChallengeRules.RecordPlay(s,config,"2026-12-04"),"Backward clock cannot replay streak");
         s=Fresh();s.challenges.dailyIds=new[]{0,3,7};s.challenges.weeklyIds=new[]{0,5,7,8,9};

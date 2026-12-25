@@ -17,8 +17,6 @@ namespace Slidoo
 
 		private const string ACTIVE_ACCOUNT_KEY = "SLIDOO_ACTIVE_ACCOUNT_v1";
 
-		private const string GUEST_CLAIM_KEY = "SLIDOO_GUEST_CLAIM_v1";
-
 		public static SaveManager Instance { get; private set; }
 
 		public EconomyConfig EconomyConfig => economyConfig;
@@ -38,6 +36,8 @@ namespace Slidoo
 		}
 
 		public ServerCalendar Calendar { get; private set; }
+
+		public string VerifiedWeek => DailyRewardsReady ? ChallengeRules.Monday(Today) : "";
 
 		public bool DailyRewardsReady
 		{
@@ -61,7 +61,7 @@ namespace Slidoo
 				{
 					return "SLIDOO_SAVE_v1_account_" + ActiveAccountId;
 				}
-				return "SLIDOO_SAVE_v1";
+				return GUEST_SAVE_KEY;
 			}
 		}
 
@@ -70,6 +70,17 @@ namespace Slidoo
 		public bool IsPristine => PlayerPrefs.GetString(SAVE_KEY + "_pristine", "") == ExportJson();
 
 		public event Action OnDataSaved;
+
+		internal readonly System.Collections.Generic.Queue<string> PendingRewards = new System.Collections.Generic.Queue<string>();
+		internal int RewardSession { get; private set; }
+		internal readonly int[] LatestUnlock = { -1, -1, -1, -1 };
+
+		private void ResetRewardDisplay()
+		{
+			PendingRewards.Clear();
+			for (int i = 0; i < LatestUnlock.Length; i++) LatestUnlock[i] = -1;
+			RewardSession++;
+		}
 
 		public void RecordDailyPlay()
 		{
@@ -95,7 +106,7 @@ namespace Slidoo
 				return;
 			}
 			Instance = this;
-			ActiveAccountId = PlayerPrefs.GetString("SLIDOO_ACTIVE_ACCOUNT_v1", "");
+			ActiveAccountId = PlayerPrefs.GetString(ACTIVE_ACCOUNT_KEY, "");
 			bool num = !PlayerPrefs.HasKey(SAVE_KEY);
 			LoadData();
 			Calendar = GetComponent<ServerCalendar>();
@@ -116,6 +127,7 @@ namespace Slidoo
 
 		public void LoadData()
 		{
+			ResetRewardDisplay();
 			if (PlayerPrefs.HasKey(SAVE_KEY))
 			{
 				try
@@ -123,6 +135,9 @@ namespace Slidoo
 					string json = PlayerPrefs.GetString(SAVE_KEY);
 					Data = new GameSaveData();
 					JsonUtility.FromJsonOverwrite(json, Data);
+					WorldMetaRules.Normalize(Data);
+					if (PlayerPrefs.GetString(SAVE_KEY + "_pristine", "") == json)
+						PlayerPrefs.SetString(SAVE_KEY + "_pristine", JsonUtility.ToJson(Data));
 					return;
 				}
 				catch
@@ -143,30 +158,16 @@ namespace Slidoo
 			}
 			Calendar?.ClearPendingPlay();
 			SaveData();
-			bool flag = string.IsNullOrEmpty(ActiveAccountId);
-			string text = (flag ? JsonUtility.ToJson(Data) : null);
-			string key = "SLIDOO_SAVE_v1_account_" + uid;
-			bool num = !PlayerPrefs.HasKey(key);
-			bool flag2 = IsPristine;
-			if (num)
-			{
-				bool flag3 = flag && !PlayerPrefs.HasKey("SLIDOO_GUEST_CLAIM_v1");
-				PlayerPrefs.SetString(key, flag3 ? text : JsonUtility.ToJson(new GameSaveData()));
-				if (flag3)
-				{
-					PlayerPrefs.SetString("SLIDOO_GUEST_CLAIM_v1", uid);
-				}
-				if (!flag3)
-				{
-					flag2 = true;
-				}
-			}
+			GetComponent<CloudSaveSync>()?.Disconnect();
 			ActiveAccountId = uid;
-			PlayerPrefs.SetString("SLIDOO_ACTIVE_ACCOUNT_v1", uid);
+			// Never seed an account from the previous player. A new local
+			// save stays pristine so this UID's cloud progress can restore.
+			bool newLocalSave = !PlayerPrefs.HasKey(SAVE_KEY);
+			PlayerPrefs.SetString(ACTIVE_ACCOUNT_KEY, uid);
 			PlayerPrefs.Save();
 			LoadData();
 			RefreshDaily();
-			if (num && flag2)
+			if (newLocalSave)
 			{
 				MarkPristine();
 			}
@@ -175,7 +176,15 @@ namespace Slidoo
 
 		public string ExportJson()
 		{
+			WorldMetaRules.Normalize(Data);
 			return JsonUtility.ToJson(Data);
+		}
+
+		public static string NormalizeWorldSnapshot(string json)
+		{
+			if (string.IsNullOrEmpty(json)) return json;
+			try { var save = JsonUtility.FromJson<GameSaveData>(json); if (save == null) return json; WorldMetaRules.Normalize(save); return JsonUtility.ToJson(save); }
+			catch { return json; }
 		}
 
 		public void SwitchToGuest()
@@ -186,15 +195,15 @@ namespace Slidoo
 				SaveData();
 				GetComponent<CloudSaveSync>()?.Disconnect();
 				ActiveAccountId = "";
-				PlayerPrefs.DeleteKey("SLIDOO_ACTIVE_ACCOUNT_v1");
+				ResetRewardDisplay();
+				PlayerPrefs.DeleteKey(ACTIVE_ACCOUNT_KEY);
+				// Logout starts a new guest session. Never reopen the previous
+				// guest's coins or levels on a shared device.
+				Data = new GameSaveData();
+				PlayerPrefs.SetString(GUEST_SAVE_KEY, ExportJson());
 				PlayerPrefs.Save();
-				bool num = !PlayerPrefs.HasKey(SAVE_KEY);
-				LoadData();
 				RefreshDaily();
-				if (num)
-				{
-					MarkPristine();
-				}
+				MarkPristine();
 				NotifySaved();
 			}
 		}
@@ -230,6 +239,7 @@ namespace Slidoo
 						}
 					}
 				}
+				WorldMetaRules.Normalize(gameSaveData);
 				EconomyRules.Initialize(gameSaveData, economyConfig, Today, DailyRewardsReady);
 				if (DailyRewardsReady)
 				{
@@ -239,6 +249,7 @@ namespace Slidoo
 				PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(gameSaveData));
 				PlayerPrefs.Save();
 				Data = gameSaveData;
+				ResetRewardDisplay();
 				NotifySaved();
 				return true;
 			}
@@ -325,6 +336,7 @@ namespace Slidoo
 		{
 			GameSaveData data = Data;
 			GameSaveData gameSaveData = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(data));
+			WorldMetaRules.Normalize(gameSaveData);
 			if (!change(gameSaveData))
 			{
 				return false;
@@ -411,6 +423,11 @@ namespace Slidoo
 
 		private void NotifySaved()
 		{
+			if (Data?.rewardLines != null)
+			{
+				foreach (string line in Data.rewardLines) PendingRewards.Enqueue(line);
+				Data.rewardLines = null;
+			}
 			if (this.OnDataSaved == null)
 			{
 				return;
@@ -430,8 +447,24 @@ namespace Slidoo
 			}
 		}
 
+		public void SyncLeaderboard()
+		{
+#if UNITY_ANDROID && !UNITY_EDITOR
+			if (string.IsNullOrEmpty(ActiveAccountId)) return;
+			try
+			{
+				string week = VerifiedWeek;
+				using var api = new AndroidJavaClass("com.slidoo.auth.SlidooLeaderboard");
+				api.CallStatic("sync", ActiveAccountId, LeaderboardPoints.Total(Data).Values(),
+					LeaderboardPoints.MondayMillis(week), LeaderboardPoints.Total(Data, week).Values());
+			}
+			catch (Exception e) { Debug.LogWarning("Leaderboard sync pending: " + e.Message); }
+#endif
+		}
+
 		public void SaveData()
 		{
+			WorldMetaRules.Normalize(Data);
 			PlayerPrefs.SetString(SAVE_KEY, JsonUtility.ToJson(Data));
 			PlayerPrefs.Save();
 			NotifySaved();
@@ -439,6 +472,7 @@ namespace Slidoo
 
 		public void ClearData()
 		{
+			ResetRewardDisplay();
 			PlayerPrefs.DeleteKey(SAVE_KEY);
 			Data = new GameSaveData();
 			RefreshDaily();

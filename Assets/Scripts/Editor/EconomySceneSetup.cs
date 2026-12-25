@@ -15,19 +15,6 @@ public static class EconomySceneSetup
 
 	private static readonly Color Gold = new Color(0.8f, 0.4f, 0.075f, 1f);
 
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-		EditorApplication.playModeStateChanged += delegate(PlayModeStateChange state)
-		{
-			if (state == PlayModeStateChange.EnteredEditMode)
-			{
-				EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-			}
-		};
-	}
-
 	[MenuItem("Slidoo/Setup Currency and Powerups")]
 	public static void Setup()
 	{

@@ -8,19 +8,6 @@ using UnityEngine.UI;
 
 public static class CollectionSceneSetup
 {
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-		EditorApplication.playModeStateChanged += delegate(PlayModeStateChange state)
-		{
-			if (state == PlayModeStateChange.EnteredEditMode)
-			{
-				EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-			}
-		};
-	}
-
 	[MenuItem("Slidoo/Setup Image Collection")]
 	public static void Setup()
 	{

@@ -75,12 +75,13 @@ namespace Slidoo
 		private bool spinOnly;
 
 		private bool spinning;
+		public bool IsSpinning => spinning;
 
 		private Coroutine messageRoutine;
 
 		private SaveManager subscribedSave;
 
-		private static readonly string[] Rewards = new string[5] { "100 coins", "2 Undo", "3 Preview", "1 Hint", "1 Undo + 1 Preview + 1 Hint" };
+		private static readonly string[] Rewards = EconomyRules.SpinRewards;
 
 		[SerializeField]
 		private string[] FrameNames = new string[4] { "Classic", "Bamboo", "Flowers", "Candy" };
@@ -265,7 +266,7 @@ namespace Slidoo
 		{
 			SaveManager instance = SaveManager.Instance;
 			EconomyState economy = instance.Data.economy;
-			balanceText.text = (spinOnly ? HudNumber.Format(instance.Data.coins) : $"Coins  {instance.Data.coins}");
+			balanceText.text = HudNumber.Format(instance.Data.coins);
 			if (spinOnly)
 			{
 				RefreshSpin();

@@ -24,6 +24,11 @@ class Program
         Check(!PlayerProfileRules.ValidName("   \n"), "Empty profile name rejected");
         Check(PlayerProfileRules.CleanName("  Sneha   Sharma\n ") == "Sneha Sharma", "Name whitespace normalized");
         Check(PlayerProfileRules.ValidName(new string('a', 24)) && !PlayerProfileRules.ValidName(new string('a', 25)), "Name limit enforced");
+        var lpData = new GameSaveData();
+        LeaderboardPoints.Level(lpData,3,29,3,25,45.125f,25,false,"2026-11-23");
+        var copied = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(lpData));
+        Check(LeaderboardPoints.Total(copied).lp == 200 && LeaderboardPoints.Total(copied,"2026-11-23").millis == 45125, "LP save round trip");
+        Check(LeaderboardPoints.Total(copied,"2026-11-30").lp == 0, "Previous week excluded after reload");
         var save = Fresh();
         Check(save.IsPristine, "Fresh installation is eligible for cloud restore");
         save.BindAuthenticatedAccount("alice");
@@ -67,6 +72,17 @@ class Program
         Set(sync, "request", "during-play");
         sync.OnCloudSaveResult(Reply("alice", "during-play", "conflict", 9, local));
         Check(save.Data.coins == 500, "Cloud restore deferred during active puzzle");
+        UIManager.Instance.CurrentScreen = UIScreen.MainMenu;
+        WorldMetaUI.Instance = new WorldMetaUI();
+        Set(sync, "request", "during-world");
+        sync.OnCloudSaveResult(Reply("alice", "during-world", "conflict", 9, local));
+        Check(save.Data.coins == 500, "Cloud restore deferred during world task");
+        WorldMetaUI.Instance = null;
+        Check(save.Data.worldMeta.completedLevelIds.Length == 1, "Accepted cloud save backfills meta stars");
+        var legacyPayload = JsonUtility.FromJson<GameSaveData>(save.ExportJson());
+        legacyPayload.worldMeta = null;
+        string canonical = SaveManager.NormalizeWorldSnapshot(JsonUtility.ToJson(legacyPayload));
+        Check(JsonUtility.FromJson<GameSaveData>(canonical).worldMeta.completedLevelIds.Length == 1, "Old cloud baseline normalized without fake conflict");
         sync.Disconnect();
         save.SwitchToGuest();
         Check(string.IsNullOrEmpty(save.ActiveAccountId) && !PlayerPrefs.HasKey("SLIDOO_ACTIVE_ACCOUNT_v1"), "Sign out clears the remembered account");
@@ -81,7 +97,8 @@ class Program
         save.BindAuthenticatedAccount("alice");
         Check(save.Data.coins == 500 && save.Data.profile.customName == "Sneha" && save.Data.profile.avatarIndex == 2, "Signing back in restores the account without guest data overwriting it");
         save.SwitchToGuest();
-        Check(save.Data.coins == 222 && save.Data.profile.customName == "GuestName", "Guest edits survive sign-in and sign-out");
+        // Current account policy deliberately starts a fresh guest on logout.
+        Check(save.Data.coins != 222 && string.IsNullOrEmpty(save.Data.profile.customName), "Logout does not reopen the previous guest profile");
         guest = save.ExportJson();
         save.SwitchToGuest();
         Check(save.ExportJson() == guest, "Repeated guest logout is harmless");
@@ -150,6 +167,7 @@ namespace Slidoo
     }
     public enum UIScreen { MainMenu, Gameplay }
     public class UIManager { public static UIManager Instance = new UIManager(); public UIScreen CurrentScreen; }
+    public class WorldMetaUI { public static WorldMetaUI Instance; }
     public class GameManager { public static GameManager Instance; public void MarkPowerupUsed() { } }
     public class ChallengeRuntime { public static ChallengeRuntime Instance; public bool AllowsPowerup(Powerup p) => true; }
 }

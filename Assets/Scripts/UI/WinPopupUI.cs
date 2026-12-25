@@ -92,6 +92,7 @@ namespace Slidoo
 
 		public void Populate(int stars, int moves, float time, bool newModeUnlocked)
 		{
+			GetComponentInChildren<WorldEntryButton>(true)?.Bind();
 			if (nextButton != null)
 			{
 				ButtonPressFeedback buttonPressFeedback = nextButton.GetComponent<ButtonPressFeedback>();

@@ -9,19 +9,6 @@ using UnityEngine.UI;
 
 public static class DailyStreakSceneSetup
 {
-	[InitializeOnLoadMethod]
-	private static void Schedule()
-	{
-		EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-		EditorApplication.playModeStateChanged += delegate(PlayModeStateChange state)
-		{
-			if (state == PlayModeStateChange.EnteredEditMode)
-			{
-				EditorApplication.delayCall = (EditorApplication.CallbackFunction)Delegate.Combine(EditorApplication.delayCall, new EditorApplication.CallbackFunction(Setup));
-			}
-		};
-	}
-
 	[MenuItem("Slidoo/Setup Daily Streak and HUD")]
 	public static void Setup()
 	{
@@ -48,7 +35,7 @@ public static class DailyStreakSceneSetup
 			Transform[] array2 = componentsInChildren;
 			foreach (Transform transform in array2)
 			{
-				if (transform.GetComponent<Button>() == null || transform.GetComponent<SafeAreaHudAnchor>() != null)
+				if (transform.GetComponent<Button>() == null || transform.GetComponentInParent<SafeAreaHudAnchor>(true) != null)
 				{
 					continue;
 				}
@@ -115,7 +102,7 @@ public static class DailyStreakSceneSetup
 					component2.targetGraphic = component3;
 					component3.raycastTarget = true;
 				}
-				if (transform3.GetComponent<SafeAreaHudAnchor>() == null)
+				if (transform3.GetComponentInParent<SafeAreaHudAnchor>(true) == null)
 				{
 					SafeAreaHudAnchor safeAreaHudAnchor2 = Undo.AddComponent<SafeAreaHudAnchor>(transform3.gameObject);
 					SerializedObject serializedObject3 = new SerializedObject(safeAreaHudAnchor2);

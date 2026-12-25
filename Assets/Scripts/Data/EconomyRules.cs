@@ -132,12 +132,12 @@ namespace Slidoo
 			}
 			if (!economy.welcomeClaimed)
 			{
-				save.coins += config.welcomeCoins;
+				save.GrantCoins(config.welcomeCoins);
 				economy.welcomeClaimed = true;
 			}
 			if (verifiedDay && !economy.loginClaimed)
 			{
-				save.coins += config.dailyLoginCoins;
+				save.GrantCoins(config.dailyLoginCoins, dailyPopupTitle: "Daily login");
 				economy.loginClaimed = true;
 			}
 		}
@@ -184,7 +184,7 @@ namespace Slidoo
 				num2 += (num3 - save.economy.paidMilestones) * config.milestoneCoins;
 				save.economy.paidMilestones = num3;
 			}
-			save.coins += num2;
+			save.GrantCoins(num2);
 			return num2;
 		}
 
@@ -294,6 +294,8 @@ namespace Slidoo
 			return -1;
 		}
 
+		public static readonly string[] SpinRewards = { "100 coins", "2 Undo", "3 Preview", "1 Hint", "1 Undo + 1 Preview + 1 Hint" };
+
 		public static bool Spin(GameSaveData save, int reward)
 		{
 			EconomyState economy = save.economy;
@@ -387,7 +389,7 @@ namespace Slidoo
 				int num = 50;
 				save.economy.rewardedAds++;
 				save.economy.claimedRewards.Add(item);
-				save.coins += num;
+				save.GrantCoins(num);
 				return true;
 			}
 			default:

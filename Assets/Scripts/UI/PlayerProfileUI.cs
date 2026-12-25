@@ -14,6 +14,7 @@ namespace Slidoo
 		[Serializable]
 		private class RankingsReply
 		{
+			public string code;
 			public string request;
 
 			public string state;
@@ -32,14 +33,28 @@ namespace Slidoo
 		{
 			public string name;
 
-			public long stars;
+			public long lp, stars, moves, millis, achieved;
+
+			public static int Compare(RankingEntry a, RankingEntry b)
+			{
+				int c = b.lp.CompareTo(a.lp);
+				if (c == 0) c = b.stars.CompareTo(a.stars);
+				if (c == 0) c = a.moves.CompareTo(b.moves);
+				if (c == 0) c = a.millis.CompareTo(b.millis);
+				if (c == 0) c = a.achieved.CompareTo(b.achieved);
+				return c;
+			}
 
 			public int avatar;
 
 			public bool mine;
+			public string status;
+			public string id;
 		}
 
 		public TMP_InputField nameInput;
+
+		public TMP_Text accountEmail;
 
 		public TMP_Text status;
 
@@ -95,6 +110,9 @@ namespace Slidoo
 		public TMP_Text[] achievementProgressLabels;
 
 		public Image[] achievementCards;
+#if UNITY_EDITOR
+        [HideInInspector] public bool woodenBadgesInstalled;
+#endif
 
 		public Image[] achievementFills;
 
@@ -111,6 +129,250 @@ namespace Slidoo
 		public TMP_Text onlineStatus;
 
 		public GameObject rankingsPopup;
+		[SerializeField] private GameObject profileContent, leaderboardContent;
+		private bool rankingsFromHome;
+
+		public void OpenRankingsFromHome()
+		{
+			if (!rankingsPopup || !leaderboardPopup || !profileContent || !leaderboardContent) return;
+			Open(null);
+			rankingsFromHome = true;
+			profileContent.SetActive(false);
+			leaderboardContent.SetActive(false);
+			leaderboardPopup.SetActive(true);
+			OpenOnlineLeaderboard();
+		}
+		public Button globalTab, friendsTab, weeklyTab;
+		public TMP_Text rankingsHint;
+		private enum Board { Global, Friends, Weekly }
+		private Board board;
+		private LeaderboardView rankingsView;
+
+		private Texture RankingAvatar(int index)
+		{
+			if (avatarPresets == null || avatarPresets.Length == 0) return null;
+			return avatarPresets[index >= 0 && index < avatarPresets.Length ? index : 0];
+		}
+		[Header("Friends")]
+		public GameObject friendPanel;
+		public TMP_InputField friendInput;
+		public TMP_Text friendCode, friendStatus, contactInfo;
+		public Button manageFriends, closeFriends, copyCode, shareCode, sendCode, reloadFriends;
+		public Button previousContact, nextContact, acceptContact, rejectContact, removeContact, cancelContact;
+
+		private RankingEntry[] contacts = Array.Empty<RankingEntry>();
+		private int contactIndex;
+		private RankingsReply personalBoard;
+		private string socialAction, ownCode, lastFriendChange;
+
+		[Header("Editable profile popup prefabs (optional overrides)")]
+		[SerializeField] private PlayerStatsPanel statsPrefab;
+		[SerializeField] private FriendManagerPanel friendsPrefab;
+		private PlayerStatsPanel statsPanel;
+		private FriendManagerPanel friendsPanel;
+
+		// Scene instances take priority so Inspector overrides survive entering Play mode.
+		private void InstallProfilePanels()
+		{
+			if (leaderboardPopup && leaderboardContent)
+			{
+				statsPanel = leaderboardPopup.GetComponentInChildren<PlayerStatsPanel>(true);
+				if (!statsPanel)
+				{
+					var source = statsPrefab ? statsPrefab : Resources.Load<GameObject>("ProfilePanels/Your Stats")?.GetComponent<PlayerStatsPanel>();
+					if (source) statsPanel = Instantiate(source, leaderboardPopup.transform, false);
+				}
+				if (statsPanel)
+				{
+					if (leaderboardContent != statsPanel.gameObject)
+					{
+						statsPanel.transform.SetSiblingIndex(leaderboardContent.transform.GetSiblingIndex());
+						leaderboardContent.SetActive(false);
+						leaderboardContent = statsPanel.gameObject;
+					}
+					leaderboardBackButton = statsPanel.back;
+					onlineLeaderboardButton = statsPanel.rankings;
+				}
+			}
+			if (!friendPanel) return;
+			friendsPanel = friendPanel.GetComponentInChildren<FriendManagerPanel>(true);
+			if (!friendsPanel)
+			{
+				var source = friendsPrefab ? friendsPrefab : Resources.Load<GameObject>("ProfilePanels/Friends")?.GetComponent<FriendManagerPanel>();
+				if (source) friendsPanel = Instantiate(source, friendPanel.transform, false);
+			}
+			if (!friendsPanel) return;
+			var old = friendPanel.transform.Find("Frame");
+			if (old && old != friendsPanel.transform) old.gameObject.SetActive(false);
+			friendInput = friendsPanel.input;
+			friendCode = friendsPanel.code;
+			friendStatus = friendsPanel.status;
+			contactInfo = friendsPanel.contact;
+			copyCode = friendsPanel.copy;
+			shareCode = friendsPanel.share;
+			sendCode = friendsPanel.send;
+			previousContact = friendsPanel.previous;
+			nextContact = friendsPanel.next;
+			acceptContact = friendsPanel.accept;
+			rejectContact = friendsPanel.reject;
+			removeContact = friendsPanel.remove;
+			cancelContact = friendsPanel.cancel;
+			reloadFriends = friendsPanel.refresh;
+			closeFriends = friendsPanel.back;
+		}
+
+		private void BindFriends()
+		{
+			if (!friendPanel) return;
+			manageFriends.onClick.AddListener(() => {
+				friendPanel.SetActive(true);
+				friendInput.text = "";
+				friendStatus.text = "Enter a 10-character code to send a request.";
+				ShowContact(0);
+			});
+			closeFriends.onClick.AddListener(() => friendPanel.SetActive(false));
+			copyCode.onClick.AddListener(() => {
+				GUIUtility.systemCopyBuffer = ownCode;
+				friendStatus.text = "Friend code copied.";
+			});
+			shareCode.onClick.AddListener(() => {
+				try {
+					using var api = new AndroidJavaClass("com.slidoo.auth.SlidooLeaderboard");
+					api.CallStatic("shareCode", ownCode);
+				} catch (Exception) { friendStatus.text = "Sharing unavailable. Copy your code instead."; }
+			});
+			sendCode.onClick.AddListener(() => {
+				string code = friendInput.text.Trim().ToUpperInvariant();
+				if (code.Length != 10) { friendStatus.text = "Enter a 10-character code."; return; }
+				Social("code", code);
+			});
+			reloadFriends.onClick.AddListener(() => Social("list"));
+			previousContact.onClick.AddListener(() => ShowContact(contactIndex - 1));
+			nextContact.onClick.AddListener(() => ShowContact(contactIndex + 1));
+			acceptContact.onClick.AddListener(() => ActOnContact("accept"));
+			rejectContact.onClick.AddListener(() => ActOnContact("reject"));
+			removeContact.onClick.AddListener(() => ActOnContact("remove"));
+			cancelContact.onClick.AddListener(() => ActOnContact("cancel"));
+			contactInfo.richText = false;
+		}
+
+		private void ActOnContact(string action)
+		{
+			if (contactIndex < contacts.Length) Social(action, contacts[contactIndex].id);
+		}
+
+		private void ShowContact(int index)
+		{
+			int count = contacts.Length;
+			contactIndex = count == 0 ? 0 : (index + count) % count;
+			var entry = count == 0 ? null : contacts[contactIndex];
+			string state = entry?.status;
+			string title = state == "incoming" ? "Request from" : state == "sent" ? "Sent to" : "Friend";
+			if (friendsPanel)
+				friendsPanel.DisplayContact(contactIndex, count, title,
+					entry == null ? "" : PlayerProfileRules.CleanName(entry.name),
+					entry == null ? null : RankingAvatar(entry.avatar));
+			else contactInfo.text = entry == null ? "No friends or requests yet" :
+				$"{contactIndex + 1} / {count}   {title}\n{PlayerProfileRules.CleanName(entry.name)}";
+			previousContact.interactable = nextContact.interactable = count > 1;
+			acceptContact.gameObject.SetActive(state == "incoming");
+			rejectContact.gameObject.SetActive(state == "incoming");
+			removeContact.gameObject.SetActive(state == "accepted");
+			cancelContact.gameObject.SetActive(state == "sent");
+		}
+
+		private void Social(string action, string value = "")
+		{
+			if (rankingsRequest != null || account != SaveManager.Instance.ActiveAccountId) return;
+			socialAction = action;
+			rankingsRequest = Guid.NewGuid().ToString("N");
+			rankingsDeadline = Time.unscaledTime + 20f;
+			rankingsRefreshButton.interactable = false;
+			rankingsMessage.text = "Updating friends...";
+			if (friendPanel.activeSelf)
+			{
+				friendStatus.text = rankingsMessage.text;
+				if (rankingsView) rankingsMessage.text = "";
+			}
+			try {
+				using var api = new AndroidJavaClass("com.slidoo.auth.SlidooLeaderboard");
+				api.CallStatic("social", gameObject.name, rankingsRequest, account, action, value);
+			} catch (Exception) { FinishRankings("Friends unavailable. Try again."); }
+		}
+
+		private void ReceiveSocial(RankingsReply reply)
+		{
+			string action = socialAction;
+			socialAction = null;
+			rankingsRequest = null;
+			if (reply.state == "CONTACTS")
+			{
+				ownCode = friendCode.text = reply.code;
+				contacts = reply.rows ?? Array.Empty<RankingEntry>();
+				Array.Sort(contacts, (a,b) => {
+					int order = (a.status == "incoming" ? 0 : 1).CompareTo(b.status == "incoming" ? 0 : 1);
+					return order != 0 ? order : string.CompareOrdinal(a.id,b.id);
+				});
+				ShowContact(0);
+				int pending = 0;
+				var rows = new System.Collections.Generic.List<RankingEntry>(personalBoard.rows);
+				personalBoard.rank = 1;
+				var mine = rows.Find(e => e.mine);
+				if (mine == null) { FinishRankings("Refresh your rankings."); return; }
+				foreach (var entry in contacts)
+				{
+					if (entry.status == "incoming") pending++;
+					if (entry.status != "accepted" || entry.achieved == 0) continue;
+					rows.Add(entry);
+					if (RankingEntry.Compare(entry, mine) < 0) personalBoard.rank++;
+				}
+				rows.Sort(RankingEntry.Compare);
+				manageFriends.gameObject.SetActive(true);
+				friendStatus.text = lastFriendChange ?? (pending + " incoming requests");
+				lastFriendChange = null;
+				RenderRankings(personalBoard, rows.ToArray());
+				return;
+			}
+			string message = reply.state switch {
+				"DONE" => action == "accept" ? "Friend added." : action == "remove" ? "Friend removed." :
+					action == "reject" ? "Request rejected." : action == "cancel" ? "Request cancelled." : "Request sent.",
+				"SELF" => "That's your own code.",
+				"INVALID" => "Code not found.",
+				"EXISTS" => "Already friends or request pending.",
+				"STALE" => "Request changed. Refresh and try again.",
+				"PERMISSION_DENIED" => "Check Google sign-in and Firestore rules.",
+				_ => "Friends unavailable. Try refreshing."
+			};
+			FinishRankings(message);
+			if (friendPanel.activeSelf) friendStatus.text = message;
+			if (reply.state == "DONE" && board == Board.Friends)
+			{
+				lastFriendChange = message;
+				friendInput.text = "";
+				Social("list");
+			}
+		}
+
+		private void SwitchBoard(Board next)
+		{
+			board = next;
+			if (!rankingsView) rankingsView = rankingsPopup.GetComponentInChildren<LeaderboardView>(true);
+			if (rankingsView)
+				rankingsView.Select((int)next, RankingAvatar(SaveManager.Instance?.Data?.profile?.avatarIndex ?? -1));
+			lastFriendChange = null;
+			rankingsRequest = null;
+			canJoin = false;
+			if (globalTab) globalTab.interactable = next != Board.Global;
+			if (friendsTab) friendsTab.interactable = next != Board.Friends;
+			if (weeklyTab) weeklyTab.interactable = next != Board.Weekly;
+			socialAction = null;
+			if (friendPanel) friendPanel.SetActive(false);
+			if (manageFriends) manageFriends.gameObject.SetActive(false);
+			if (rankingsHint) rankingsHint.gameObject.SetActive(!rankingsView && next != Board.Friends);
+			if (rankingsHint) rankingsHint.text = next == Board.Weekly ? "Best LP per puzzle since Monday (UTC)" : "Top 15 by LP - Tap [+] to add friends";
+			ClearRankings();
+			LoadRankings(false);
+		}
 
 		public Button rankingsBackButton;
 
@@ -155,6 +417,10 @@ namespace Slidoo
 
 		private void Awake()
 		{
+			InstallProfilePanels();
+			if (friendPanel) friendPanel.SetActive(false);
+			if (rankingsPopup) rankingsPopup.SetActive(false);
+			if (leaderboardPopup) leaderboardPopup.SetActive(false);
 			saveButton.onClick.AddListener(Save);
 			closeButton.onClick.AddListener(Close);
 			signOutButton?.onClick.AddListener(OpenLogout);
@@ -178,6 +444,10 @@ namespace Slidoo
 				CloseLeaderboard();
 			});
 			onlineLeaderboardButton?.onClick.AddListener(OpenOnlineLeaderboard);
+			BindFriends();
+			globalTab?.onClick.AddListener(() => SwitchBoard(Board.Global));
+			friendsTab?.onClick.AddListener(() => SwitchBoard(Board.Friends));
+			weeklyTab?.onClick.AddListener(() => SwitchBoard(Board.Weekly));
 			rankingsBackButton?.onClick.AddListener(delegate
 			{
 				CloseRankings();
@@ -251,6 +521,13 @@ namespace Slidoo
 		{
 			StopPhoto();
 			account = SaveManager.Instance.ActiveAccountId;
+			if (accountEmail != null)
+			{
+				string email = GetAccountEmail(account);
+				accountEmail.richText = false;
+				accountEmail.text = email;
+				accountEmail.gameObject.SetActive(email.Length > 0);
+			}
 			PlayerProfileData playerProfileData = SaveManager.Instance.Data.profile ?? new PlayerProfileData();
 			string input = (string.IsNullOrEmpty(account) ? "Guest" : PlayerPrefs.GetString("SLIDOO_NAME_" + account, "Player"));
 			nameInput.text = (string.IsNullOrEmpty(playerProfileData.customName) ? PlayerProfileRules.CleanName(input) : playerProfileData.customName);
@@ -361,9 +638,13 @@ namespace Slidoo
 			}
 			if (leaderboardScore != null)
 			{
-				leaderboardScore.text = $"{num4} stars";
+				leaderboardScore.text = $"{LeaderboardPoints.Total(gameSaveData).lp} LP";
 			}
-			if (leaderboardStats != null)
+			if (statsPanel)
+			{
+				statsPanel.Display(gameSaveData, nameInput.text, avatar.texture ? avatar.texture : RankingAvatar(selectedAvatar));
+			}
+			else if (leaderboardStats != null)
 			{
 				leaderboardStats.text = $"Total stars: {num4}\nCompleted levels: {PlayGamesProgress.Read(gameSaveData, PlayGamesMetric.CompletedLevels)}\n" + $"Colored images: {PlayGamesProgress.Read(gameSaveData, PlayGamesMetric.ColoredImages)}\nBest streak: {PlayGamesProgress.Read(gameSaveData, PlayGamesMetric.BestStreak)} days";
 			}
@@ -378,7 +659,7 @@ namespace Slidoo
 				{
 					onlineLeaderboardButton.gameObject.SetActive(rankingsPopup != null);
 				}
-				if (onlineStatus != null)
+				if (!statsPanel && onlineStatus != null)
 				{
 					onlineStatus.text = "";
 				}
@@ -402,14 +683,11 @@ namespace Slidoo
 			}
 		}
 
-		public void OpenLogout()
+		private static string GetAccountEmail(string activeAccountId)
 		{
-			if (logoutPopup == null || string.IsNullOrEmpty(SaveManager.Instance?.ActiveAccountId))
-			{
-				return;
-			}
-			string activeAccountId = SaveManager.Instance.ActiveAccountId;
+			if (string.IsNullOrEmpty(activeAccountId)) return "";
 			string text = PlayerPrefs.GetString("SLIDOO_EMAIL_" + activeAccountId, "");
+#if UNITY_ANDROID && !UNITY_EDITOR
 			try
 			{
 				using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.slidoo.auth.SlidooGoogleAuth");
@@ -422,6 +700,14 @@ namespace Slidoo
 			catch (Exception)
 			{
 			}
+#endif
+			return text.Trim();
+		}
+
+		public void OpenLogout()
+		{
+			if (logoutPopup == null || string.IsNullOrEmpty(SaveManager.Instance?.ActiveAccountId)) return;
+			string text = GetAccountEmail(SaveManager.Instance.ActiveAccountId);
 			logoutMessage.richText = false;
 			logoutMessage.textWrappingMode = TextWrappingModes.Normal;
 			logoutMessage.text = "Sign out of this account?\n" + (string.IsNullOrWhiteSpace(text) ? "" : (text.Trim() + "\n")) + "Your progress stays saved on this device.\nYou can sign in again later.";
@@ -468,6 +754,7 @@ namespace Slidoo
 
 		public bool CloseLeaderboard()
 		{
+			if (friendPanel && friendPanel.activeSelf) { friendPanel.SetActive(false); return true; }
 			if (CloseRankings())
 			{
 				return true;
@@ -485,8 +772,7 @@ namespace Slidoo
 			if (!(rankingsPopup == null))
 			{
 				rankingsPopup.SetActive(value: true);
-				ClearRankings();
-				LoadRankings(join: false);
+				SwitchBoard(Board.Global);
 			}
 		}
 
@@ -498,9 +784,64 @@ namespace Slidoo
 			}
 			rankingsRequest = null;
 			canJoin = false;
+			if (friendPanel) friendPanel.SetActive(false);
+			socialAction = null;
 			rankingsPopup.SetActive(value: false);
+			if (rankingsFromHome)
+			{
+				rankingsFromHome = false;
+				leaderboardPopup.SetActive(false);
+				if (gameObject.activeSelf) Close();
+				profileContent.SetActive(true);
+				leaderboardContent.SetActive(true);
+			}
 			return true;
 		}
+
+        [Header("Leaderboard preview")]
+        [Tooltip("Show labelled local examples for guests or empty Global and Weekly boards.")]
+        public bool showSampleRankings = true;
+        private static readonly string[] SampleNames = {
+            "MangoFox", "PandaJoy", "SunnyBee", "BluePeak", "PixelPaws",
+            "CocoBear", "StarFinch", "MintOwl", "RubyRay", "PuzzlePop",
+            "LunaCat", "KiwiKid", "MapleSky", "PeachBud", "LittleLeo"
+        };
+        private static readonly int[] LifetimeSample = {
+            10840, 10150, 9870, 9240, 8610, 8090, 7350, 6980, 6040, 5710, 4950, 4260, 3520, 2840, 1980
+        };
+        private static readonly int[] WeeklySample = {
+            1740, 1520, 1430, 1290, 1100, 970, 860, 750, 690, 540, 430, 380, 260, 180, 90
+        };
+
+        // These display-only rows have no Firebase ID, invite callback or personal standing.
+        internal void AddSampleRows(bool weekly, bool editPreview = false)
+        {
+            var scores = weekly ? WeeklySample : LifetimeSample;
+            var parent = rankingsScroll.content;
+            for (int i = 0; i < scores.Length; i++)
+            {
+                int player = weekly ? (i * 7 + 3) % SampleNames.Length : i;
+                var copy = Instantiate(rankingsRowTemplate, parent);
+                copy.name = "Sample " + (i + 1);
+                if (editPreview) copy.gameObject.hideFlags = HideFlags.DontSave;
+                if (copy.TryGetComponent<LeaderboardRow>(out var row))
+                    row.Bind(i + 1, SampleNames[player], scores[i], RankingAvatar(player % 6), false, null);
+                else copy.text = $"#{i + 1}   {SampleNames[player]}   {scores[i]} LP";
+                copy.gameObject.SetActive(true);
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(parent);
+        }
+
+        private bool ShowSamples(string caption)
+        {
+            if (!showSampleRankings || board == Board.Friends || !rankingsScroll || !rankingsRowTemplate) return false;
+            ClearRankings();
+            AddSampleRows(board == Board.Weekly);
+            rankingsScroll.StopMovement();
+            rankingsScroll.verticalNormalizedPosition = 1f;
+            rankingsMessage.text = "Sample rankings  /  " + caption;
+            return true;
+        }
 
 		private void LoadRankings(bool join)
 		{
@@ -511,9 +852,10 @@ namespace Slidoo
 			canJoin = false;
 			rankingsActionLabel.text = "Refresh";
 			SaveManager instance = SaveManager.Instance;
-			if (instance == null || string.IsNullOrEmpty(instance.ActiveAccountId))
-			{
-				rankingsMessage.text = "Sign in with Google to view and join rankings.";
+			if (instance == null || string.IsNullOrEmpty(instance.ActiveAccountId) || Application.isEditor)
+            {
+                if (!ShowSamples(Application.isEditor ? (board == Board.Weekly ? "Weekly" : "All time") : "Sign in for live scores"))
+                    rankingsMessage.text = "Sign in with Google to view and join rankings.";
 				rankingsRefreshButton.interactable = false;
 				return;
 			}
@@ -524,6 +866,14 @@ namespace Slidoo
 				text = "Player";
 			}
 			int num = ResolveAvatarIndex(profile?.avatarIndex ?? (-1));
+			string week = instance.VerifiedWeek;
+			var score = LeaderboardPoints.Total(instance.Data);
+			if (board == Board.Weekly && week.Length == 0)
+			{
+				FinishRankings("Waiting for server time. Tap Refresh.");
+				return;
+			}
+			var weeklyScore = LeaderboardPoints.Total(instance.Data, week);
 			rankingsRequest = Guid.NewGuid().ToString("N");
 			rankingsDeadline = Time.unscaledTime + 20f;
 			rankingsRefreshButton.interactable = false;
@@ -531,7 +881,7 @@ namespace Slidoo
 			try
 			{
 				using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.slidoo.auth.SlidooLeaderboard");
-				androidJavaClass.CallStatic("load", base.gameObject.name, rankingsRequest, instance.ActiveAccountId, text, PlayGamesProgress.Read(instance.Data, PlayGamesMetric.Stars), num, join);
+				androidJavaClass.CallStatic("load", base.gameObject.name, rankingsRequest, instance.ActiveAccountId, text, score.Values(), num, join, board.ToString(), LeaderboardPoints.MondayMillis(week), weeklyScore.Values());
 			}
 			catch (Exception)
 			{
@@ -567,27 +917,50 @@ namespace Slidoo
 			{
 				return;
 			}
+			if (socialAction != null) { ReceiveSocial(rankingsReply); return; }
 			if (rankingsReply.state != "ok")
 			{
 				FinishRankings((rankingsReply.state == "UNAUTHENTICATED") ? "Sign in with Google and try again." : "Rankings unavailable. Try again.");
 				return;
 			}
+			if (board == Board.Friends && rankingsReply.joined && friendPanel)
+			{
+				personalBoard = rankingsReply;
+				rankingsRequest = null;
+				Social("list");
+				return;
+			}
+			RenderRankings(rankingsReply, rankingsReply.rows ?? Array.Empty<RankingEntry>());
+		}
+
+		private void RenderRankings(RankingsReply rankingsReply, RankingEntry[] array)
+		{
 			ClearRankings();
 			int num = 0;
 			int num2 = 0;
-			long num3 = -1L;
-			RankingEntry[] array = rankingsReply.rows ?? Array.Empty<RankingEntry>();
+			RankingEntry previous = null;
 			foreach (RankingEntry rankingEntry in array)
 			{
 				if (rankingEntry != null)
 				{
 					num++;
-					if (rankingEntry.stars != num3)
+					if (previous == null || RankingEntry.Compare(previous, rankingEntry) != 0)
 					{
 						num2 = num;
 					}
-					num3 = rankingEntry.stars;
+					previous = rankingEntry;
 					TMP_Text tMP_Text = UnityEngine.Object.Instantiate(rankingsRowTemplate, rankingsScroll.content);
+					if (tMP_Text.TryGetComponent<LeaderboardRow>(out var card))
+					{
+						string uid = rankingEntry.id;
+						UnityEngine.Events.UnityAction invite = null;
+						if (board != Board.Friends && rankingsReply.joined && !rankingEntry.mine && !string.IsNullOrEmpty(uid))
+							invite = () => Social("invite", uid);
+						card.Bind(num2, PlayerProfileRules.CleanName(rankingEntry.name), rankingEntry.lp,
+							RankingAvatar(rankingEntry.avatar), rankingEntry.mine, invite);
+						tMP_Text.gameObject.SetActive(true);
+						continue;
+					}
 					tMP_Text.richText = false;
 					RawImage componentInChildren = tMP_Text.GetComponentInChildren<RawImage>(includeInactive: true);
 					if (componentInChildren != null)
@@ -596,42 +969,71 @@ namespace Slidoo
 						componentInChildren.enabled = componentInChildren.texture != null;
 					}
 					string text = PlayerProfileRules.CleanName(rankingEntry.name);
-					tMP_Text.text = string.Format("#{0}   {1}{2}   ·   {3} stars", num2, text, rankingEntry.mine ? " (You)" : "", rankingEntry.stars);
+					tMP_Text.text = string.Format("#{0}   {1}{2}   ·   {3} LP", num2, text, rankingEntry.mine ? " (You)" : "", rankingEntry.lp);
+					if (board != Board.Friends && rankingsReply.joined && !rankingEntry.mine && !string.IsNullOrEmpty(rankingEntry.id))
+					{
+						string id = rankingEntry.id;
+						tMP_Text.text += "  [+]";
+						Button row = tMP_Text.GetComponent<Button>();
+						if (row != null) row.onClick.AddListener(() => Social("invite", id));
+					}
 					tMP_Text.gameObject.SetActive(value: true);
 				}
 			}
+			rankingsScroll.StopMovement();
+			LayoutRebuilder.ForceRebuildLayoutImmediate(rankingsScroll.content);
 			rankingsScroll.verticalNormalizedPosition = 1f;
+			if (rankingsView) rankingsView.Show(rankingsReply.rank, rankingsReply.best, rankingsReply.joined);
 			canJoin = !rankingsReply.joined;
 			rankingsActionLabel.text = (canJoin ? "Join Rankings" : "Refresh");
+            if (array.Length == 0 && board != Board.Friends && showSampleRankings)
+            {
+                FinishRankings("");
+                ShowSamples(canJoin ? "Join to compete" : "No scores yet");
+                return;
+            }
 			if (canJoin)
 			{
-				FinishRankings("Join to share your in-game name, preset avatar and stars.");
+				FinishRankings("Join to share your name, avatar, lifetime and weekly LP.");
+			}
+			else if (board == Board.Weekly && rankingsReply.best == 0)
+			{
+				FinishRankings("Solve a puzzle this week to rank.");
 			}
 			else if (rankingsReply.rank > 0)
 			{
-				FinishRankings($"Your Rank: #{rankingsReply.rank}  ·  {rankingsReply.best} stars");
+				if (rankingsView)
+					FinishRankings(board == Board.Weekly ? "Top 15   /   Resets Monday (UTC)" :
+						board == Board.Friends ? "" : "Top 15   /   All time");
+				else FinishRankings($"Your Rank: #{rankingsReply.rank}  ·  {rankingsReply.best} LP");
 			}
 			else
 			{
-				FinishRankings($"Rank unavailable  ·  {rankingsReply.best} stars");
+				FinishRankings($"Rank unavailable  ·  {rankingsReply.best} LP");
 			}
 		}
 
 		private void FinishRankings(string message)
 		{
 			rankingsRequest = null;
+			if (socialAction != null && friendPanel && friendPanel.activeSelf) friendStatus.text = message;
+			socialAction = null;
 			rankingsMessage.text = message;
+			if (rankingsView && manageFriends && manageFriends.gameObject.activeSelf && board == Board.Friends)
+				rankingsMessage.text = "";
 			rankingsRefreshButton.interactable = true;
 		}
 
 		private void ClearRankings()
 		{
-			foreach (Transform item in rankingsScroll.content)
-			{
+			for (int i = rankingsScroll.content.childCount - 1; i >= 0; --i)
+            {
+                var item = rankingsScroll.content.GetChild(i);
 				if (item != rankingsRowTemplate.transform)
 				{
 					item.gameObject.SetActive(value: false);
-					UnityEngine.Object.Destroy(item.gameObject);
+					if (Application.isPlaying) UnityEngine.Object.Destroy(item.gameObject);
+                    else UnityEngine.Object.DestroyImmediate(item.gameObject);
 				}
 			}
 		}
@@ -677,7 +1079,7 @@ namespace Slidoo
 			string name = PlayerProfileRules.CleanName(nameInput.text);
 			if (!PlayerProfileRules.ValidName(name))
 			{
-				status.text = "Enter a name with 1–24 characters";
+				status.text = "Enter a name with 1â€“24 characters";
 				return;
 			}
 			bool flag = SaveManager.Instance.Transact(delegate(GameSaveData data)

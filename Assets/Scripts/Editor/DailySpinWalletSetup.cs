@@ -15,7 +15,6 @@ public static class DailySpinWalletSetup
         Install();
         if(!EditorSceneManager.SaveScene(scene))throw new System.Exception("Daily Spin scene save failed");
     }
-    [InitializeOnLoadMethod] static void Schedule() => EditorApplication.delayCall += Install;
     [MenuItem("Slidoo/Setup Daily Spin Coin HUD")]
     public static void Install()
     {

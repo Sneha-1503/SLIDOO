@@ -8,5 +8,6 @@
     <Compile Include="../../Assets/Scripts/Data/GameData.cs" />
     <Compile Include="../../Assets/Scripts/Data/ChallengeData.cs" />
     <Compile Include="../../Assets/Scripts/Data/EconomyRules.cs" />
+    <Compile Include="../../Assets/Scripts/Data/LeaderboardPoints.cs" />
   </ItemGroup>
 </Project>

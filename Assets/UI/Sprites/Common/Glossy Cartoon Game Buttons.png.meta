@@ -1,0 +1,355 @@
+fileFormatVersion: 2
+guid: a1008e1dab7cd5344b045ac2c7af175c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4251226676462729555
+    second: Glossy Cartoon Game Buttons_0
+  - first:
+      213: -8369782159544049187
+    second: Glossy Cartoon Game Buttons_1
+  - first:
+      213: -7735286711872440876
+    second: Glossy Cartoon Game Buttons_2
+  - first:
+      213: -1189277537796435085
+    second: Glossy Cartoon Game Buttons_3
+  - first:
+      213: 8368561378357834725
+    second: Glossy Cartoon Game Buttons_4
+  - first:
+      213: -7761067956111516591
+    second: Glossy Cartoon Game Buttons_5
+  - first:
+      213: -713724062543357173
+    second: Glossy Cartoon Game Buttons_6
+  - first:
+      213: 4094764608530596769
+    second: Glossy Cartoon Game Buttons_7
+  - first:
+      213: -7457643640779772043
+    second: Glossy Cartoon Game Buttons_8
+  - first:
+      213: -4362113700231183423
+    second: Glossy Cartoon Game Buttons_9
+  - first:
+      213: -8738260443376326665
+    second: Glossy Cartoon Game Buttons_10
+  - first:
+      213: 853993849891318883
+    second: Glossy Cartoon Game Buttons_11
+  - first:
+      213: 7359339975734338758
+    second: Glossy Cartoon Game Buttons_12
+  - first:
+      213: -3317411133771243165
+    second: Glossy Cartoon Game Buttons_13
+  - first:
+      213: 8360835805460609016
+    second: Glossy Cartoon Game Buttons_14
+  - first:
+      213: -3459137665668556245
+    second: Glossy Cartoon Game Buttons_15
+  - first:
+      213: -4405167463154476909
+    second: Glossy Cartoon Game Buttons_16
+  - first:
+      213: 8563597038235105306
+    second: Glossy Cartoon Game Buttons_17
+  - first:
+      213: 3872897428151233205
+    second: Glossy Cartoon Game Buttons_18
+  - first:
+      213: 8618899384700327789
+    second: Glossy Cartoon Game Buttons_19
+  - first:
+      213: 7453001898831536373
+    second: Glossy Cartoon Game Buttons_20
+  - first:
+      213: -8049589323372468239
+    second: Glossy Cartoon Game Buttons_21
+  - first:
+      213: -842346743200662507
+    second: Glossy Cartoon Game Buttons_22
+  - first:
+      213: 4110905469295911934
+    second: Glossy Cartoon Game Buttons_23
+  - first:
+      213: 7355486234755540375
+    second: Glossy Cartoon Game Buttons_24
+  - first:
+      213: -1457239692356767804
+    second: Glossy Cartoon Game Buttons_25
+  - first:
+      213: -9222122668816478576
+    second: Glossy Cartoon Game Buttons_26
+  - first:
+      213: 2288393919815051573
+    second: Glossy Cartoon Game Buttons_27
+  - first:
+      213: -3415868896543044045
+    second: Glossy Cartoon Game Buttons_28
+  - first:
+      213: -8376959354268634425
+    second: Glossy Cartoon Game Buttons_29
+  - first:
+      213: -4748580947569461076
+    second: Glossy Cartoon Game Buttons_30
+  - first:
+      213: 9194354333926020988
+    second: Glossy Cartoon Game Buttons_31
+  - first:
+      213: -5275866691612007789
+    second: Glossy Cartoon Game Buttons_32
+  - first:
+      213: 3170168348775857874
+    second: Glossy Cartoon Game Buttons_33
+  - first:
+      213: 2722340588621623473
+    second: Glossy Cartoon Game Buttons_34
+  - first:
+      213: 5651351852009010156
+    second: Glossy Cartoon Game Buttons_35
+  - first:
+      213: -8817149550486530992
+    second: Glossy Cartoon Game Buttons_36
+  - first:
+      213: 46056865936175144
+    second: Glossy Cartoon Game Buttons_37
+  - first:
+      213: -3030267776738547212
+    second: Glossy Cartoon Game Buttons_38
+  - first:
+      213: 3691115032620451132
+    second: Glossy Cartoon Game Buttons_39
+  - first:
+      213: 4365260519719752766
+    second: Glossy Cartoon Game Buttons_40
+  - first:
+      213: -6380072880569613704
+    second: Glossy Cartoon Game Buttons_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glossy Cartoon Game Buttons_0
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 398
+        width: 765
+        height: 295
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359b93663246ffa30800000000000000
+      internalID: 4251226676462729555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glossy Cartoon Game Buttons_1
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 398
+        width: 773
+        height: 297
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1a9fc887f88db80800000000000000
+      internalID: -8369782159544049187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 419806f21408e6f4aa5e741acc17850e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glossy Cartoon Game Buttons_0: 4251226676462729555
+      Glossy Cartoon Game Buttons_1: -8369782159544049187
+      Glossy Cartoon Game Buttons_10: -8738260443376326665
+      Glossy Cartoon Game Buttons_11: 853993849891318883
+      Glossy Cartoon Game Buttons_12: 7359339975734338758
+      Glossy Cartoon Game Buttons_13: -3317411133771243165
+      Glossy Cartoon Game Buttons_14: 8360835805460609016
+      Glossy Cartoon Game Buttons_15: -3459137665668556245
+      Glossy Cartoon Game Buttons_16: -4405167463154476909
+      Glossy Cartoon Game Buttons_17: 8563597038235105306
+      Glossy Cartoon Game Buttons_18: 3872897428151233205
+      Glossy Cartoon Game Buttons_19: 8618899384700327789
+      Glossy Cartoon Game Buttons_2: -7735286711872440876
+      Glossy Cartoon Game Buttons_20: 7453001898831536373
+      Glossy Cartoon Game Buttons_21: -8049589323372468239
+      Glossy Cartoon Game Buttons_22: -842346743200662507
+      Glossy Cartoon Game Buttons_23: 4110905469295911934
+      Glossy Cartoon Game Buttons_24: 7355486234755540375
+      Glossy Cartoon Game Buttons_25: -1457239692356767804
+      Glossy Cartoon Game Buttons_26: -9222122668816478576
+      Glossy Cartoon Game Buttons_27: 2288393919815051573
+      Glossy Cartoon Game Buttons_28: -3415868896543044045
+      Glossy Cartoon Game Buttons_29: -8376959354268634425
+      Glossy Cartoon Game Buttons_3: -1189277537796435085
+      Glossy Cartoon Game Buttons_30: -4748580947569461076
+      Glossy Cartoon Game Buttons_31: 9194354333926020988
+      Glossy Cartoon Game Buttons_32: -5275866691612007789
+      Glossy Cartoon Game Buttons_33: 3170168348775857874
+      Glossy Cartoon Game Buttons_34: 2722340588621623473
+      Glossy Cartoon Game Buttons_35: 5651351852009010156
+      Glossy Cartoon Game Buttons_36: -8817149550486530992
+      Glossy Cartoon Game Buttons_37: 46056865936175144
+      Glossy Cartoon Game Buttons_38: -3030267776738547212
+      Glossy Cartoon Game Buttons_39: 3691115032620451132
+      Glossy Cartoon Game Buttons_4: 8368561378357834725
+      Glossy Cartoon Game Buttons_40: 4365260519719752766
+      Glossy Cartoon Game Buttons_41: -6380072880569613704
+      Glossy Cartoon Game Buttons_5: -7761067956111516591
+      Glossy Cartoon Game Buttons_6: -713724062543357173
+      Glossy Cartoon Game Buttons_7: 4094764608530596769
+      Glossy Cartoon Game Buttons_8: -7457643640779772043
+      Glossy Cartoon Game Buttons_9: -4362113700231183423
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
