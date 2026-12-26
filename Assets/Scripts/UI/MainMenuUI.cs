@@ -25,6 +25,9 @@ namespace Slidoo
         [SerializeField, Range(0f, 50f)] private float tabletGap = 24f;
         [SerializeField, Range(.8f, 1.4f)] private float tabletWorldHeight = 1.18f;
 
+        [SerializeField, Range(1f, 1.5f)] private float tabletIconAspect = 1.3f;
+        [SerializeField, Range(0f, 50f)] private float tabletPlayLift = 18f;
+
         [System.Serializable]
         private class TabletAdjustment
         {
@@ -95,6 +98,22 @@ namespace Slidoo
         }
 #endif
         private Canvas menuCanvas;
+        private MainMenuProfileUI tabletProfile;
+        private Texture previewAvatar;
+
+        private void ShowTabletAvatar()
+        {
+            if (!tabletProfile) tabletProfile = GetComponentInChildren<MainMenuProfileUI>(true);
+            if (!tabletProfile || !tabletProfile.avatar || tabletProfile.avatar.texture ||
+                (Application.IsPlaying(gameObject) && SaveManager.Instance != null && SaveManager.Instance.Data != null) ||
+                !tabletProfile.profilePopup) return;
+            // The live profile takes over as soon as the save is loaded.
+            var presets = tabletProfile.profilePopup.avatarPresets;
+            if (presets == null || presets.Length == 0 || !presets[0]) return;
+            previewAvatar = presets[0];
+            tabletProfile.avatar.texture = previewAvatar;
+        }
+
 
         private void OnDisable()
         {
@@ -108,6 +127,10 @@ namespace Slidoo
 
         private void RestorePhone()
         {
+            if (previewAvatar && tabletProfile && tabletProfile.avatar && tabletProfile.avatar.texture == previewAvatar
+                && !Application.IsPlaying(gameObject))
+                tabletProfile.avatar.texture = null;
+            previewAvatar = null;
             if (slots == null) return;
 #if UNITY_EDITOR
             preview.Clear();
@@ -162,6 +185,7 @@ namespace Slidoo
 #endif
             }
 
+            ShowTabletAvatar();
             if (!menuCanvas) menuCanvas = GetComponentInParent<Canvas>();
             if (!menuCanvas) return;
             var canvas = menuCanvas.rootCanvas;
@@ -174,7 +198,7 @@ namespace Slidoo
             // Ignore the transient press animation when measuring the bottom of Play.
             var play = playSlot.rect;
             play.sizeDelta = tabletPlaySize * tabletPlay.size;
-            var playCenter = new Vector2(bounds.center.x, bounds.yMin + bounds.height * tabletPlayHeight - 97f);
+            var playCenter = new Vector2(bounds.center.x, bounds.yMin + bounds.height * tabletPlayHeight - 97f + tabletPlayLift);
             var playAnchor = bounds.min + Vector2.Scale(bounds.size, play.anchorMin);
             play.anchoredPosition = playCenter + tabletPlay.offset - playAnchor
                 + Vector2.Scale(play.pivot - Vector2.one * .5f, play.sizeDelta);
@@ -182,12 +206,12 @@ namespace Slidoo
             float space = Mathf.Min(playBottom, max.y) - min.y;
             float width = (max.x - min.x) * (1 - 2 * tabletSidePadding);
             if (space <= 0 || width <= 0) return;
-            float gap = Mathf.Min(tabletGap, space * .09f);
+            float gap = Mathf.Min(tabletGap, space * .045f);
             float side = Mathf.Min((space - 3 * gap) / (1 + Mathf.Max(1, tabletWorldHeight)),
-                                   (width - 3 * gap) / 4, 210f);
+                                   (width - 3 * gap) / (4 * tabletIconAspect), 210f);
             if (side <= 0) return;
             float center = (min.x + max.x) * .5f;
-            float span = Mathf.Min(width - side, side * 5f);
+            float span = width - side * tabletIconAspect;
             float bottom = min.y + gap + side * .5f;
             float upper = (min.y + side + gap + min.y + space) * .5f;
             for (int i = 0; i < slots.Length; i++)
@@ -195,7 +219,7 @@ namespace Slidoo
                 var slot = slots[i];
                 float x = center + span * (i < 4 ? i / 3f - .5f : (i - 5) * .5f);
                 float y = i < 4 ? bottom : upper;
-                var size = Vector2.one * side;
+                var size = new Vector2(side * tabletIconAspect, side);
                 if (i == 5) size = new Vector2(341.0655f / 253.3901f, 1f) * (side * tabletWorldHeight);
                 var adjustment = Adjustment(i);
                 size *= adjustment.size;

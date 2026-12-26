@@ -132,6 +132,55 @@ public final class SlidooLeaderboard {
             .addOnFailureListener(e -> android.util.Log.w("Slidoo", "LP sync pending", e));
     }
 
+    // The service derives the account from Firebase Auth. Never send a client-supplied payout.
+    public static void league(String target, String request, String uid, String action, long week) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !uid.equals(user.getUid())) {
+            leagueReply(target, request, null);
+            return;
+        }
+        String project = com.google.firebase.FirebaseApp.getInstance().getOptions().getProjectId();
+        user.getIdToken(false).addOnCompleteListener(task -> {
+            if (!task.isSuccessful()) { leagueReply(target, request, null); return; }
+            new Thread(() -> {
+                java.net.HttpURLConnection conn = null;
+                JSONObject reply = null;
+                try {
+                    java.net.URL url = new java.net.URL("https://us-central1-" + project + ".cloudfunctions.net/league");
+                    conn = (java.net.HttpURLConnection)url.openConnection();
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setConnectTimeout(10000);
+                    conn.setReadTimeout(25000);
+                    conn.setRequestMethod("POST");
+                    conn.setDoOutput(true);
+                    conn.setRequestProperty("Content-Type","application/json");
+                    conn.setRequestProperty("Authorization","Bearer " + task.getResult().getToken());
+                    try (java.io.OutputStream out=conn.getOutputStream()) {
+                        out.write(new JSONObject().put("action",action).put("week",week).toString().getBytes("UTF-8"));
+                    }
+                    if (conn.getResponseCode()==200) {
+                        try (java.io.BufferedReader reader=new java.io.BufferedReader(
+                                new java.io.InputStreamReader(conn.getInputStream(),"UTF-8"))) {
+                            StringBuilder body=new StringBuilder();
+                            String line;
+                            while ((line=reader.readLine())!=null) body.append(line);
+                            reply=new JSONObject(body.toString());
+                        }
+                    }
+                } catch(Exception e) { android.util.Log.w("Slidoo","League unavailable"); }
+                finally { if (conn!=null) conn.disconnect(); }
+                leagueReply(target,request,reply);
+            },"SlidooLeague").start();
+        });
+    }
+
+    private static void leagueReply(String target,String request,JSONObject response) {
+        try {
+            if (response==null) response=new JSONObject().put("state","unavailable");
+            UnityPlayer.UnitySendMessage(target,"OnLeagueReply",response.put("request",request).toString());
+        } catch (Exception e) { android.util.Log.w("Slidoo","League response unavailable"); }
+    }
+
     public static void shareCode(String code) {
         android.app.Activity activity = UnityPlayer.currentActivity;
         android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_SEND);

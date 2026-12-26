@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function mine(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // This collection must stay empty. Guests use the query response time.
+    match /serverClock/{doc} {
+      allow list: if request.query.limit == 1;
+    }
+
+    match /playerEmails/{uid} {
+      allow create, update: if mine(uid)
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['email'])
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email;
+    }
+
+    match /playerSaves/{uid} {
+      function validSave() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['schema','revision','payload','updatedAt'])
+          && d.schema is int && d.schema == 1
+          && d.revision is int && d.revision > 0
+          && d.payload is string && d.payload.size() > 0 && d.payload.size() < 700000
+          && d.updatedAt == request.time;
+      }
+      allow get: if mine(uid);
+      allow create: if mine(uid) && validSave() && request.resource.data.revision == 1;
+      allow update: if mine(uid) && validSave()
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+
+    function player(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 96
+        && d.avatar is int && d.avatar >= -1 && d.avatar <= 5;
+    }
+    function legacy(uid) {
+      let d = request.resource.data;
+      return mine(uid) && d.keys().hasOnly(['name','avatar','stars'])
+        && player(d) && d.stars is int && d.stars >= 0 && d.stars <= 360
+        && (resource == null || (!('lp' in resource.data) && d.stars >= resource.data.stars));
+    }
+    function better(a,b) {
+      return a.lp > b.lp || (a.lp == b.lp && (a.stars > b.stars ||
+        (a.stars == b.stars && (a.moves < b.moves ||
+          (a.moves == b.moves && a.millis < b.millis)))));
+    }
+    function validLP(uid) {
+      let d = request.resource.data;
+      return mine(uid) && player(d)
+        && d.keys().hasOnly(['lp','stars','moves','millis','name','avatar','achievedAt'])
+        && d.lp is int && d.lp >= 0 && d.lp <= 16810
+        && d.stars is int && d.stars >= 0 && d.stars <= 360
+        && d.moves is int && d.moves >= 0 && d.moves <= 2147483647
+        && d.millis is int && d.millis >= 0 && d.achievedAt is timestamp
+        && ((d.achievedAt == request.time &&
+            (resource == null || !('lp' in resource.data) || better(d,resource.data)))
+          || (resource != null && 'lp' in resource.data
+              && d.diff(resource.data).affectedKeys().hasOnly(['name','avatar'])));
+    }
+
+    match /starLeaderboard/{uid} {
+      allow read: if signedIn();
+      allow create, update: if ('lp' in request.resource.data) ? validLP(uid) : legacy(uid);
+    }
+    match /weeklyLeaderboards/{monday}/starLeaderboard/{uid} {
+      allow read: if signedIn();
+      allow create, update: if monday.matches('[0-9]{13}')
+        && (int(monday) - 345600000) % 604800000 == 0
+        && request.time.toMillis() >= int(monday)
+        && request.time.toMillis() < int(monday) + 604800000
+        && validLP(uid) && request.resource.data.lp > 0
+        && getAfter(/databases/$(database)/documents/starLeaderboard/$(uid)).data.lp >= request.resource.data.lp;
+    }
+    // Historical weekly entries remain readable. New clients write LP above.
+    match /weeklyLeaderboards/{week}/players/{uid} {
+      allow read: if signedIn();
+    }
+
+    match /friendCodes/{code} {
+      allow get: if signedIn() && code.matches('[A-F0-9]{10}');
+      allow create: if code.matches('[A-F0-9]{10}') && mine(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && getAfter(/databases/$(database)/documents/socialPlayers/$(request.auth.uid)).data.code == code;
+    }
+    match /socialPlayers/{uid} {
+      allow get: if mine(uid);
+      allow create: if mine(uid) && request.resource.data.keys().hasOnly(['code'])
+        && request.resource.data.code.matches('[A-F0-9]{10}')
+        && getAfter(/databases/$(database)/documents/friendCodes/$(request.resource.data.code)).data.uid == uid;
+      match /links/{peer} {
+        function involved() { return uid != peer && (mine(uid) || mine(peer)); }
+        function paired(status) {
+          return request.resource.data.keys().hasOnly(['status'])
+            && getAfter(/databases/$(database)/documents/socialPlayers/$(peer)/links/$(uid)).data.status == status;
+        }
+        allow get: if involved();
+        allow list: if mine(uid);
+        allow create: if involved() &&
+          ((mine(uid) && request.resource.data.status == 'sent' && paired('incoming')) ||
+           (mine(peer) && request.resource.data.status == 'incoming' && paired('sent')));
+        allow update: if involved() && request.resource.data.status == 'accepted' && paired('accepted')
+          && ((mine(uid) && resource.data.status == 'incoming') ||
+              (mine(peer) && resource.data.status == 'sent'));
+        allow delete: if involved()
+          && !existsAfter(/databases/$(database)/documents/socialPlayers/$(peer)/links/$(uid));
+      }
+    }
+
+    // League data is managed exclusively by the Firebase Admin SDK.
+    match /leagueProfiles/{path=**} { allow read, write: if false; }
+    match /leagueGroups/{path=**} { allow read, write: if false; }
+    match /leaguePools/{path=**} { allow read, write: if false; }
+  }
+}

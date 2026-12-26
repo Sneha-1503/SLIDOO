@@ -42,7 +42,7 @@ namespace Slidoo
 				HideReward();
 			}
 			var queue = saves.PendingRewards;
-			if (queue.Count == 0 || CurrentScreen == UIScreen.Splash ||
+			if (queue.Count == 0 || CurrentScreen == UIScreen.Splash || (LeagueUI.Instance && LeagueUI.Instance.result.activeSelf) ||
 				(spinPopup && spinPopup.IsSpinning) || (tutorialPopup && tutorialPopup.activeSelf) ||
 				(ratePopup && ratePopup.activeSelf)) return;
 			if (CurrentScreen == UIScreen.MainMenu && mainMenuScreen)
@@ -353,6 +353,9 @@ namespace Slidoo
 		public static UIManager Instance { get; private set; }
 
 		public UIScreen CurrentScreen { get; private set; }
+
+		public bool LoginPromptOpen => mainMenuScreen &&
+			mainMenuScreen.transform.Find("GoogleSignInPrompt") is Transform prompt && prompt.gameObject.activeInHierarchy;
 
 		public bool CloseProfileOnBack()
 		{

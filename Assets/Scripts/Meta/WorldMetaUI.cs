@@ -84,7 +84,7 @@ namespace Slidoo
             safe.anchorMax = new Vector2(a.xMax / Screen.width, a.yMax / Screen.height);
             safe.offsetMin = safe.offsetMax = Vector2.zero;
             var size = safe.rect.size;
-            panel.localScale = Vector3.one * Mathf.Min(size.x / (panel.rect.width + layout.fitPadding.x), size.y / (panel.rect.height + layout.fitPadding.y));
+            layout.Fit(size, (float)Screen.width / Screen.height);
         }
         void OnSaved()
         {

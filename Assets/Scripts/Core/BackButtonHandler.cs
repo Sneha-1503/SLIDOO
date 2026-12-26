@@ -18,7 +18,7 @@ namespace Slidoo
 
 		private void HandleBackPress()
 		{
-			if (WorldMetaUI.CloseOnBack()) return;
+			if (LeagueUI.CloseOnBack() || WorldMetaUI.CloseOnBack()) return;
 			UIManager instance = UIManager.Instance;
 			if (instance == null || instance.CloseFirstRunPopup() || instance.CloseProfileOnBack() || instance.CloseDailyStreakOnBack() || instance.CloseChallengesOnBack())
 			{

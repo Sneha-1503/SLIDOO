@@ -142,6 +142,15 @@ class Program
         Check(save.Data.coins == start + 2350 && save.Data.rewardedAchievements.Count == 14, "All 14 rewards stack exactly once");
         save.SaveData();
         Check(save.RestoreCloudJson(save.ExportJson()) && Fresh().Data.coins == start + 2350, "Save and cloud round trip cannot duplicate payouts");
+        var grants = new LeagueGrants { coins=150, swap=1, hint=2, undo=2 };
+        var wallet = save.Data.coins;
+        int hints = save.Data.economy.hintStock;
+        Check(save.Transact(grants.Apply) && save.Data.coins == wallet + 150 && save.Data.economy.hintStock == hints+2, "League payout");
+        save = Fresh();
+        Check(!save.Transact(grants.Apply) && save.Data.coins == wallet+150, "Claim replay after restart");
+        grants.coins += 100;
+        Check(save.Transact(grants.Apply) && save.Data.coins == wallet+250 && save.Data.economy.hintStock == hints+2, "Only new grants added");
+        Check(!save.Transact(new LeagueGrants { coins=150 }.Apply), "Ignore stale league response");
         Console.WriteLine($"Passed {checks} account/cloud-save checks (in-memory PlayerPrefs and JSON adapters; no Firebase network).");
     }
 }

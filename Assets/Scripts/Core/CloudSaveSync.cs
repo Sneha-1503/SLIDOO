@@ -7,6 +7,8 @@ namespace Slidoo
     public sealed class CloudSaveSync : MonoBehaviour
     {
         [SerializeField, Min(10)] private float syncInterval = 30;
+        public bool ReadyForLeague(string account) => !string.IsNullOrEmpty(uid) && uid == account && initialSyncComplete && deferred == null;
+        private bool initialSyncComplete;
         public string Status { get; private set; } = "Sign in to back up progress";
         private SaveManager saves;
         private string uid, request, sent, baseline;
@@ -28,6 +30,7 @@ namespace Slidoo
         {
             if (string.IsNullOrEmpty(accountId)) return;
             if (uid == accountId) return;
+            initialSyncComplete = false;
             uid = accountId; request = null; inFlight = false; deferred = null;
             revision = 0; baseline = "";
             try
@@ -42,6 +45,7 @@ namespace Slidoo
         private bool AtHome => UIManager.Instance != null && UIManager.Instance.CurrentScreen == UIScreen.MainMenu && WorldMetaUI.Instance == null;
         public void Disconnect()
         {
+            initialSyncComplete = false;
             uid = request = sent = baseline = null;
             deferred = null;
             inFlight = false;
@@ -130,6 +134,7 @@ namespace Slidoo
 
         private void Remember(long value, string json)
         {
+            initialSyncComplete = true;
             revision = value; baseline = json;
             PlayerPrefs.SetString(Key, JsonUtility.ToJson(new Metadata { revision = revision, baseline = baseline }));
             PlayerPrefs.Save();

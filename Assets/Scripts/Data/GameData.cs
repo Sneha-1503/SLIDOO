@@ -25,6 +25,31 @@ namespace Slidoo
 
 namespace Slidoo
 {
+    // Cumulative server grants survive retries, restores and missed claim responses.
+    [Serializable]
+    public sealed class LeagueGrants
+    {
+        public int coins, swap, undo, hint;
+
+        public bool Apply(GameSaveData save)
+        {
+            var old = save.leagueGrants ?? new LeagueGrants();
+            if (coins < old.coins || swap < old.swap || undo < old.undo || hint < old.hint) return false;
+            if (coins == old.coins && swap == old.swap && hint == old.hint && undo == old.undo) return false;
+            var inventory = save.economy;
+            if (inventory == null || save.coins > int.MaxValue - (coins-old.coins) ||
+                inventory.swapStock > int.MaxValue - (swap-old.swap) ||
+                inventory.undoStock > int.MaxValue - (undo-old.undo) ||
+                inventory.hintStock > int.MaxValue - (hint-old.hint)) return false;
+            save.GrantCoins(coins-old.coins);
+            inventory.swapStock += swap-old.swap;
+            inventory.undoStock += undo-old.undo;
+            inventory.hintStock += hint-old.hint;
+            save.leagueGrants = new LeagueGrants {coins=coins,swap=swap,undo=undo,hint=hint};
+            return true;
+        }
+    }
+
 	[Serializable]
 	public class GameSaveData
 	{
@@ -51,6 +76,7 @@ namespace Slidoo
 		public bool musicEnabled = true;
 
 		public int coins;
+		public LeagueGrants leagueGrants;
 
 		public System.Collections.Generic.List<string> rewardedAchievements = new System.Collections.Generic.List<string>();
 

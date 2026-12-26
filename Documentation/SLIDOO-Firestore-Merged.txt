@@ -1,0 +1,237 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // GOOGLE AUTHENTICATION
+    function socialUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    // PLAYER EMAIL SAVE
+    match /playerEmails/{uid} {
+      allow create, update: if socialUser()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['email'])
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email;
+    }
+
+    // FRIEND CODES
+    match /friendCodes/{code} {
+      allow get: if socialUser();
+
+      allow create: if socialUser()
+        && code.matches('[A-F0-9]{10}')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/socialPlayers/$(request.auth.uid)
+        ).data.code == code;
+    }
+
+    // SOCIAL PLAYER PROFILE
+    match /socialPlayers/{uid} {
+      allow get: if socialUser()
+        && request.auth.uid == uid;
+
+      allow create: if socialUser()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['code'])
+        && request.resource.data.code.matches('[A-F0-9]{10}')
+        && exists(
+          /databases/$(database)/documents/starLeaderboard/$(uid)
+        )
+        && getAfter(
+          /databases/$(database)/documents/friendCodes/$(request.resource.data.code)
+        ).data.uid == uid;
+
+      // FRIEND REQUESTS AND FRIENDSHIPS
+      match /links/{peer} {
+
+        function participant() {
+          return socialUser()
+            && uid != peer
+            && request.auth.uid in [uid, peer];
+        }
+
+        function mirrored(status, reverse) {
+          return request.resource.data.keys().hasOnly(['status'])
+            && request.resource.data.status == status
+            && getAfter(
+              /databases/$(database)/documents/socialPlayers/$(peer)/links/$(uid)
+            ).data.status == reverse;
+        }
+
+        // READ OWN FRIEND LIST
+        allow read: if socialUser()
+          && request.auth.uid == uid;
+
+        // SEND FRIEND REQUEST
+        allow create: if participant()
+          && exists(
+            /databases/$(database)/documents/starLeaderboard/$(uid)
+          )
+          && exists(
+            /databases/$(database)/documents/starLeaderboard/$(peer)
+          )
+          && (
+            request.auth.uid == uid
+              ? mirrored('sent', 'incoming')
+              : mirrored('incoming', 'sent')
+          );
+
+        // ACCEPT FRIEND REQUEST
+        allow update: if participant()
+          && resource.data.status == (
+            request.auth.uid == uid ? 'incoming' : 'sent'
+          )
+          && mirrored('accepted', 'accepted');
+
+        // REMOVE, REJECT OR CANCEL FRIEND REQUEST
+        allow delete: if participant()
+          && !existsAfter(
+            /databases/$(database)/documents/socialPlayers/$(peer)/links/$(uid)
+          );
+      }
+    }
+
+    // LEADERBOARD SCORE VALIDATION
+    function validScore(uid, maximum) {
+      let d = request.resource.data;
+
+      return request.auth != null
+        && request.auth.uid == uid
+        && d.keys().hasOnly(['name', 'stars', 'avatar'])
+        && d.name is string
+        && d.name.size() > 0
+        && d.name.size() <= 96
+        && d.avatar is int
+        && d.avatar >= -1
+        && d.avatar < 1000
+        && d.stars is int
+        && d.stars >= 0
+        && d.stars <= maximum
+        && (
+          resource == null
+          || d.stars >= resource.data.stars
+        );
+    }
+
+    function better(a,b) {
+      return a.lp > b.lp || (a.lp == b.lp && (a.stars > b.stars ||
+        (a.stars == b.stars && (a.moves < b.moves ||
+          (a.moves == b.moves && a.millis < b.millis)))));
+    }
+    function validLP(uid) {
+      let d = request.resource.data;
+      return request.auth != null && request.auth.uid == uid
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 96
+        && d.avatar is int && d.avatar >= -1 && d.avatar < 1000
+        && d.keys().hasOnly(['lp','stars','moves','millis','name','avatar','achievedAt'])
+        && (resource == null || d.stars >= resource.data.stars)
+        && d.lp is int && d.lp >= 0 && d.lp <= 16810
+        && d.stars is int && d.stars >= 0 && d.stars <= 360
+        && d.moves is int && d.moves >= 0 && d.moves <= 2147483647
+        && d.millis is int && d.millis >= 0 && d.achievedAt is timestamp
+        && ((d.achievedAt == request.time &&
+            (resource == null || !('lp' in resource.data) || better(d,resource.data)))
+          || (resource != null && 'lp' in resource.data
+              && d.diff(resource.data).affectedKeys().hasOnly(['name','avatar'])));
+    }
+
+    // GLOBAL AND FRIENDS LEADERBOARD
+    match /starLeaderboard/{uid} {
+      allow read: if request.auth != null;
+
+      // Retain legacy clients until this account has migrated to LP.
+      allow create, update: if ('lp' in request.resource.data)
+        ? validLP(uid)
+        : ((resource == null || !('lp' in resource.data)) && validScore(uid, 360));
+    }
+
+    // Weekly LP, keyed by Monday UTC in milliseconds.
+    match /weeklyLeaderboards/{monday}/starLeaderboard/{uid} {
+      allow read: if signedIn();
+      allow create, update: if monday.matches('[0-9]{13}')
+        && (int(monday) - 345600000) % 604800000 == 0
+        && request.time.toMillis() >= int(monday)
+        && request.time.toMillis() < int(monday) + 604800000
+        && validLP(uid) && request.resource.data.lp > 0
+        && getAfter(/databases/$(database)/documents/starLeaderboard/$(uid)).data.lp >= request.resource.data.lp;
+    }
+
+    // Legacy weekly leaderboard
+    match /weeklyLeaderboards/{week}/players/{uid} {
+      allow read: if request.auth != null;
+
+      allow create, update: if
+        week.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && validScore(uid, 2147483647)
+        && existsAfter(
+          /databases/$(database)/documents/starLeaderboard/$(uid)
+        );
+    }
+
+    // League data is managed exclusively by the Firebase Admin SDK.
+    match /leagueProfiles/{path=**} { allow read, write: if false; }
+    match /leagueGroups/{path=**} { allow read, write: if false; }
+    match /leaguePools/{path=**} { allow read, write: if false; }
+
+    // SERVER CLOCK
+    match /serverClock/{document} {
+      allow list: if request.query.limit != null
+        && request.query.limit == 1;
+
+      allow get, write: if false;
+    }
+
+    // PLAYER CLOUD SAVE
+    match /playerSaves/{uid} {
+
+      function owner() {
+        return request.auth != null
+          && request.auth.uid == uid;
+      }
+
+      function valid() {
+        let d = request.resource.data;
+
+        return d.keys().hasAll([
+            'schema',
+            'revision',
+            'payload',
+            'updatedAt'
+          ])
+          && d.keys().hasOnly([
+            'schema',
+            'revision',
+            'payload',
+            'updatedAt'
+          ])
+          && d.schema == 1
+          && d.revision is int
+          && d.revision > 0
+          && d.payload is string
+          && d.payload.size() > 0
+          && d.payload.size() < 700000
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if owner();
+
+      allow create: if owner()
+        && valid()
+        && request.resource.data.revision == 1;
+
+      allow update: if owner()
+        && valid()
+        && request.resource.data.revision
+          == resource.data.revision + 1;
+
+      allow list, delete: if false;
+    }
+  }
+}

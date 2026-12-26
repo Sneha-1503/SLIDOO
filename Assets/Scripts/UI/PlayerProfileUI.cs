@@ -144,7 +144,7 @@ namespace Slidoo
 		}
 		public Button globalTab, friendsTab, weeklyTab;
 		public TMP_Text rankingsHint;
-		private enum Board { Global, Friends, Weekly }
+		private enum Board { Global, Friends, Weekly, League }
 		private Board board;
 		private LeaderboardView rankingsView;
 
@@ -371,7 +371,8 @@ namespace Slidoo
 			if (rankingsHint) rankingsHint.gameObject.SetActive(!rankingsView && next != Board.Friends);
 			if (rankingsHint) rankingsHint.text = next == Board.Weekly ? "Best LP per puzzle since Monday (UTC)" : "Top 15 by LP - Tap [+] to add friends";
 			ClearRankings();
-			LoadRankings(false);
+			if (LeagueUI.Instance) LeagueUI.Instance.Select(next == Board.League);
+			if (next != Board.League) LoadRankings(false);
 		}
 
 		public Button rankingsBackButton;
@@ -448,6 +449,7 @@ namespace Slidoo
 			globalTab?.onClick.AddListener(() => SwitchBoard(Board.Global));
 			friendsTab?.onClick.AddListener(() => SwitchBoard(Board.Friends));
 			weeklyTab?.onClick.AddListener(() => SwitchBoard(Board.Weekly));
+			if (LeagueUI.Instance) LeagueUI.Instance.tab.onClick.AddListener(() => SwitchBoard(Board.League));
 			rankingsBackButton?.onClick.AddListener(delegate
 			{
 				CloseRankings();
